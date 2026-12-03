@@ -1,0 +1,72 @@
+:root {
+  /* Colors */
+  --color-bg: #f3f2ee;
+  --color-surface: #ffffff;
+  --color-primary: #193447;
+  --color-primary-hover: #24475f;
+  --color-heading: #172f45;
+  --color-text: #3f484d;
+  --color-text-muted: #6c6d68;
+  --color-border: #e5e2db;
+  --color-border-strong: #d6d2c9;
+  --color-banner: #edf2f5;
+  --color-banner-border: #dbe3e7;
+  --color-tint: #ebf3f6;
+  --color-warm: #fff6ed;
+  --color-warm-border: #eee3d7;
+  --color-fire: #c75f24;
+  --color-fire-soft: #fff0e6;
+  --color-ice: #193447;
+  --color-ice-soft: #e4f2f9;
+  --color-saved: #a8591d;
+  --color-focus: #3b82b0;
+  --color-overlay: rgba(16, 32, 44, 0.42);
+
+  /* Typography */
+  --font-family: 'Instrument Sans', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-size-2xs: 0.6875rem; /* 11px */
+  --font-size-xs: 0.75rem;    /* 12px */
+  --font-size-sm: 0.8125rem;  /* 13px */
+  --font-size-md: 0.875rem;   /* 14px */
+  --font-size-lg: 1.125rem;   /* 18px */
+  --font-size-xl: 1.46875rem; /* 23.5px */
+  --font-size-2xl: 1.59375rem; /* 25.5px */
+  --font-size-hero: 2.75rem;  /* 44px */
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+  --line-height-tight: 1.25;
+  --line-height-body: 1.5;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+
+  /* Layout */
+  --header-height: 69px;
+  --sidebar-width: 208px;
+  --feed-width: 720px;
+  --panel-width: 288px;
+
+  /* Border radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px rgba(23, 47, 69, 0.04);
+  --shadow-hover: 0 8px 22px rgba(23, 47, 69, 0.08);
+  --shadow-overlay: 0 18px 50px rgba(16, 32, 44, 0.22);
+
+  /* Transitions */
+  --transition-fast: 140ms ease;
+  --transition-base: 240ms ease;
+  --transition-slide: 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -1,0 +1,15 @@
+package com.brightideas.dto;
+
+import com.brightideas.entity.Role;
+import com.brightideas.entity.User;
+import java.time.Instant;
+import java.util.List;
+
+/** The signed-in user's own account. Includes private fields such as the e-mail. */
+public record UserResponse(String userId, String name, String username, String email, Role role, String bio, String location,
+    String avatarUrl, List<String> badges, int credits, int reputation, Instant createdAt) {
+    public static UserResponse from(User user) {
+        return new UserResponse(user.getUserId(), user.getName(), user.getUsername(), user.getEmail(), user.getRole(), user.getBio(),
+            user.getLocation(), user.getAvatarUrl(), List.copyOf(user.getBadges()), user.getCredits(), user.getReputation(), Times.instant(user.getCreatedAt()));
+    }
+}

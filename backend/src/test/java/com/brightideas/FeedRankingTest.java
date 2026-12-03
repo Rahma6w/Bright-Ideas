@@ -1,0 +1,38 @@
+package com.brightideas;
+
+import com.brightideas.service.FeedRanking;
+import com.brightideas.service.FeedRanking.Candidate;
+import com.brightideas.service.FeedSort;
+import com.brightideas.service.TimeRange;
+import org.junit.jupiter.api.Test;
+import java.time.LocalDateTime;
+import java.util.List;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+class FeedRankingTest {
+    private final LocalDateTime now = LocalDateTime.of(2026, 1, 31, 12, 0);
+    private final List<Candidate> ideas = List.of(
+        new Candidate("fresh", now.minusHours(1), "A café bench Alex", 5, 0, 0),
+        new Candidate("busy", now.minusHours(30), "Repair pass Omar", 10, 2, 10),
+        new Candidate("old", now.minusDays(60), "Seed swap Nora", 90, 0, 0));
+
+    private List<String> ids(FeedSort sort, TimeRange range, String search) {
+        return FeedRanking.rank(ideas, sort, range, search, now).stream().map(Candidate::postId).toList();
+    }
+
+    @Test void sortsByHotNewAndTop() {
+        assertEquals(List.of("fresh", "busy", "old"), ids(FeedSort.HOT, TimeRange.ALL, ""));
+        assertEquals(List.of("fresh", "busy", "old"), ids(FeedSort.NEW, TimeRange.ALL, ""));
+        assertEquals(List.of("old", "busy", "fresh"), ids(FeedSort.TOP, TimeRange.ALL, ""));
+    }
+
+    @Test void filtersByRollingTimeRange() {
+        assertEquals(List.of("fresh"), ids(FeedSort.NEW, TimeRange.TODAY, ""));
+        assertEquals(List.of("fresh", "busy"), ids(FeedSort.NEW, TimeRange.MONTH, ""));
+    }
+
+    @Test void searchNeedsEveryWordAndIgnoresAccents() {
+        assertEquals(List.of("fresh"), ids(FeedSort.NEW, TimeRange.ALL, "CAFE alex"));
+        assertEquals(List.of(), ids(FeedSort.NEW, TimeRange.ALL, "cafe omar"));
+    }
+}
