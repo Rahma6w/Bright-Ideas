@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: bright-ideas-backend
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/bright_ideas}
+      # Needed for the unique indexes declared on the entities (email, reaction per user...)
+      auto-index-creation: true
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+app:
+  jwt:
+    # >= 32 characters. The "dev-only" defaults are rejected when the "prod" profile is active.
+    secret: ${JWT_SECRET:dev-only-jwt-secret-change-me-0123456789}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:1440}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
+  payment:
+    # "mock" = built-in fake gateway. Use another value once you add your own PaymentGateway bean.
+    provider: ${PAYMENT_PROVIDER:mock}
+    # Shared secret used to sign webhook calls from the external payment service (HMAC-SHA256).
+    webhook-secret: ${PAYMENT_WEBHOOK_SECRET:dev-only-webhook-secret}
+    # Mock gateway: true = purchases are marked as paid immediately, false = they stay pending
+    # until the webhook is called.
+    mock-auto-confirm: ${PAYMENT_MOCK_AUTO_CONFIRM:true}
+    currency: USD
+  seed:
+    # Loads demo users, ideas and replies when the database has no users. Demo accounts only.
+    enabled: ${SEED_ENABLED:true}

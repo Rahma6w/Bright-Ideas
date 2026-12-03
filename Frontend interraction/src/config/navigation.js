@@ -1,0 +1,46 @@
+import {
+  Award,
+  Bell,
+  Bookmark,
+  Coins,
+  Gift,
+  House,
+  Lock,
+  MessageSquare,
+  Settings,
+  Shield,
+  User,
+} from 'lucide-react';
+
+export const HOME_ROUTE = 'home';
+export const SAVED_ROUTE = 'saved';
+
+/** Sidebar destinations, in display order. */
+export const NAV_ITEMS = [
+  { id: HOME_ROUTE, label: 'Home feed', icon: House },
+  { id: SAVED_ROUTE, label: 'Saved & favourites', icon: Bookmark },
+  { id: 'workspace', label: 'Private workspace', icon: Lock },
+  { id: 'messages', label: 'Messages', icon: MessageSquare },
+  { id: 'notifications', label: 'Notifications', icon: Bell },
+  { id: 'reputation', label: 'Reputation & badges', icon: Award },
+  { id: 'profile', label: 'Profile', icon: User },
+  { id: 'gift-shop', label: 'Gift shop', icon: Gift },
+  { id: 'credits', label: 'Credits', icon: Coins },
+  { id: 'settings', label: 'Settings', icon: Settings },
+  { id: 'staff', label: 'Staff dashboard', icon: Shield },
+];
+
+export const FOOTER_LINKS = [
+  { id: 'about', label: 'About' },
+  { id: 'guidelines', label: 'Guidelines' },
+  { id: 'privacy', label: 'Privacy' },
+];
+
+/** Every route that currently renders a placeholder page. */
+export const PLACEHOLDER_TITLES = Object.fromEntries(
+  [
+    ...NAV_ITEMS.filter(({ id }) => id !== HOME_ROUTE && id !== SAVED_ROUTE),
+    ...FOOTER_LINKS,
+    { id: 'share', label: 'Share an idea' },
+  ].map(({ id, label }) => [id, label]),
+);
