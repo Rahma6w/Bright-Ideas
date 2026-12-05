@@ -1,0 +1,38 @@
+.auth-page {
+  display: grid;
+  grid-template-columns: minmax(0, 630px) minmax(0, 450px);
+  column-gap: 73px;
+  align-items: start;
+  max-width: 1440px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 48px 72px;
+}
+
+.loading {
+  padding: 40px;
+  text-align: center;
+}
+
+/* Tablette et téléphone : une seule colonne, formulaire en premier */
+@media (max-width: 1023px) {
+  .auth-page {
+    grid-template-columns: minmax(0, 600px);
+    justify-content: center;
+    row-gap: 48px;
+    padding: 32px 24px;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .auth-page {
+    column-gap: 48px;
+    padding: 48px 40px;
+  }
+}
+
+@media (max-width: 599px) {
+  .auth-page {
+    padding: 16px 16px 32px;
+  }
+}

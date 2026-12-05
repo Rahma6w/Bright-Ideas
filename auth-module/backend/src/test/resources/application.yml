@@ -1,0 +1,13 @@
+spring:
+  data:
+    mongodb:
+      # Base réservée aux tests : son contenu est effacé avant chaque test.
+      uri: mongodb://localhost:27017/idea_workshop_test
+      auto-index-creation: true
+
+app:
+  frontend-url: http://localhost:5173
+  reset-token-validity: 30m
+  mail:
+    mode: log
+    from: test@example.com
