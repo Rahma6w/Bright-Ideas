@@ -1,0 +1,81 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../config/app_theme.dart';
+import '../models/post.dart';
+import '../utils/format.dart';
+import 'avatar.dart';
+import 'category_badge.dart';
+import 'net_image.dart';
+import '../state/post_sync.dart';
+import 'post_actions_bar.dart';
+
+/// One idea in the feed. Tapping it opens the detail screen.
+class PostCard extends StatelessWidget {
+  const PostCard({super.key, required this.post, required this.onTap});
+
+  final Post post;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final cover = post.coverImage;
+    final sync = context.read<PostSync>();
+    return Material(
+      color: AppColors.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: const BorderSide(color: AppColors.border),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Avatar(name: post.author.name, url: post.author.avatarUrl),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      '${post.author.name} · ${formatRelativeTime(post.publishedAt)}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(color: AppColors.muted, fontSize: 13),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  CategoryBadge(post.category),
+                ],
+              ),
+              const SizedBox(height: 14),
+              Text(
+                post.title,
+                style: const TextStyle(color: AppColors.heading, fontWeight: FontWeight.w700, fontSize: 21, height: 1.25),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                post.description,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(color: AppColors.muted, fontSize: 15, height: 1.45),
+              ),
+              if (cover != null) ...[
+                const SizedBox(height: 14),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: AspectRatio(aspectRatio: 16 / 10, child: NetImage(cover)),
+                ),
+              ],
+              const SizedBox(height: 14),
+              PostActionsBar(post: post, onChanged: sync.apply, onRepliesTap: onTap),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
