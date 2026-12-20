@@ -1,0 +1,213 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../config/app_theme.dart';
+import '../models/post.dart';
+import '../screens/login_screen.dart';
+import '../services/api_client.dart';
+import '../services/bright_ideas_api.dart';
+import '../state/session_controller.dart';
+
+/// Every way of interacting with an idea, like the web app: Fire, Ice, replies and Save.
+///  - Fire / Ice: one reaction per member. The same button again removes it; the other button replaces it.
+///  - Save: adds or removes the idea from "Saved".
+///  - Replies: shows the count; the detail screen has the reply box.
+/// The server answers with the new numbers, and [onChanged] gives them to every list that shows the idea.
+class PostActionsBar extends StatefulWidget {
+  const PostActionsBar({super.key, required this.post, required this.onChanged, this.onRepliesTap});
+
+  final Post post;
+  final ValueChanged<Post> onChanged;
+  final VoidCallback? onRepliesTap;
+
+  @override
+  State<PostActionsBar> createState() => _PostActionsBarState();
+}
+
+class _PostActionsBarState extends State<PostActionsBar> {
+  bool _reacting = false;
+  bool _saving = false;
+
+  Future<bool> _requireSignIn(String what) async {
+    final session = context.read<SessionController>();
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = Navigator.of(context);
+    if (await session.ensureSignedIn()) return true;
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(session.autoSignInProblem ?? 'Sign in to $what.'),
+        action: SnackBarAction(
+          label: 'Sign in',
+          onPressed: () => navigator.push(MaterialPageRoute<void>(builder: (_) => const LoginScreen())),
+        ),
+      ),
+    );
+    return false;
+  }
+
+  Future<void> _react(String type) async {
+    if (_reacting) return;
+    final post = widget.post;
+    final onChanged = widget.onChanged;
+    final api = context.read<BrightIdeasApi>();
+    final messenger = ScaffoldMessenger.of(context);
+    if (!await _requireSignIn('react to ideas')) return;
+    if (mounted) setState(() => _reacting = true);
+    try {
+      final updated = post.viewerReaction == type
+          ? await api.removeReaction(post.postId)
+          : await api.react(post.postId, type);
+      onChanged(post.copyWith(
+        reactions: updated.reactions,
+        viewerReaction: updated.viewerReaction,
+        clearViewerReaction: updated.viewerReaction == null,
+      ));
+    } on ApiException catch (exception) {
+      messenger.showSnackBar(SnackBar(content: Text(exception.message)));
+    }
+    if (mounted) setState(() => _reacting = false);
+  }
+
+  Future<void> _toggleSave() async {
+    if (_saving) return;
+    final post = widget.post;
+    final onChanged = widget.onChanged;
+    final api = context.read<BrightIdeasApi>();
+    final messenger = ScaffoldMessenger.of(context);
+    if (!await _requireSignIn('save ideas')) return;
+    if (mounted) setState(() => _saving = true);
+    try {
+      if (post.saved) {
+        await api.unsavePost(post.postId);
+      } else {
+        await api.savePost(post.postId);
+      }
+      onChanged(post.copyWith(saved: !post.saved));
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(post.saved ? 'Removed from Saved' : 'Saved to Saved'),
+          duration: const Duration(seconds: 2),
+        ),
+      );
+    } on ApiException catch (exception) {
+      messenger.showSnackBar(SnackBar(content: Text(exception.message)));
+    }
+    if (mounted) setState(() => _saving = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final post = widget.post;
+    final reactionsOn = post.communityReactionEnabled;
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        _ActionChip(
+          label: 'Fire',
+          icon: post.viewerReaction == 'FIRE' ? Icons.local_fire_department : Icons.local_fire_department_outlined,
+          count: post.reactions.fire,
+          color: AppColors.fire,
+          softColor: AppColors.fireSoft,
+          active: post.viewerReaction == 'FIRE',
+          enabled: reactionsOn,
+          onTap: () => _react('FIRE'),
+        ),
+        _ActionChip(
+          label: 'Ice',
+          icon: Icons.ac_unit,
+          count: post.reactions.ice,
+          color: AppColors.ice,
+          softColor: AppColors.iceSoft,
+          active: post.viewerReaction == 'ICE',
+          enabled: reactionsOn,
+          onTap: () => _react('ICE'),
+        ),
+        _ActionChip(
+          label: 'Replies',
+          icon: Icons.chat_bubble_outline,
+          count: post.replyCount,
+          color: AppColors.muted,
+          softColor: AppColors.surface,
+          active: false,
+          enabled: widget.onRepliesTap != null,
+          showLabel: false,
+          onTap: widget.onRepliesTap ?? () {},
+        ),
+        _ActionChip(
+          label: post.saved ? 'Saved' : 'Save',
+          icon: post.saved ? Icons.bookmark : Icons.bookmark_border,
+          color: AppColors.saved,
+          softColor: AppColors.warmSoft,
+          active: post.saved,
+          enabled: true,
+          onTap: _toggleSave,
+        ),
+      ],
+    );
+  }
+}
+
+class _ActionChip extends StatelessWidget {
+  const _ActionChip({
+    required this.label,
+    required this.icon,
+    required this.color,
+    required this.softColor,
+    required this.active,
+    required this.enabled,
+    required this.onTap,
+    this.count,
+    this.showLabel = true,
+  });
+
+  final String label;
+  final IconData icon;
+  final int? count;
+  final Color color;
+  final Color softColor;
+  final bool active;
+  final bool enabled;
+  final bool showLabel;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final foreground = active ? color : AppColors.muted;
+    return Opacity(
+      opacity: enabled ? 1 : 0.45,
+      child: Semantics(
+        button: true,
+        selected: active,
+        label: count == null ? label : '$label, $count',
+        excludeSemantics: true,
+        child: Material(
+          color: active ? softColor : AppColors.surface,
+          shape: StadiumBorder(side: BorderSide(color: active ? color : AppColors.border)),
+          child: InkWell(
+            customBorder: const StadiumBorder(),
+            onTap: enabled ? onTap : null,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(icon, size: 18, color: foreground),
+                  if (showLabel) ...[
+                    const SizedBox(width: 6),
+                    Text(label, style: TextStyle(color: foreground, fontWeight: FontWeight.w700, fontSize: 13)),
+                  ],
+                  if (count != null) ...[
+                    const SizedBox(width: 6),
+                    Text('$count', style: TextStyle(color: foreground, fontWeight: FontWeight.w700, fontSize: 13)),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
