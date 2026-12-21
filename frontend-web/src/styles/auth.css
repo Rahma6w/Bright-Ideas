@@ -1,0 +1,47 @@
+/* Sign in, registration and password reset (from Elaa's authentication screens). */
+.auth-page {
+  display: grid;
+  grid-template-columns: minmax(0, 630px) minmax(0, 450px);
+  column-gap: 73px;
+  align-items: start;
+  max-width: 1440px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 48px 72px;
+}
+.presentation { display: grid; gap: var(--space-3); padding-top: 108px; }
+.presentation__eyebrow { color: var(--color-text-muted); font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); text-transform: uppercase; }
+.presentation__title { color: var(--color-heading); font-size: 64px; line-height: 1.4; }
+.presentation__subtitle { color: var(--color-text-muted); font-size: 20px; line-height: 29px; }
+.presentation__subtitle span { display: block; }
+.presentation__testimonial { padding: var(--space-6); border: 1px solid var(--color-banner-border); border-radius: var(--radius-lg); background: var(--color-banner); }
+.presentation__quote { color: var(--color-heading); font-size: 22px; line-height: 32px; }
+.presentation__author { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-3); font-size: var(--font-size-xs); }
+.presentation__author img { border-radius: 50%; }
+.presentation__footer { color: var(--color-text-muted); font-size: var(--font-size-xs); }
+
+.auth-card { display: grid; gap: var(--space-4); padding: 36px; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); }
+.auth-card__title { color: var(--color-heading); font-size: 30px; line-height: 36px; }
+.auth-card__description,
+.auth-card__separator,
+.auth-card__terms { color: var(--color-text-muted); }
+.auth-card__separator,
+.auth-card__terms { font-size: var(--font-size-xs); }
+.auth-card__tabs { display: flex; gap: var(--space-3); }
+.auth-legal { display: grid; gap: var(--space-4); justify-items: start; max-width: 520px; margin: 64px auto; padding: 36px; border-radius: var(--radius-lg); background: var(--color-surface); }
+.start-error { display: grid; gap: var(--space-3); justify-items: center; max-width: 520px; margin: 64px auto; padding: var(--space-4); }
+
+@media (max-width: 1279px) {
+  .auth-page { column-gap: 48px; padding: 48px 40px; }
+  .presentation__title { font-size: 48px; }
+}
+@media (max-width: 1023px) {
+  .auth-page { grid-template-columns: minmax(0, 600px); justify-content: center; row-gap: 48px; padding: 32px 24px; }
+  .auth-card { order: -1; }
+  .presentation { padding-top: 0; }
+}
+@media (max-width: 599px) {
+  .auth-page { padding: 16px 16px 32px; }
+  .auth-card { padding: 24px 20px; }
+  .presentation__title { font-size: 36px; line-height: 1.25; }
+}

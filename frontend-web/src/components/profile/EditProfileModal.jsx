@@ -1,0 +1,48 @@
+import { useState } from 'react';
+import { api } from '../../api';
+import { useApp } from '../../context/AppContext';
+import { useSubmit } from '../../hooks/useSubmit';
+import { checkName } from '../../utils/validation';
+import Field from '../common/Field';
+import Modal from '../common/Modal';
+
+export default function EditProfileModal({ onSaved, onClose }) {
+  const { currentUser, setCurrentUser, showToast } = useApp();
+  const [form, setForm] = useState({
+    name: currentUser.name,
+    bio: currentUser.bio ?? '',
+    location: currentUser.location ?? '',
+    avatarUrl: currentUser.avatarUrl,
+  });
+  const [avatarFile, setAvatarFile] = useState(null);
+  const { errors, serverError, isSending, submit } = useSubmit();
+  const change = (field) => (value) => setForm((previous) => ({ ...previous, [field]: value }));
+
+  const handleSubmit = submit({ name: checkName(form.name) }, async () => {
+    const avatarUrl = avatarFile ? (await api.upload(avatarFile)).url : form.avatarUrl;
+    setCurrentUser(await api.updateProfile({ ...form, avatarUrl }));
+    showToast('Your profile was updated');
+    onSaved();
+  });
+
+  return (
+    <Modal title="Edit profile" onClose={onClose}>
+      <form className="form" onSubmit={handleSubmit} noValidate>
+        {serverError && <p className="alert alert--error" role="alert">{serverError}</p>}
+        <Field label="Name" maxLength={80} value={form.name} onChange={change('name')} error={errors.name} data-autofocus />
+        <Field label="Bio" as="textarea" rows={3} maxLength={500} value={form.bio} onChange={change('bio')} error={errors.bio} />
+        <Field label="Location" maxLength={80} value={form.location} onChange={change('location')} error={errors.location} />
+        <label className="field">
+          <span>Profile picture</span>
+          <input type="file" accept="image/png,image/jpeg,image/gif,image/webp" onChange={(event) => setAvatarFile(event.target.files[0] ?? null)} />
+        </label>
+        <div className="form__actions">
+          <button type="button" className="button button--secondary" onClick={onClose}>Cancel</button>
+          <button type="submit" className="button button--primary" disabled={isSending}>
+            {isSending ? 'Saving…' : 'Save changes'}
+          </button>
+        </div>
+      </form>
+    </Modal>
+  );
+}

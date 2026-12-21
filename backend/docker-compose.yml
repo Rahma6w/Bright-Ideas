@@ -1,0 +1,14 @@
+# Starts the database only:  docker compose up -d
+services:
+  mongodb:
+    image: mongo:8
+    container_name: bright-ideas-mongodb
+    restart: unless-stopped
+    ports:
+      # Reachable from this computer only (no password is set for local development).
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:

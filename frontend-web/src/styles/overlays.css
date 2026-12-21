@@ -1,0 +1,110 @@
+/* ---------- Comments drawer ---------- */
+.drawer { position: fixed; inset: 0; z-index: 40; }
+.drawer__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(440px, 100%);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-overlay);
+  animation: slide-in var(--transition-slide) both;
+}
+.drawer.is-closing { pointer-events: none; }
+.drawer.is-closing .drawer__panel { animation: slide-out 220ms ease-in both; }
+.drawer.is-closing .backdrop { animation: fade-out 220ms ease-in both; }
+.drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+.drawer__title { font-size: var(--font-size-lg); }
+.drawer__body { flex: 1; min-height: 0; padding: var(--space-5); overflow-y: auto; overscroll-behavior: contain; }
+.drawer__idea {
+  padding: var(--space-4);
+  border: 1px solid var(--color-banner-border);
+  border-radius: var(--radius-md);
+  background: var(--color-banner);
+}
+.drawer__idea-meta { display: flex; justify-content: space-between; gap: var(--space-2); }
+.drawer__idea-title { margin-top: var(--space-2); font-size: var(--font-size-lg); }
+.drawer__idea-text { margin-top: var(--space-2); font-size: var(--font-size-sm); }
+.drawer__note { margin-top: var(--space-4); color: var(--color-text-muted); font-size: var(--font-size-xs); text-align: center; }
+
+.comment-list { margin-top: var(--space-2); }
+.comment { padding: var(--space-4) 0; border-bottom: 1px solid var(--color-border); animation: fade-up var(--transition-base) both; }
+.comment:last-child { border-bottom: 0; }
+/* The text sits beside the avatar (32px avatar + 8px gap). */
+.comment__body { margin: -10px 0 0 40px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.comment-form {
+  padding: var(--space-4) var(--space-5);
+  padding-bottom: max(var(--space-4), env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-border);
+}
+.comment-form__input {
+  display: block;
+  width: 100%;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  resize: none;
+}
+.comment-form__input:focus { border-color: var(--color-focus); background: var(--color-surface); }
+.comment-form__footer { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-3); }
+.comment-form__hint { color: var(--color-text-muted); font-size: var(--font-size-2xs); }
+
+/* ---------- Profile preview ---------- */
+.modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: var(--space-4); }
+.modal__panel {
+  position: relative;
+  width: min(360px, 100%);
+  max-height: 100%;
+  padding: var(--space-8) var(--space-6) var(--space-6);
+  overflow-y: auto;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-overlay);
+  animation: fade-up var(--transition-base) both;
+}
+.modal__close { position: absolute; top: var(--space-3); right: var(--space-3); }
+.profile { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); text-align: center; }
+.profile__name { font-size: var(--font-size-xl); }
+.profile__points { color: var(--color-primary); font-weight: var(--font-weight-bold); }
+.profile__bio { margin-bottom: var(--space-3); color: var(--color-text-muted); }
+
+/* ---------- Toasts ---------- */
+.toast-region {
+  position: fixed;
+  bottom: var(--space-5);
+  left: var(--space-5);
+  z-index: 60;
+  display: grid;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: #fff;
+  font-size: var(--font-size-sm);
+  box-shadow: var(--shadow-overlay);
+  animation: fade-up var(--transition-base) both;
+}
+
+@media (max-width: 767px) {
+  .drawer__panel { width: 100%; }
+  .comment-form__input { font-size: 1rem; }
+  .comment-form__hint { visibility: hidden; }
+  /* Top of the screen, so a toast never covers the reply box. */
+  .toast-region { top: var(--space-3); right: var(--space-3); bottom: auto; left: var(--space-3); }
+}
