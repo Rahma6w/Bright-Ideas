@@ -1,0 +1,684 @@
+{
+  "info": {
+    "name": "Bright Ideas - Administration",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "exec": [
+          "if (pm.request.method === 'POST') {",
+          "  pm.sendRequest(pm.variables.get('baseUrl') + '/api/auth/csrf', (error, response) => {",
+          "    const csrf = response.json();",
+          "    pm.request.headers.upsert({ key: csrf.headerName, value: csrf.token });",
+          "  });",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "email",
+      "value": "postman-member@example.com"
+    },
+    {
+      "key": "password",
+      "value": "first-pass-1"
+    },
+    {
+      "key": "adminEmail",
+      "value": ""
+    },
+    {
+      "key": "adminPassword",
+      "value": ""
+    },
+    {
+      "key": "adminId",
+      "value": ""
+    },
+    {
+      "key": "memberId",
+      "value": ""
+    },
+    {
+      "key": "publicationId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Register a member (201, or 409 if it already exists)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/register",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Postman Member\",\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 201 or 409', () => pm.expect(pm.response.code).to.be.oneOf([201,409]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Anonymous: admin users route (refused)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/admin/users",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 401', () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Member: sign in",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Member: admin users route (refused)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/admin/users",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 403', () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Member: admin publications route (refused)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/admin/publications",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 403', () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Member: sign out",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/logout",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 204', () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Admin: sign in",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set('adminId', pm.response.json().id);",
+              "pm.test('role ADMIN', () => pm.expect(pm.response.json().role).to.eql('ADMIN'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 Admin: list users",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/admin/users?page=0&size=20",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "const page = pm.response.json();",
+              "const member = page.items.find(u => u.email === pm.collectionVariables.get('email').toLowerCase());",
+              "pm.test('member found in the list', () => pm.expect(member).to.exist);",
+              "pm.test('no password in the response', () => pm.expect(JSON.stringify(page)).to.not.include('passwordHash'));",
+              "if (member) pm.collectionVariables.set('memberId', member.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 Admin: search users",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/admin/users?query={{email}}&page=0&size=20",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "pm.test('at least one result', () => pm.expect(pm.response.json().totalItems).to.be.above(0));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 Admin: filter users by role",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/admin/users?role=ADMIN",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "pm.test('only administrators', () => pm.expect(pm.response.json().items.every(u => u.role === 'ADMIN')).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 Admin: user details",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/admin/users/{{memberId}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "pm.test('status ACTIVE', () => pm.expect(pm.response.json().status).to.eql('ACTIVE'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 Admin: suspend the member",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/admin/users/{{memberId}}/suspend",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "pm.test('status SUSPENDED', () => pm.expect(pm.response.json().status).to.eql('SUSPENDED'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 Admin: filter suspended users",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/admin/users?status=SUSPENDED",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "pm.test('at least one', () => pm.expect(pm.response.json().totalItems).to.be.above(0));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 Admin: suspend himself (refused)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/admin/users/{{adminId}}/suspend",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 409', () => pm.response.to.have.status(409));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 Admin: unknown user",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/admin/users/000000000000000000000000",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 404', () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "16 Admin: sign out",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/logout",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 204', () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "17 Suspended member cannot sign in",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 403', () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "18 Admin: sign in again",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "19 Admin: reactivate the member",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/admin/users/{{memberId}}/reactivate",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "pm.test('status ACTIVE', () => pm.expect(pm.response.json().status).to.eql('ACTIVE'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "20 Admin: list publications",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/admin/publications?page=0&size=20",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "const page = pm.response.json();",
+              "pm.collectionVariables.set('publicationId', page.items.length ? page.items[0].id : '');",
+              "pm.test('page format', () => pm.expect(page).to.have.keys('items','page','size','totalItems','totalPages'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "21 Admin: publication categories",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/admin/publications/categories",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "pm.test('is a list', () => pm.expect(pm.response.json()).to.be.an('array'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "22 Admin: search publications",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/admin/publications?query=a&status=VISIBLE&page=0&size=20",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "23 Admin: publication details",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/admin/publications/{{publicationId}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const pid = pm.collectionVariables.get('publicationId');",
+              "if (!pid) { pm.test.skip('no publication in the database'); } else {",
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "pm.test('has an owner', () => pm.expect(pm.response.json().authorId).to.exist);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "24 Admin: hide the publication",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/admin/publications/{{publicationId}}/hide",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const pid = pm.collectionVariables.get('publicationId');",
+              "if (!pid) { pm.test.skip('no publication in the database'); } else {",
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "pm.test('hidden', () => pm.expect(pm.response.json().hidden).to.eql(true));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "25 Admin: list hidden publications",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/admin/publications?status=HIDDEN",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const pid = pm.collectionVariables.get('publicationId');",
+              "if (!pid) { pm.test.skip('no publication in the database'); } else {",
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "pm.test('contains it', () => pm.expect(pm.response.json().items.map(p => p.id)).to.include(pid));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "26 Admin: restore the publication",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/admin/publications/{{publicationId}}/restore",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const pid = pm.collectionVariables.get('publicationId');",
+              "if (!pid) { pm.test.skip('no publication in the database'); } else {",
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "pm.test('visible again', () => pm.expect(pm.response.json().hidden).to.eql(false));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "27 Admin: unknown publication",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/admin/publications/000000000000000000000000",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 404', () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "28 Admin: sign out",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/logout",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 204', () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "29 Member: sign in again (reactivated)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "30 Member: sign out",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/logout",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 204', () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

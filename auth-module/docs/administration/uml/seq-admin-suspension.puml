@@ -1,0 +1,48 @@
+@startuml seq-admin-suspension
+title Séquence : suspension d'un compte (administrateur)
+skinparam sequenceMessageAlign left
+skinparam maxMessageSize 260
+
+actor "Administrateur" as A
+actor "Membre suspendu" as M
+participant "Interface\n(React / Flutter)" as UI
+participant "AdminUser\nController" as C
+participant "AdminUser\nService" as S
+participant "SuspensionRules" as R
+database "MongoDB" as DB
+participant "CredentialsVersion\nFilter" as F
+
+A -> UI : « Suspend account » sur la fiche d'un membre
+UI --> A : confirmation « They will be signed out right away… »
+A -> UI : confirme
+UI -> C : POST /api/admin/users/{id}/suspend (CSRF)
+C -> S : suspend(adminId, id)
+S -> DB : findById(id)
+alt introuvable
+  S --> UI : 404
+else trouvé
+  S -> R : checkCanSuspend(adminId, id, role)
+  alt c'est l'administrateur lui-même ou un autre administrateur
+    R --> UI : 409 « can't be suspended »
+  else compte membre
+    alt déjà suspendu
+      S --> UI : 200 (rien à changer)
+    else actif
+      S -> S : user.suspend(now)\nstatus = SUSPENDED, credentialsVersion + 1
+      S -> DB : save(user)
+      S --> C : AdminUserResponse
+      C --> UI : 200 {status: "SUSPENDED"}
+      UI --> A : « Account suspended. »
+    end
+  end
+end
+
+== Effet sur le membre suspendu ==
+M -> F : requête avec son ancienne session
+F -> DB : findById(userId)
+F -> F : credentialsVersion de la session ≠ celle du compte
+F -> F : ferme la session
+F --> M : 401 (il doit se reconnecter)
+M -> C : POST /api/auth/login (bon mot de passe)
+C --> M : 403 « This account has been suspended. »
+@enduml

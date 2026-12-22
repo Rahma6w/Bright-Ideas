@@ -1,0 +1,18 @@
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 520px;
+  margin: 64px auto;
+  padding: 36px;
+  background: white;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 599px) {
+  .home {
+    margin: 16px;
+    padding: 24px;
+  }
+}

@@ -1,0 +1,42 @@
+@startuml seq-admin-liste-recherche
+title Séquence : liste, recherche et détail des comptes (administrateur)
+skinparam sequenceMessageAlign left
+skinparam maxMessageSize 260
+
+actor "Administrateur" as A
+participant "Interface\n(React / Flutter)" as UI
+participant "AdminUser\nController" as C
+participant "AdminUser\nService" as S
+database "MongoDB" as DB
+
+A -> UI : ouvre « Users »
+UI -> C : GET /api/admin/users?page=0&size=20
+C -> S : search(query, status, page, size)
+S -> S : borne page ≥ 0 et 1 ≤ size ≤ 50
+S -> DB : count(filtre) puis find(filtre, tri par date, page)
+DB --> S : comptes
+S --> C : PageResponse<AdminUserResponse>
+C --> UI : 200 {items, page, totalPages, totalItems}
+UI --> A : liste (nom, e-mail, rôle, statut, date)
+
+A -> UI : tape un texte / choisit un statut
+UI -> UI : attend 300 ms après la dernière frappe
+UI -> C : GET /api/admin/users?query=jean&status=SUSPENDED
+C -> S : search("jean", SUSPENDED, 0, 20)
+S -> S : SearchText.escape("jean")\n(les caractères spéciaux sont cherchés tels quels)
+S -> DB : nom ou e-mail contient « jean » (sans tenir compte de la casse)\net status = SUSPENDED
+DB --> S : comptes
+S --> UI : page de résultats
+UI --> A : liste filtrée, ou « No users match your search. »
+
+A -> UI : sélectionne un compte
+UI -> C : GET /api/admin/users/{id}
+C -> S : get(id)
+S -> DB : findById(id)
+alt compte introuvable
+  S --> UI : 404 « User not found. »
+else trouvé
+  S --> UI : 200 AdminUserResponse (jamais le mot de passe)
+  UI --> A : fiche du compte
+end
+@enduml

@@ -1,0 +1,101 @@
+@startuml class-admin
+title Diagramme de classes : administration
+skinparam classAttributeIconSize 0
+
+class User <<existant, complété>> {
+  - id : String
+  - fullName : String
+  - email : String
+  - role : Role
+  - status : AccountStatus
+  - suspendedAt : Instant
+  - credentialsVersion : int
+  + suspend(now : Instant)
+  + reactivate(now : Instant)
+  + isSuspended() : boolean
+}
+enum AccountStatus {
+  ACTIVE
+  SUSPENDED
+}
+enum Role {
+  GUEST
+  MEMBER
+  ADMIN
+}
+enum PublicationStatus {
+  VISIBLE
+  HIDDEN
+}
+
+class AdminUserController {
+  + search(query, status, page, size)
+  + get(id)
+  + suspend(id, admin)
+  + reactivate(id)
+}
+class AdminUserService {
+  + search(text, status, page, size) : PageResponse
+  + get(id) : AdminUserResponse
+  + suspend(adminId, targetId) : AdminUserResponse
+  + reactivate(targetId) : AdminUserResponse
+}
+class SuspensionRules <<utilitaire>> {
+  + checkCanSuspend(adminId, targetId, role)
+}
+class SearchText <<utilitaire>> {
+  + escape(text) : String
+}
+class AdminUserResponse <<DTO>>
+class PageResponse<T> <<DTO>>
+
+class AdminPublicationController {
+  + search(query, category, visibility, status, page, size)
+  + categories()
+  + get(id)
+  + hide(id, admin)
+  + restore(id)
+}
+class AdminPublicationService {
+  + search(...) : PageResponse
+  + categories() : List<String>
+  + get(id) : AdminPublicationResponse
+  + hide(adminId, id) : AdminPublicationResponse
+  + restore(id) : AdminPublicationResponse
+}
+class PublicationFields <<contrat avec le module publications>> {
+  noms des champs et de la collection
+}
+class AdminPublicationResponse <<DTO>>
+class IdForms <<utilitaire>>
+class Excerpt <<utilitaire>>
+
+interface UserRepository <<existant>>
+class MongoTemplate <<Spring Data>>
+class SecurityConfig <<existant>> {
+  /api/admin/** : hasRole(ADMIN)
+}
+class CredentialsVersionFilter <<existant>>
+
+User --> AccountStatus
+User --> Role
+AdminUserController --> AdminUserService
+AdminUserService --> UserRepository
+AdminUserService --> MongoTemplate
+AdminUserService ..> SuspensionRules
+AdminUserService ..> SearchText
+AdminUserService ..> AdminUserResponse
+AdminUserService ..> PageResponse
+AdminPublicationController --> AdminPublicationService
+AdminPublicationController ..> PublicationStatus
+AdminPublicationService --> MongoTemplate
+AdminPublicationService --> UserRepository : noms des auteurs
+AdminPublicationService ..> PublicationFields
+AdminPublicationService ..> IdForms
+AdminPublicationService ..> Excerpt
+AdminPublicationService ..> SearchText
+AdminPublicationService ..> AdminPublicationResponse
+SecurityConfig ..> AdminUserController : protège
+SecurityConfig ..> AdminPublicationController : protège
+CredentialsVersionFilter ..> User : ferme la session\nsi credentialsVersion change
+@enduml

@@ -1,0 +1,55 @@
+@startuml usecase-administration
+title Cas d'utilisation : administration (comptes et publications)
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Administrateur" as A
+actor "Membre" as M
+
+rectangle "Bright Ideas (Web et Mobile)" {
+  usecase "S'authentifier" as UC1
+  usecase "Consulter la liste des comptes" as UC2
+  usecase "Rechercher / filtrer les comptes" as UC3
+  usecase "Consulter le détail d'un compte" as UC4
+  usecase "Suspendre un compte" as UC5
+  usecase "Réactiver un compte" as UC6
+  usecase "Fermer les sessions du compte suspendu" as UC7
+  usecase "Consulter la liste des publications" as UC8
+  usecase "Rechercher / filtrer les publications" as UC9
+  usecase "Consulter le détail d'une publication" as UC10
+  usecase "Masquer une publication" as UC11
+  usecase "Rétablir une publication" as UC12
+  usecase "Confirmer l'action" as UC13
+}
+
+A --> UC1
+A --> UC2
+A --> UC4
+A --> UC5
+A --> UC6
+A --> UC8
+A --> UC10
+A --> UC11
+A --> UC12
+UC2 ..> UC1 : <<include>>
+UC8 ..> UC1 : <<include>>
+UC3 .> UC2 : <<extend>>
+UC9 .> UC8 : <<extend>>
+UC4 ..> UC2 : <<include>>
+UC10 ..> UC8 : <<include>>
+UC5 ..> UC13 : <<include>>
+UC6 ..> UC13 : <<include>>
+UC11 ..> UC13 : <<include>>
+UC12 ..> UC13 : <<include>>
+UC5 ..> UC7 : <<include>>
+UC7 -- M
+
+note bottom of UC5
+  Seuls les comptes membres se suspendent.
+  Un administrateur ne peut pas se suspendre lui-même.
+end note
+note bottom of UC11
+  Masquer ne supprime rien : le propriétaire et le contenu
+  de la publication ne changent pas, elle peut être rétablie.
+end note
+@enduml

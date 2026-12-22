@@ -1,0 +1,33 @@
+@startuml seq-admin-reactivation
+title Séquence : réactivation d'un compte (administrateur)
+skinparam sequenceMessageAlign left
+skinparam maxMessageSize 260
+
+actor "Administrateur" as A
+actor "Membre" as M
+participant "Interface\n(React / Flutter)" as UI
+participant "AdminUser\nController" as C
+participant "AdminUser\nService" as S
+database "MongoDB" as DB
+
+A -> UI : « Reactivate account » sur la fiche d'un compte suspendu
+UI -> C : POST /api/admin/users/{id}/reactivate (CSRF)
+C -> S : reactivate(id)
+S -> DB : findById(id)
+alt introuvable
+  S --> UI : 404 « User not found. »
+else trouvé
+  alt déjà actif
+    S --> UI : 200 (rien à changer)
+  else suspendu
+    S -> S : user.reactivate(now)\nstatus = ACTIVE, suspendedAt = null
+    S -> DB : save(user)
+    S --> C : AdminUserResponse
+    C --> UI : 200 {status: "ACTIVE"}
+    UI --> A : « Account reactivated. »
+  end
+end
+
+M -> C : POST /api/auth/login
+C --> M : 200 (il peut se reconnecter)
+@enduml

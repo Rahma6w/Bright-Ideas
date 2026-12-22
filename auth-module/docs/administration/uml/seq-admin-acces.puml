@@ -1,0 +1,47 @@
+@startuml seq-admin-acces
+title Séquence : connexion et autorisation de l'administrateur
+skinparam sequenceMessageAlign left
+skinparam maxMessageSize 260
+
+actor "Administrateur" as A
+participant "Interface\n(React /admin ou Flutter)" as UI
+participant "AuthController\n(existant)" as AC
+participant "AuthService\n(existant)" as AS
+database "MongoDB" as DB
+participant "SecurityConfig" as SEC
+participant "AdminUser\nController" as C
+
+A -> UI : saisit e-mail et mot de passe
+UI -> AC : POST /api/auth/login {email, password}
+AC -> AS : authenticate(email, password)
+AS -> DB : findByEmail(email)
+alt identifiants faux
+  AS --> UI : 401 « Incorrect email or password »
+else compte suspendu (mot de passe correct)
+  AS --> UI : 403 « This account has been suspended »
+else connexion réussie
+  AS --> AC : utilisateur
+  AC --> UI : 200 {id, fullName, email, role} + cookie de session
+  alt role = ADMIN
+    UI --> A : ouvre l'administration (liste des comptes)
+  else role = MEMBER (formulaire /admin)
+    UI -> AC : POST /api/auth/logout
+    UI --> A : « This account does not have administrator access. »
+  end
+end
+
+== Chaque appel à l'administration ==
+UI -> SEC : GET /api/admin/users (cookie de session)
+alt pas de session
+  SEC --> UI : 401
+else session MEMBER ou GUEST
+  SEC --> UI : 403
+else session ADMIN
+  SEC -> C : requête transmise
+  C --> UI : 200
+end
+note right of SEC
+  Règle : /api/admin/** → hasRole("ADMIN").
+  Le contrôle est fait par le serveur : l'écran ne sert qu'à l'affichage.
+end note
+@enduml

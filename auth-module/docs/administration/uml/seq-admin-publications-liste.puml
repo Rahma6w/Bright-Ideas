@@ -1,0 +1,49 @@
+@startuml seq-admin-publications-liste
+title Séquence : liste, recherche et détail des publications (administrateur)
+skinparam sequenceMessageAlign left
+skinparam maxMessageSize 260
+
+actor "Administrateur" as A
+participant "Interface\n(React / Flutter)" as UI
+participant "AdminPublication\nController" as C
+participant "AdminPublication\nService" as S
+database "MongoDB\n(collection des publications)" as DB
+participant "UserRepository" as U
+
+A -> UI : ouvre « Publications »
+UI -> C : GET /api/admin/publications/categories
+C -> S : categories()
+S -> DB : valeurs distinctes du champ category
+S --> UI : ["Community", "Tech", ...]
+UI -> C : GET /api/admin/publications?page=0&size=20
+C -> S : search(query, category, visibility, status, page, size)
+S -> S : borne page ≥ 0 et 1 ≤ size ≤ 50
+S -> DB : count(filtre) puis find(filtre, tri par created_at, page)
+DB --> S : publications (documents)
+S -> U : findAllById(identifiants des auteurs)
+U --> S : noms des auteurs (en une seule requête)
+S --> C : PageResponse<AdminPublicationResponse>
+C --> UI : 200 {items (résumés), page, totalPages, totalItems}
+UI --> A : liste (titre, auteur, catégorie, état, date)
+
+A -> UI : tape un texte / choisit une catégorie / un état
+UI -> UI : attend 300 ms après la dernière frappe
+UI -> C : GET /api/admin/publications?query=bench&category=Community&status=HIDDEN
+C -> S : search(...)
+S -> S : SearchText.escape(texte)
+S -> DB : titre ou description contient le texte,\ncategory = …, hidden = true (HIDDEN)\nou hidden ≠ true (VISIBLE)
+DB --> S : publications
+S --> UI : page de résultats
+UI --> A : liste filtrée, ou « No publications match your search. »
+
+A -> UI : sélectionne une publication
+UI -> C : GET /api/admin/publications/{id}
+C -> S : get(id)
+S -> DB : findOne(_id = id, sous forme texte ou ObjectId)
+alt introuvable
+  S --> UI : 404 « Publication not found. »
+else trouvée
+  S --> UI : 200 détail (description complète, auteur, dates, état)
+  UI --> A : fiche de la publication
+end
+@enduml

@@ -1,0 +1,53 @@
+@startuml seq-admin-publication-moderation
+title Séquence : masquer et rétablir une publication (administrateur)
+skinparam sequenceMessageAlign left
+skinparam maxMessageSize 260
+
+actor "Administrateur" as A
+participant "Interface\n(React / Flutter)" as UI
+participant "AdminPublication\nController" as C
+participant "AdminPublication\nService" as S
+database "MongoDB\n(collection des publications)" as DB
+
+== Masquer ==
+A -> UI : « Hide publication »
+UI --> A : confirmation « It will no longer be shown to members… »
+A -> UI : confirme
+UI -> C : POST /api/admin/publications/{id}/hide (CSRF)
+C -> S : hide(adminId, id)
+S -> DB : findOne(_id)
+alt introuvable
+  S --> UI : 404
+else déjà masquée
+  S --> UI : 200 (rien à changer)
+else visible
+  S -> DB : updateFirst(_id) $set hidden = true,\nhidden_at = maintenant, hidden_by = adminId
+  note right of DB
+    Seuls ces trois champs sont écrits :
+    author_id, title, description et les dates
+    de l'auteur ne sont jamais modifiés.
+  end note
+  S -> DB : findOne(_id)
+  S --> C : AdminPublicationResponse (hidden = true)
+  C --> UI : 200
+  UI --> A : « Publication hidden. » puis bouton « Restore publication »
+end
+
+== Rétablir ==
+A -> UI : « Restore publication »
+UI --> A : confirmation « It will be shown to members again. »
+A -> UI : confirme
+UI -> C : POST /api/admin/publications/{id}/restore (CSRF)
+C -> S : restore(id)
+S -> DB : findOne(_id)
+alt introuvable
+  S --> UI : 404
+else déjà visible
+  S --> UI : 200 (rien à changer)
+else masquée
+  S -> DB : updateFirst(_id) $set hidden = false,\n$unset hidden_at, hidden_by
+  S --> C : AdminPublicationResponse (hidden = false)
+  C --> UI : 200
+  UI --> A : « Publication restored. »
+end
+@enduml
