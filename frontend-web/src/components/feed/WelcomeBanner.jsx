@@ -1,13 +1,15 @@
 import ShareIdeaButton from '../common/ShareIdeaButton';
+import { useTranslation } from 'react-i18next';
 
 export default function WelcomeBanner() {
+  const { t } = useTranslation();
   return (
     <section className="welcome" aria-labelledby="welcome-title">
-      <p className="welcome__kicker">The future is a group project</p>
+      <p className="welcome__kicker">{t('The future is a group project')}</p>
       <h1 className="welcome__title" id="welcome-title">
-        What should exist next?
+        {t('What should exist next?')}
       </h1>
-      <p className="welcome__text">Big possibilities start with small conversations.</p>
+      <p className="welcome__text">{t('Big possibilities start with small conversations.')}</p>
       <ShareIdeaButton className="welcome__button" />
     </section>
   );

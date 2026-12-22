@@ -9,8 +9,10 @@ import AuthorInfo from '../post/AuthorInfo';
 import CommentForm from './CommentForm';
 import CommentItem from './CommentItem';
 import { categoryLabel } from '../../config/categories';
+import { useTranslation } from 'react-i18next';
 
 function DrawerPanel({ post, onClosed }) {
+  const { t } = useTranslation();
   const [isClosing, setIsClosing] = useState(false);
   const panelRef = useRef(null);
   const bodyRef = useRef(null);
@@ -49,7 +51,7 @@ function DrawerPanel({ post, onClosed }) {
           <h2 className="drawer__title" id="drawer-title">
             {pluralise(totalCount, 'reply', 'replies')}
           </h2>
-          <button type="button" className="icon-button" onClick={close} aria-label="Close replies">
+          <button type="button" className="icon-button" onClick={close} aria-label={t('Close replies')}>
             <X size={18} aria-hidden="true" />
           </button>
         </header>
@@ -64,10 +66,10 @@ function DrawerPanel({ post, onClosed }) {
             <p className="drawer__idea-text">{post.description}</p>
           </section>
 
-          {isLoading && <LoadingSpinner label="Loading replies…" />}
-          {error && <p className="drawer__note" role="alert">Replies could not be loaded.</p>}
+          {isLoading && <LoadingSpinner label={t('Loading replies…')} />}
+          {error && <p className="drawer__note" role="alert">{t('Replies could not be loaded.')}</p>}
           {!isLoading && !error && totalCount === 0 && (
-            <p className="drawer__note">No replies yet. Start the conversation.</p>
+            <p className="drawer__note">{t('No replies yet. Start the conversation.')}</p>
           )}
           {!isLoading && (
             <ul className="comment-list">

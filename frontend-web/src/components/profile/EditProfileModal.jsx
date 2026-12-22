@@ -5,8 +5,10 @@ import { useSubmit } from '../../hooks/useSubmit';
 import { checkName } from '../../utils/validation';
 import Field from '../common/Field';
 import Modal from '../common/Modal';
+import { useTranslation } from 'react-i18next';
 
 export default function EditProfileModal({ onSaved, onClose }) {
+  const { t } = useTranslation();
   const { currentUser, setCurrentUser, showToast } = useApp();
   const [form, setForm] = useState({
     name: currentUser.name,
@@ -26,20 +28,20 @@ export default function EditProfileModal({ onSaved, onClose }) {
   });
 
   return (
-    <Modal title="Edit profile" onClose={onClose}>
+    <Modal title={t('Edit profile')} onClose={onClose}>
       <form className="form" onSubmit={handleSubmit} noValidate>
         {serverError && <p className="alert alert--error" role="alert">{serverError}</p>}
-        <Field label="Name" maxLength={80} value={form.name} onChange={change('name')} error={errors.name} data-autofocus />
-        <Field label="Bio" as="textarea" rows={3} maxLength={500} value={form.bio} onChange={change('bio')} error={errors.bio} />
-        <Field label="Location" maxLength={80} value={form.location} onChange={change('location')} error={errors.location} />
+        <Field label={t('Name')} maxLength={80} value={form.name} onChange={change('name')} error={errors.name} data-autofocus />
+        <Field label={t('Bio')} as="textarea" rows={3} maxLength={500} value={form.bio} onChange={change('bio')} error={errors.bio} />
+        <Field label={t('Location')} maxLength={80} value={form.location} onChange={change('location')} error={errors.location} />
         <label className="field">
-          <span>Profile picture</span>
+          <span>{t('Profile picture')}</span>
           <input type="file" accept="image/png,image/jpeg,image/gif,image/webp" onChange={(event) => setAvatarFile(event.target.files[0] ?? null)} />
         </label>
         <div className="form__actions">
-          <button type="button" className="button button--secondary" onClick={onClose}>Cancel</button>
+          <button type="button" className="button button--secondary" onClick={onClose}>{t('Cancel')}</button>
           <button type="submit" className="button button--primary" disabled={isSending}>
-            {isSending ? 'Saving…' : 'Save changes'}
+            {isSending ? t('Saving…') : t('Save changes')}
           </button>
         </div>
       </form>

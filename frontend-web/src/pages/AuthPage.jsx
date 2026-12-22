@@ -6,17 +6,19 @@ import Presentation from '../components/auth/Presentation';
 import RegisterForm from '../components/auth/RegisterForm';
 import ResetPasswordForm from '../components/auth/ResetPasswordForm';
 import { useApp } from '../context/AppContext';
+import { useTranslation } from 'react-i18next';
 
 /** Sign in, registration and password reset. */
 export default function AuthPage() {
+  const { t } = useTranslation();
   const { route, query, navigate, signOut } = useApp();
   const [notice, setNotice] = useState('');
 
   if (route === 'terms') {
     return (
       <main className="auth-legal">
-        <h1>Terms of Service and Community Guidelines</h1>
-        <p>This text has not been published yet.</p>
+        <h1>{t('Terms of Service and Community Guidelines')}</h1>
+        <p>{t('This text has not been published yet.')}</p>
         <button type="button" className="button button--secondary" onClick={() => navigate('signin')}>
           Back
         </button>

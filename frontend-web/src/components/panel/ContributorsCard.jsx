@@ -2,14 +2,16 @@ import { useApp } from '../../context/AppContext';
 import { useAsync } from '../../hooks/useAsync';
 import { api } from '../../api';
 import { formatNumber } from '../../utils/format';
+import { useTranslation } from 'react-i18next';
 
 export default function ContributorsCard() {
+  const { t } = useTranslation();
   const { data: people } = useAsync(api.getContributors);
   const { openProfile } = useApp();
 
   return (
     <section className="panel-card">
-      <h2 className="panel-card__title">People who lift us up</h2>
+      <h2 className="panel-card__title">{t('People who lift us up')}</h2>
       <ul className="panel-list">
         {(people ?? []).map((person) => (
           <li key={person.userId}>
@@ -17,7 +19,7 @@ export default function ContributorsCard() {
               <span className="contributor__name">{person.name}</span>
               <span className="contributor__points">
                 {formatNumber(person.reputation)}
-                <span className="visually-hidden"> reputation points</span>
+                <span className="visually-hidden"> {t('reputation points')}</span>
               </span>
             </button>
           </li>

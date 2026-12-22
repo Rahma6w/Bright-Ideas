@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../config/strings.dart';
 import 'package:provider/provider.dart';
 
 import '../config/app_theme.dart';
@@ -27,15 +28,15 @@ class SavedScreen extends StatelessWidget {
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
           children: [
-            const Text('Saved ideas', style: TextStyle(color: AppColors.heading, fontWeight: FontWeight.w700, fontSize: 28)),
+            Text(tr('Saved ideas'), style: TextStyle(color: AppColors.heading, fontWeight: FontWeight.w700, fontSize: 28)),
             const SizedBox(height: 4),
-            const Text('Ideas you want to come back to.', style: TextStyle(color: AppColors.muted)),
+            Text(tr('Ideas you want to come back to.'), style: TextStyle(color: AppColors.muted)),
             const SizedBox(height: 16),
             if (!session.isSignedIn) ...[
               const EmptyMessage(title: 'Sign in to see your saved ideas', text: 'Saved ideas belong to your account.'),
               FilledButton(
                 onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const LoginScreen())),
-                child: const Text('Sign in'),
+                child: Text(tr('Sign in')),
               ),
             ] else if (saved.isLoading && saved.items.isEmpty)
               const Loading()

@@ -1,8 +1,10 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { api, getToken, setToken, SIGNED_OUT_EVENT } from '../api';
+import { DEV_ADMIN } from '../config/devAdmin';
 import { DEFAULT_FILTERS } from '../config/feed';
-import { HOME_ROUTE } from '../config/navigation';
+import { HOME_ROUTE, STAFF_ROUTE } from '../config/navigation';
 import { useHashRoute } from '../hooks/useHashRoute';
+import { usePolling } from '../hooks/usePolling';
 import { useToasts } from '../hooks/useToasts';
 
 const AppContext = createContext(null);
@@ -33,12 +35,14 @@ export function AppProvider({ children }) {
   // What changed on posts since they were loaded: { [postId]: fields of the post }
   const [postChanges, setPostChanges] = useState({});
   const [savedIds, setSavedIds] = useState([]);
+  const [unreadMessages, setUnreadMessages] = useState(0);
   const [filters, setFilters] = useState(DEFAULT_FILTERS);
   const [commentsPost, setCommentsPost] = useState(null);
   const [profileUserId, setProfileUserId] = useState(null);
   const { route, param, query, navigate } = useHashRoute(HOME_ROUTE);
   const { toasts, showToast, dismissToast } = useToasts();
   const userId = currentUser?.userId ?? null;
+  const devLoginTried = useRef(false);
 
   const restoreSession = useCallback(() => {
     if (!getToken()) {
@@ -84,6 +88,37 @@ export function AppProvider({ children }) {
       cancelled = true;
     };
   }, [userId]);
+
+  /** Asks the server how many messages are waiting; the Messages page calls it after reading. */
+  const refreshUnread = useCallback(() => {
+    if (!userId) {
+      setUnreadMessages(0);
+      return;
+    }
+    api.getUnreadCount().then(({ count }) => setUnreadMessages(count), () => {});
+  }, [userId]);
+
+  useEffect(refreshUnread, [refreshUnread]);
+  usePolling(refreshUnread, 20000, Boolean(userId));
+  // Development shortcut: the staff dashboard signs in as the test admin (once per page load,
+  // so signing out by hand is respected). Turned off in production builds.
+  const isAdmin = currentUser?.role === 'ADMIN';
+  useEffect(() => {
+    if (route !== STAFF_ROUTE || isStarting || startError || isAdmin) return;
+    if (!DEV_ADMIN.enabled || devLoginTried.current) return;
+    devLoginTried.current = true;
+    api.login({ email: DEV_ADMIN.email, password: DEV_ADMIN.password }).then(
+      ({ token, user }) => {
+        setToken(token);
+        writeGuest(false);
+        setIsGuest(false);
+        setPostChanges({});
+        setCurrentUser(user);
+        showToast('Signed in as the test admin (development mode)');
+      },
+      () => showToast('The test admin could not sign in. Is the backend running with DEV_ADMIN=true?'),
+    );
+  }, [route, isStarting, startError, isAdmin, showToast]);
 
   // Overlays belong to the page they were opened on.
   useEffect(() => {
@@ -151,7 +186,7 @@ export function AppProvider({ children }) {
     () => ({
       currentUser, setCurrentUser, isGuest, isStarting, startError, restoreSession,
       signIn, signOut, enterAsGuest, requireSignIn,
-      postChanges, changePost, savedIds, markSaved,
+      postChanges, changePost, savedIds, markSaved, unreadMessages, refreshUnread,
       filters, updateFilters, resetFilters,
       route, param, query, navigate,
       commentsPost,
@@ -163,7 +198,7 @@ export function AppProvider({ children }) {
       toasts, showToast, dismissToast,
     }),
     [currentUser, isGuest, isStarting, startError, restoreSession, signIn, signOut, enterAsGuest,
-      requireSignIn, postChanges, changePost, savedIds, markSaved, filters, updateFilters,
+      requireSignIn, postChanges, changePost, savedIds, markSaved, unreadMessages, refreshUnread, filters, updateFilters,
       resetFilters, route, param, query, navigate, commentsPost, profileUserId, toasts,
       showToast, dismissToast],
   );

@@ -1,5 +1,7 @@
 import { useCallback, useRef } from 'react';
-import { X } from 'lucide-react';
+import { Flag, X } from 'lucide-react';
+import { useState } from 'react';
+import ReportDialog from '../post/ReportDialog';
 import { api } from '../../api';
 import { ALL_CATEGORIES } from '../../config/categories';
 import { HOME_ROUTE, PROFILE_ROUTE } from '../../config/navigation';
@@ -9,9 +11,12 @@ import { useDialog } from '../../hooks/useDialog';
 import { formatNumber } from '../../utils/format';
 import Avatar from '../common/Avatar';
 import LoadingSpinner from '../common/LoadingSpinner';
+import { useTranslation } from 'react-i18next';
 
 function ProfileDialog({ userId, onClose }) {
-  const { updateFilters, navigate, closeComments } = useApp();
+  const { t } = useTranslation();
+  const { currentUser, updateFilters, navigate, closeComments, requireSignIn } = useApp();
+  const [isReporting, setIsReporting] = useState(false);
   const ref = useRef(null);
   useDialog(ref, onClose);
   const load = useCallback(() => api.getProfile(userId), [userId]);
@@ -37,29 +42,35 @@ function ProfileDialog({ userId, onClose }) {
         className="modal__panel"
         role="dialog"
         aria-modal="true"
-        aria-label={user ? `${user.name}’s profile` : 'Profile'}
+        aria-label={user ? `${user.name}’s profile` : t('Profile')}
         tabIndex={-1}
       >
-        <button type="button" className="icon-button modal__close" onClick={onClose} aria-label="Close profile">
+        <button type="button" className="icon-button modal__close" onClick={onClose} aria-label={t('Close profile')}>
           <X size={18} aria-hidden="true" />
         </button>
-        {error && <p role="alert">This profile could not be loaded.</p>}
-        {!user && !error && <LoadingSpinner label="Loading profile…" />}
+        {error && <p role="alert">{t('This profile could not be loaded.')}</p>}
+        {!user && !error && <LoadingSpinner label={t('Loading profile…')} />}
         {user && (
           <div className="profile">
             <Avatar user={user} size={72} />
             <h2 className="profile__name">{user.name}</h2>
             <p className="profile__points">{formatNumber(user.reputation)} reputation points</p>
             <p className="profile__bio">{user.bio}</p>
+            {currentUser?.userId !== user.userId && (
+              <button type="button" className="button button--secondary profile-card__report"
+                onClick={() => requireSignIn('report a profile') && setIsReporting(true)}>
+                <Flag size={14} aria-hidden="true" /> {t('Report profile')}
+              </button>
+            )}
             <button type="button" className="button button--primary" onClick={showIdeas}>
-              See their ideas
+              {t('See their ideas')}
             </button>
             <button
               type="button"
               className="button button--secondary"
               onClick={() => leaveTo(`${PROFILE_ROUTE}/${user.userId}`)}
             >
-              View full profile
+              {t('View full profile')}
             </button>
           </div>
         )}

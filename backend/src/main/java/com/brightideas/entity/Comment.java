@@ -13,10 +13,15 @@ public class Comment {
     @Indexed private String userId;
     private String body;
     private LocalDateTime createdAt;
+    private boolean warmWelcome;
 
     protected Comment() {}
     public Comment(String postId, String userId, String body) {
+        this(postId, userId, body, false);
+    }
+    public Comment(String postId, String userId, String body, boolean warmWelcome) {
         this.postId = postId; this.userId = userId; this.body = body; this.createdAt = LocalDateTime.now();
+        this.warmWelcome = warmWelcome;
     }
     public void backdate(LocalDateTime time) { this.createdAt = time; }
     public String getCommentId() { return commentId; }
@@ -24,4 +29,5 @@ public class Comment {
     public String getUserId() { return userId; }
     public String getBody() { return body; }
     public LocalDateTime getCreatedAt() { return createdAt; }
+    public boolean isWarmWelcome() { return warmWelcome; }
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../config/app_theme.dart';
+import '../config/strings.dart';
 import '../models/comment.dart';
 import '../models/post.dart';
 import '../services/api_client.dart';
@@ -13,6 +14,7 @@ import '../widgets/avatar.dart';
 import '../widgets/category_badge.dart';
 import '../widgets/net_image.dart';
 import '../widgets/post_actions_bar.dart';
+import '../widgets/report_sheet.dart';
 import '../widgets/state_messages.dart';
 import 'login_screen.dart';
 
@@ -132,7 +134,21 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
     final cover = post.coverImage;
     final replyTotal = _loading || _error != null ? post.replyCount : _comments.length;
     return Scaffold(
-      appBar: AppTheme.appBar(title: 'Idea'),
+      appBar: AppTheme.appBar(
+        title: 'Idea',
+        actions: [
+          if (context.watch<SessionController>().user?.userId != _post.author.userId)
+            IconButton(
+              tooltip: tr('Report idea'),
+              icon: const Icon(Icons.flag_outlined),
+              onPressed: () async {
+                if (await context.read<SessionController>().ensureSignedIn() && context.mounted) {
+                  showReportSheet(context, isProfile: false, targetId: _post.postId);
+                }
+              },
+            ),
+        ],
+      ),
       body: Column(
         children: [
           Expanded(

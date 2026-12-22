@@ -18,8 +18,9 @@ public class ReactionService {
     private final PostService postService;
     private final UserService userService;
     private final PostAssembler postAssembler;
-    public ReactionService(MongoTemplate mongoTemplate, PostService postService, UserService userService, PostAssembler postAssembler) {
-        this.mongoTemplate = mongoTemplate; this.postService = postService; this.userService = userService; this.postAssembler = postAssembler;
+    private final BadgeService badgeService;
+    public ReactionService(MongoTemplate mongoTemplate, PostService postService, UserService userService, PostAssembler postAssembler, BadgeService badgeService) {
+        this.mongoTemplate = mongoTemplate; this.postService = postService; this.userService = userService; this.postAssembler = postAssembler; this.badgeService = badgeService;
     }
 
     /** Adds the reaction, or replaces the other one. */
@@ -31,13 +32,21 @@ public class ReactionService {
         boolean wasFire = previous != null && previous.getType() == ReactionType.FIRE;
         boolean isFire = type == ReactionType.FIRE;
         if (wasFire != isFire) changeReputation(post, userId, isFire ? 1 : -1);
+        if (wasFire != isFire) {
+            badgeService.refresh(userId);
+            if (!post.getUserId().equals(userId)) badgeService.refresh(post.getUserId());
+        }
         return postAssembler.toResponse(post, userId);
     }
 
     public PostResponse remove(String postId, String userId) {
         Post post = reactablePost(postId, userId);
         Reaction removed = mongoTemplate.findAndRemove(byId(postId, userId), Reaction.class);
-        if (removed != null && removed.getType() == ReactionType.FIRE) changeReputation(post, userId, -1);
+        if (removed != null && removed.getType() == ReactionType.FIRE) {
+            changeReputation(post, userId, -1);
+            badgeService.refresh(userId);
+            if (!post.getUserId().equals(userId)) badgeService.refresh(post.getUserId());
+        }
         return postAssembler.toResponse(post, userId);
     }
 

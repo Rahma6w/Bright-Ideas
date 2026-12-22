@@ -5,21 +5,23 @@ import { api } from '../api';
 import { HOME_ROUTE } from '../config/navigation';
 import { useApp } from '../context/AppContext';
 import { useAsync } from '../hooks/useAsync';
+import { useTranslation } from 'react-i18next';
 
 function SavedContent() {
+  const { t } = useTranslation();
   const { navigate, postChanges } = useApp();
   const { data, error, isLoading } = useAsync(api.getSavedPosts);
 
-  if (isLoading) return <LoadingSpinner label="Loading saved ideas…" />;
-  if (error) return <p role="alert">Saved ideas could not be loaded.</p>;
+  if (isLoading) return <LoadingSpinner label={t('Loading saved ideas…')} />;
+  if (error) return <p role="alert">{t('Saved ideas could not be loaded.')}</p>;
   // A card disappears as soon as it is unsaved, without reloading.
   const posts = data.filter((post) => postChanges[post.postId]?.saved !== false);
   if (posts.length === 0) {
     return (
       <EmptyState
-        title="Nothing saved yet"
-        message="Select “Save” on any idea and it will wait for you here."
-        actionLabel="Browse the home feed"
+        title={t('Nothing saved yet')}
+        message={t('Select “Save” on any idea and it will wait for you here.')}
+        actionLabel={t('Browse the home feed')}
         onAction={() => navigate(HOME_ROUTE)}
       />
     );
@@ -28,21 +30,22 @@ function SavedContent() {
 }
 
 export default function SavedPostsPage() {
+  const { t } = useTranslation();
   const { currentUser, navigate } = useApp();
 
   return (
     <div className="page">
       <header className="page__header">
-        <h1 className="page__title">Saved &amp; favourites</h1>
-        <p className="page__subtitle">Ideas you keep close.</p>
+        <h1 className="page__title">{t('Saved & favourites')}</h1>
+        <p className="page__subtitle">{t('Ideas you keep close.')}</p>
       </header>
       {currentUser ? (
         <SavedContent />
       ) : (
         <EmptyState
-          title="Sign in to keep ideas"
-          message="Saved ideas belong to your account."
-          actionLabel="Sign in"
+          title={t('Sign in to keep ideas')}
+          message={t('Saved ideas belong to your account.')}
+          actionLabel={t('Sign in')}
           onAction={() => navigate('signin')}
         />
       )}

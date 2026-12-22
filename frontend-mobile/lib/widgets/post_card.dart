@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../config/app_theme.dart';
 import '../models/post.dart';
 import '../utils/format.dart';
+import '../screens/member_profile_screen.dart';
 import 'avatar.dart';
 import 'category_badge.dart';
 import 'net_image.dart';
@@ -37,7 +38,10 @@ class PostCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Avatar(name: post.author.name, url: post.author.avatarUrl),
+                  GestureDetector(
+                    onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => MemberProfileScreen(userId: post.author.userId))),
+                    child: Avatar(name: post.author.name, url: post.author.avatarUrl),
+                  ),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
@@ -48,6 +52,10 @@ class PostCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 8),
+                  if (post.isTrending) ...[
+                    const _TrendingBadge(),
+                    const SizedBox(width: 6),
+                  ],
                   CategoryBadge(post.category),
                 ],
               ),
@@ -75,6 +83,27 @@ class PostCard extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Shown once gifts have pushed the idea up.
+class _TrendingBadge extends StatelessWidget {
+  const _TrendingBadge();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+      decoration: BoxDecoration(color: AppColors.fireSoft, borderRadius: BorderRadius.circular(999)),
+      child: const Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.local_fire_department, size: 14, color: AppColors.fire),
+          SizedBox(width: 3),
+          Text('Trending', style: TextStyle(color: AppColors.fire, fontWeight: FontWeight.w700, fontSize: 11)),
+        ],
       ),
     );
   }

@@ -17,10 +17,12 @@ public class ProfileService {
     private final CommentService commentService;
     private final ReactionRepository reactionRepository;
     private final PostAssembler postAssembler;
+    private final BadgeService badgeService;
     public ProfileService(UserRepository userRepository, UserService userService, PostService postService, CommentService commentService,
-            ReactionRepository reactionRepository, PostAssembler postAssembler) {
+            ReactionRepository reactionRepository, PostAssembler postAssembler, BadgeService badgeService) {
         this.userRepository = userRepository; this.userService = userService; this.postService = postService;
         this.commentService = commentService; this.reactionRepository = reactionRepository; this.postAssembler = postAssembler;
+        this.badgeService = badgeService;
     }
 
     public UserResponse me(String userId) { return UserResponse.from(userService.getActiveUser(userId)); }
@@ -28,7 +30,10 @@ public class ProfileService {
     public UserResponse update(String userId, ProfileRequest request) {
         User user = userService.getActiveUser(userId);
         user.updateProfile(request.name().trim(), trimmed(request.bio()), trimmed(request.location()), MediaUrls.optionalImage(request.avatarUrl()));
-        return UserResponse.from(userRepository.save(user));
+        User saved = userRepository.save(user);
+        // A photo and a bio can earn the New Thinker badge.
+        badgeService.refresh(userId);
+        return UserResponse.from(userRepository.findById(userId).orElse(saved));
     }
 
     public ProfileResponse profile(String userId, String viewerId) {

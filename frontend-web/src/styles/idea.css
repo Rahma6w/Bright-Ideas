@@ -73,7 +73,27 @@
 .reaction--fire.is-active { border-color: var(--color-fire); background: var(--color-fire); color: #fff; }
 .reaction--ice.is-active { border-color: var(--color-ice); background: var(--color-ice); color: #fff; }
 .reaction__icon { display: inline-flex; font-size: 11px; line-height: 1; }
-.reaction.is-active .reaction__icon { animation: pop 380ms ease; }
+.reaction { position: relative; }
+.reaction__icon { align-items: center; }
+
+/* Fire: the flame flares up and flickers, and a ring of heat spreads out of the button. */
+.reaction--fire.is-active .reaction__icon { animation: flame-flare 560ms ease-out; transform-origin: 50% 90%; }
+.reaction--fire.is-active .reaction__icon svg { fill: currentColor; }
+.reaction--fire.is-active { animation: heat-ring 620ms ease-out; }
+
+/* Ice: a quick shiver with a flash, and a small sparkle twinkles at the corner. */
+.reaction--ice.is-active .reaction__icon { animation: ice-shiver 480ms ease-in-out; }
+.reaction--ice.is-active::after {
+  content: '✦';
+  position: absolute;
+  top: -5px;
+  right: 6px;
+  color: #7fb4cf;
+  font-size: 11px;
+  line-height: 1;
+  pointer-events: none;
+  animation: ice-twinkle 700ms ease-out both;
+}
 
 .reply-button {
   min-height: 24px;
@@ -107,4 +127,29 @@
   .idea-actions { align-items: center; }
   .reaction { height: 40px; padding: 0 10px; }
   .reply-button, .save-button { min-height: 36px; }
+}
+
+@keyframes flame-flare {
+  0% { transform: scale(0.5) translateY(3px); opacity: 0.4; }
+  30% { transform: scale(1.25, 1.6) translateY(-2px) rotate(-7deg); opacity: 1; }
+  55% { transform: scale(1.05, 1.3) rotate(6deg); }
+  78% { transform: scale(1.1, 1.2) rotate(-3deg); }
+  100% { transform: none; }
+}
+@keyframes heat-ring {
+  0% { box-shadow: 0 0 0 0 rgba(199, 95, 36, 0.55); }
+  100% { box-shadow: 0 0 0 10px rgba(199, 95, 36, 0); }
+}
+@keyframes ice-shiver {
+  0% { transform: none; filter: none; }
+  15% { transform: translateX(-1.5px) rotate(-6deg); filter: brightness(1.5) saturate(1.4); }
+  30% { transform: translateX(1.5px) rotate(6deg); }
+  45% { transform: translateX(-1px) rotate(-4deg); filter: brightness(1.3); }
+  60% { transform: translateX(1px) rotate(3deg); }
+  100% { transform: none; filter: none; }
+}
+@keyframes ice-twinkle {
+  0% { opacity: 0; transform: scale(0.2) rotate(0); }
+  35% { opacity: 1; transform: scale(1.3) rotate(45deg); }
+  100% { opacity: 0; transform: scale(0.8) rotate(90deg); }
 }

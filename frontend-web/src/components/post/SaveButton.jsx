@@ -1,7 +1,9 @@
 import { Star } from 'lucide-react';
 import { useSavePost } from '../../hooks/usePost';
+import { useTranslation } from 'react-i18next';
 
 export default function SaveButton({ post }) {
+  const { t } = useTranslation();
   const { isSaved, toggleSave } = useSavePost(post);
 
   return (
@@ -12,7 +14,7 @@ export default function SaveButton({ post }) {
       onClick={toggleSave}
     >
       <Star size={14} strokeWidth={2.4} fill={isSaved ? 'currentColor' : 'none'} aria-hidden="true" />
-      {isSaved ? 'Saved' : 'Save'}
+      {isSaved ? t('Saved') : t('Save')}
     </button>
   );
 }

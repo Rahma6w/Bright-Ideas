@@ -1,4 +1,4 @@
-/** Same rules as the backend, so mistakes show up before a request is sent. */
+/** Same rules as the backend, so mistakes show up before a request is sent. The Field component translates the messages. */
 export function checkName(name) {
   return name.trim().length < 2 ? 'Enter your full name.' : '';
 }
@@ -21,5 +21,8 @@ export function checkPassword(password) {
 }
 
 /** Files accepted by /api/media. */
-export const FILE_PATTERN = /\.(png|jpe?g|gif|webp|pdf|docx?|pptx?)$/i;
+export const FILE_PATTERN = /\.(png|jpe?g|gif|webp|pdf|docx?|pptx?|mp4|webm|mov)$/i;
 export const MAX_FILE_SIZE = 20 * 1024 * 1024;
+export const MAX_VIDEO_SIZE = 50 * 1024 * 1024;
+export const isVideo = (name) => /\.(mp4|webm|mov)$/i.test(name);
+export const sizeLimitFor = (name) => (isVideo(name) ? MAX_VIDEO_SIZE : MAX_FILE_SIZE);

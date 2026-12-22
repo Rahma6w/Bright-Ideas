@@ -3,8 +3,10 @@ import { api, mediaSrc } from '../../api';
 import { useApp } from '../../context/AppContext';
 import { useAsync } from '../../hooks/useAsync';
 import AddProjectModal from './AddProjectModal';
+import { useTranslation } from 'react-i18next';
 
 function ProjectList({ userId, isOwner, onChanged }) {
+  const { t } = useTranslation();
   const { showToast } = useApp();
   const load = useCallback(() => api.getUserProjects(userId), [userId]);
   const { data: projects, error, isLoading } = useAsync(load);
@@ -19,9 +21,9 @@ function ProjectList({ userId, isOwner, onChanged }) {
     }
   };
 
-  if (isLoading) return <p className="muted">Loading the workbench…</p>;
-  if (error) return <p role="alert">The workbench could not be loaded.</p>;
-  if (projects.length === 0) return <p className="muted">Nothing on the workbench yet.</p>;
+  if (isLoading) return <p className="muted">{t('Loading the workbench…')}</p>;
+  if (error) return <p role="alert">{t('The workbench could not be loaded.')}</p>;
+  if (projects.length === 0) return <p className="muted">{t('Nothing on the workbench yet.')}</p>;
 
   return (
     <ul className="workbench">
@@ -46,6 +48,7 @@ function ProjectList({ userId, isOwner, onChanged }) {
 }
 
 export default function Workbench({ userId, isOwner }) {
+  const { t } = useTranslation();
   const [isAdding, setIsAdding] = useState(false);
   // A new version reloads the list.
   const [version, setVersion] = useState(0);
@@ -54,7 +57,7 @@ export default function Workbench({ userId, isOwner }) {
   return (
     <section>
       <div className="section-head">
-        <h2 className="section-title">On the workbench</h2>
+        <h2 className="section-title">{t('On the workbench')}</h2>
         {isOwner && (
           <button type="button" className="button button--secondary" onClick={() => setIsAdding(true)}>
             + Add feature

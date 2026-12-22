@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../config/strings.dart';
 
 import '../config/app_theme.dart';
 
@@ -21,7 +22,7 @@ class ErrorMessage extends StatelessWidget {
           OutlinedButton(
             onPressed: onRetry,
             style: OutlinedButton.styleFrom(minimumSize: const Size(120, 40)),
-            child: const Text('Try again'),
+            child: Text(tr('Try again')),
           ),
         ],
       ),

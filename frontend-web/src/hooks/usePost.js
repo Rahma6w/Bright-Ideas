@@ -1,3 +1,4 @@
+import i18n from '../i18n';
 import { useState } from 'react';
 import { api } from '../api';
 import { useApp } from '../context/AppContext';
@@ -48,7 +49,7 @@ export function useSavePost(post) {
     try {
       await (isSaved ? api.unsavePost(post.postId) : api.savePost(post.postId));
       markSaved(post.postId, !isSaved);
-      showToast(isSaved ? 'Removed from Saved & favourites' : 'Saved to Saved & favourites');
+      showToast(isSaved ? i18n.t('Removed from Saved & favourites') : i18n.t('Saved to Saved & favourites'));
     } catch (error) {
       showToast(error.message);
     } finally {

@@ -70,6 +70,21 @@ class AppUser {
         reputation: (json['reputation'] as num?)?.toInt() ?? 0,
       );
 
+  /// The same member with a new Sparks balance (after a purchase or a gift).
+  AppUser withCredits(int newCredits) => AppUser(
+        userId: userId,
+        name: name,
+        username: username,
+        email: email,
+        role: role,
+        bio: bio,
+        location: location,
+        avatarUrl: avatarUrl,
+        badges: badges,
+        credits: newCredits,
+        reputation: reputation,
+      );
+
   UserSummary toSummary() => UserSummary(
         userId: userId,
         name: name,

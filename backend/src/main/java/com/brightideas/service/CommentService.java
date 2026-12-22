@@ -5,10 +5,12 @@ import com.brightideas.dto.UserSummary;
 import com.brightideas.entity.Comment;
 import com.brightideas.entity.Post;
 import com.brightideas.entity.PostStatus;
+import com.brightideas.entity.User;
 import com.brightideas.repository.CommentRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+import java.time.LocalDateTime;
 import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -18,8 +20,9 @@ public class CommentService {
     private final CommentRepository commentRepository;
     private final PostService postService;
     private final UserService userService;
-    public CommentService(CommentRepository commentRepository, PostService postService, UserService userService) {
-        this.commentRepository = commentRepository; this.postService = postService; this.userService = userService;
+    private final BadgeService badgeService;
+    public CommentService(CommentRepository commentRepository, PostService postService, UserService userService, BadgeService badgeService) {
+        this.commentRepository = commentRepository; this.postService = postService; this.userService = userService; this.badgeService = badgeService;
     }
 
     /** Replies of one idea, oldest first. */
@@ -34,8 +37,17 @@ public class CommentService {
         UserSummary author = UserSummary.from(userService.getActiveUser(userId));
         Post post = postService.visiblePost(postId, userId);
         if (post.getStatus() != PostStatus.ACTIVE) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Publish the idea before replying to it.");
-        Comment comment = commentRepository.save(new Comment(postId, userId, body.trim()));
+        boolean warmWelcome = isWarmWelcome(post, userId);
+        Comment comment = commentRepository.save(new Comment(postId, userId, body.trim(), warmWelcome));
+        badgeService.refresh(userId);
         return CommentResponse.from(comment, post.getTitle(), author);
+    }
+
+    private boolean isWarmWelcome(Post post, String commenterId) {
+        if (post.getUserId().equals(commenterId)) return false;
+        User ideaAuthor = userService.getUser(post.getUserId());
+        LocalDateTime joinedAfter = LocalDateTime.now().minusDays(30);
+        return ideaAuthor.getCreatedAt() != null && !ideaAuthor.getCreatedAt().isBefore(joinedAfter);
     }
 
     /** Replies written by one member, on ideas the viewer may see, newest first. */

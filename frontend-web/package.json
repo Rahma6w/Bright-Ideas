@@ -17,9 +17,11 @@
     "not dead"
   ],
   "dependencies": {
+    "i18next": "^27.2.16",
     "lucide-react": "^1.0.1",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "react-i18next": "^18.0.4"
   },
   "devDependencies": {
     "@babel/core": "^7.28.0",

@@ -1,8 +1,10 @@
 import EmptyState from '../components/common/EmptyState';
 import { HOME_ROUTE } from '../config/navigation';
 import { useApp } from '../context/AppContext';
+import { useTranslation } from 'react-i18next';
 
 export default function PlaceholderPage({ title }) {
+  const { t } = useTranslation();
   const { navigate } = useApp();
 
   return (
@@ -11,9 +13,9 @@ export default function PlaceholderPage({ title }) {
         <h1 className="page__title">{title}</h1>
       </header>
       <EmptyState
-        title="This space is still being built"
-        message="No one in the team has built this page yet."
-        actionLabel="Back to home feed"
+        title={t('This space is still being built')}
+        message={t('No one in the team has built this page yet.')}
+        actionLabel={t('Back to home feed')}
         onAction={() => navigate(HOME_ROUTE)}
       />
     </div>

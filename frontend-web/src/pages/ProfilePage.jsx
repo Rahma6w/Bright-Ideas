@@ -8,15 +8,17 @@ import ProfileCard from '../components/profile/ProfileCard';
 import Workbench from '../components/profile/Workbench';
 import { useApp } from '../context/AppContext';
 import { useAsync } from '../hooks/useAsync';
+import { useTranslation } from 'react-i18next';
 
 function Profile({ userId, onChanged }) {
+  const { t } = useTranslation();
   const { currentUser } = useApp();
   const isOwner = currentUser?.userId === userId;
   const load = useCallback(() => api.getProfile(userId), [userId]);
   const { data: profile, error, isLoading } = useAsync(load);
   const [isEditing, setIsEditing] = useState(false);
 
-  if (isLoading) return <LoadingSpinner label="Loading profile…" />;
+  if (isLoading) return <LoadingSpinner label={t('Loading profile…')} />;
   if (error) return <p className="alert alert--error" role="alert">{error.message}</p>;
 
   return (
@@ -38,6 +40,7 @@ function Profile({ userId, onChanged }) {
 }
 
 export default function ProfilePage({ userId }) {
+  const { t } = useTranslation();
   const { navigate } = useApp();
   // A new version reloads the profile after an edit.
   const [version, setVersion] = useState(0);
@@ -45,16 +48,16 @@ export default function ProfilePage({ userId }) {
   return (
     <div className="page">
       <header className="hero">
-        <p className="hero__eyebrow">A work in progress. Always.</p>
-        <h1 className="hero__title">Making room for better things.</h1>
+        <p className="hero__eyebrow">{t('A work in progress. Always.')}</p>
+        <h1 className="hero__title">{t('Making room for better things.')}</h1>
       </header>
       {userId ? (
         <Profile key={version} userId={userId} onChanged={() => setVersion((value) => value + 1)} />
       ) : (
         <EmptyState
-          title="Sign in to see your profile"
-          message="Guests can browse ideas and visit other members."
-          actionLabel="Sign in"
+          title={t('Sign in to see your profile')}
+          message={t('Guests can browse ideas and visit other members.')}
+          actionLabel={t('Sign in')}
           onAction={() => navigate('signin')}
         />
       )}

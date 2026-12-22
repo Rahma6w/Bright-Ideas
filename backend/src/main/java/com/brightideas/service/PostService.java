@@ -15,8 +15,9 @@ public class PostService {
     private final PostRepository postRepository;
     private final UserService userService;
     private final PostAssembler postAssembler;
-    public PostService(PostRepository postRepository, UserService userService, PostAssembler postAssembler) {
-        this.postRepository = postRepository; this.userService = userService; this.postAssembler = postAssembler;
+    private final BadgeService badgeService;
+    public PostService(PostRepository postRepository, UserService userService, PostAssembler postAssembler, BadgeService badgeService) {
+        this.postRepository = postRepository; this.userService = userService; this.postAssembler = postAssembler; this.badgeService = badgeService;
     }
 
     public PostResponse create(PostRequest request, String userId) {
@@ -24,19 +25,25 @@ public class PostService {
         userService.getActiveUser(userId);
         Post post = new Post(request.title().trim(), request.description().trim(), request.category(), request.visibility(),
             request.status(), request.mediaUrls(), request.communityReactionEnabled() == null || request.communityReactionEnabled(), userId);
-        return postAssembler.toResponse(postRepository.save(post), userId);
+        Post saved = postRepository.save(post);
+        if (saved.getStatus() == PostStatus.ACTIVE) badgeService.refresh(userId);
+        return postAssembler.toResponse(saved, userId);
     }
     public PostResponse update(String postId, PostRequest request, String userId) {
         validate(request);
         Post post = editablePost(postId, userId);
         post.update(request.title().trim(), request.description().trim(), request.category(), request.visibility(),
             request.status(), request.mediaUrls(), request.communityReactionEnabled() == null || request.communityReactionEnabled());
-        return postAssembler.toResponse(postRepository.save(post), userId);
+        Post saved = postRepository.save(post);
+        if (saved.getStatus() == PostStatus.ACTIVE) badgeService.refresh(userId);
+        return postAssembler.toResponse(saved, userId);
     }
     public PostResponse publish(String postId, String userId) {
         Post post = editablePost(postId, userId);
         post.publish();
-        return postAssembler.toResponse(postRepository.save(post), userId);
+        Post saved = postRepository.save(post);
+        badgeService.refresh(userId);
+        return postAssembler.toResponse(saved, userId);
     }
     /** Soft delete: the document stays, but nobody can see it any more. */
     public void delete(String postId, String userId) {

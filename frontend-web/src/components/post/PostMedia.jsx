@@ -1,11 +1,13 @@
 import { Paperclip } from 'lucide-react';
 import { mediaSrc } from '../../api';
+import { useTranslation } from 'react-i18next';
 
 const IMAGE = /\.(png|jpe?g|gif|webp|svg)$/i;
-const VIDEO = /\.mp4$/i;
+const VIDEO = /\.(mp4|webm|mov)$/i;
 
 /** The first image or video is shown large; every other attachment is a link. */
 export default function PostMedia({ mediaUrls, title }) {
+  const { t } = useTranslation();
   const main = mediaUrls.find((url) => IMAGE.test(url) || VIDEO.test(url));
   const others = mediaUrls.filter((url) => url !== main);
 
@@ -23,8 +25,8 @@ export default function PostMedia({ mediaUrls, title }) {
               poster={main.startsWith('/assets/') ? main.replace(VIDEO, '-poster.jpg') : undefined}
               aria-label={`Video for: ${title}`}
             >
-              <source src={mediaSrc(main)} type="video/mp4" />
-              Your browser cannot play this video.
+              <source src={mediaSrc(main)} type={/\.webm$/i.test(main) ? 'video/webm' : 'video/mp4'} />
+              {t('Your browser cannot play this video.')}
             </video>
           ) : (
             <img src={mediaSrc(main)} alt={`Picture for: ${title}`} loading="lazy" />

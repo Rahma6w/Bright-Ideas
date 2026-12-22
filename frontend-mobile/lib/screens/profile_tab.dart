@@ -2,10 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../config/app_theme.dart';
+import '../config/strings.dart';
 import '../state/session_controller.dart';
 import '../widgets/avatar.dart';
+import '../widgets/edit_profile_sheet.dart';
+import '../widgets/my_ideas_section.dart';
+import '../widgets/workbench_section.dart';
+import 'credits_screen.dart';
+import 'gift_shop_screen.dart';
 import 'login_screen.dart';
 import 'register_screen.dart';
+import 'reputation_screen.dart';
+import 'settings_screen.dart';
 
 /// The "You" tab. For now it shows the session (who is signed in) and lets the person sign in or out.
 class ProfileTab extends StatelessWidget {
@@ -21,10 +29,10 @@ class ProfileTab extends StatelessWidget {
         children: [
           const SizedBox(height: 16),
           if (user == null) ...[
-            const Text('You are browsing as a guest',
+            Text(tr('You are browsing as a guest'),
                 style: TextStyle(color: AppColors.heading, fontWeight: FontWeight.w700, fontSize: 24)),
             const SizedBox(height: 8),
-            const Text('Sign in to react to ideas, reply and save them.', style: TextStyle(color: AppColors.muted, fontSize: 15)),
+            Text(tr('Sign in to react to ideas, reply and save them.'), style: TextStyle(color: AppColors.muted, fontSize: 15)),
             if (session.autoSignInProblem != null) ...[
               const SizedBox(height: 12),
               Text(session.autoSignInProblem!, style: const TextStyle(color: AppColors.danger, fontSize: 13)),
@@ -32,12 +40,12 @@ class ProfileTab extends StatelessWidget {
             const SizedBox(height: 24),
             FilledButton(
               onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const LoginScreen())),
-              child: const Text('Sign in'),
+              child: Text(tr('Sign in')),
             ),
             const SizedBox(height: 12),
             OutlinedButton(
               onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const RegisterScreen())),
-              child: const Text('Create an account'),
+              child: Text(tr('Create an account')),
             ),
           ] else ...[
             Center(child: Avatar(name: user.name, url: user.avatarUrl, size: 84)),
@@ -62,8 +70,53 @@ class ProfileTab extends StatelessWidget {
                   Text('Reputation: ${user.reputation}', style: const TextStyle(color: AppColors.text)),
                   if (user.role == 'ADMIN') ...[
                     const SizedBox(height: 6),
-                    const Text('Administrator', style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.w700)),
+                    Text(tr('Administrator'), style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.w700)),
                   ],
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            OutlinedButton(onPressed: () => showEditProfileSheet(context, user), child: Text(tr('Edit profile'))),
+            if (user.badges.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Wrap(spacing: 8, runSpacing: 8, children: [for (final badge in user.badges) Chip(label: Text('✦ $badge'))]),
+            ],
+            const SizedBox(height: 12),
+            OutlinedButton(
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const ReputationScreen())),
+              child: Text(tr('Reputation and badges')),
+            ),
+            const SizedBox(height: 20),
+            const MyIdeasSection(),
+            const SizedBox(height: 20),
+            WorkbenchSection(userId: user.userId, editable: true),
+            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: AppColors.warmSoft,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: AppColors.border),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('${user.credits} Sparks',
+                      style: const TextStyle(color: AppColors.heading, fontWeight: FontWeight.w700, fontSize: 22)),
+                  const SizedBox(height: 10),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      OutlinedButton(
+                        onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const CreditsScreen())),
+                        child: Text(tr('Sparks')),
+                      ),
+                      OutlinedButton(
+                        onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const GiftShopScreen())),
+                        child: Text(tr('Gift shop')),
+                      ),
+                    ],
+                  ),
                 ],
               ),
             ),
@@ -75,7 +128,12 @@ class ProfileTab extends StatelessWidget {
               ),
             ],
             const SizedBox(height: 24),
-            OutlinedButton(onPressed: session.signOut, child: const Text('Sign out')),
+            OutlinedButton(
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen())),
+              child: Text(tr('Settings')),
+            ),
+            const SizedBox(height: 12),
+            OutlinedButton(onPressed: session.signOut, child: Text(tr('Sign out'))),
           ],
         ],
       ),

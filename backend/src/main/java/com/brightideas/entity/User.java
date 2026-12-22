@@ -23,6 +23,8 @@ public class User {
     private String location = "";
     private String avatarUrl;
     private List<String> badges = new ArrayList<>();
+    /** Badges the member chose to show on their profile (at most 3). Empty = show every earned badge. */
+    private List<String> displayedBadges = new ArrayList<>();
     private int credits;
     /** +1 for each Fire another member gives one of this user's ideas. */
     private int reputation;
@@ -43,6 +45,36 @@ public class User {
     public void grantDemoStanding(List<String> badges, int credits, int reputation, LocalDateTime joinedAt) {
         this.badges = new ArrayList<>(badges); this.credits = credits; this.reputation = reputation; this.createdAt = joinedAt;
     }
+    /** Staff approved a badge request. */
+    public void addBadge(String badge) {
+        this.badges = new ArrayList<>(this.badges);
+        if (!this.badges.contains(badge)) this.badges.add(badge);
+        this.updatedAt = LocalDateTime.now();
+    }
+    public void removeBadge(String badge) {
+        this.badges = new ArrayList<>(this.badges);
+        this.badges.remove(badge);
+        this.updatedAt = LocalDateTime.now();
+    }
+    public void chooseDisplayedBadges(List<String> names) {
+        this.displayedBadges = new ArrayList<>(names);
+        this.updatedAt = LocalDateTime.now();
+    }
+    /** What the profile shows: the badges the member picked, or all earned badges if they picked none. */
+    public List<String> shownBadges() {
+        if (displayedBadges == null || displayedBadges.isEmpty()) return List.copyOf(badges);
+        return badges.stream().filter(displayedBadges::contains).toList();
+    }
+    /** Staff suspend a member: tokens stop working because the token check requires an ACTIVE account. */
+    public void suspend() { this.status = AccountStatus.SUSPENDED; this.updatedAt = LocalDateTime.now(); }
+    public void reactivate() { this.status = AccountStatus.ACTIVE; this.updatedAt = LocalDateTime.now(); }
+    /** The member deleted their own account: personal data is erased, the row stays so old comments and gifts keep a valid author. */
+    public void anonymise(String unusablePasswordHash) {
+        this.name = "Deleted member"; this.username = "deleted-" + userId; this.email = userId + "@deleted.invalid";
+        this.passwordHash = unusablePasswordHash; this.bio = ""; this.location = ""; this.avatarUrl = null;
+        this.badges = new ArrayList<>(); this.displayedBadges = new ArrayList<>();
+        this.status = AccountStatus.DELETED; this.credentialsVersion++; this.updatedAt = LocalDateTime.now();
+    }
     public String getUserId() { return userId; }
     public String getName() { return name; }
     public String getUsername() { return username; }
@@ -55,6 +87,7 @@ public class User {
     public String getLocation() { return location; }
     public String getAvatarUrl() { return avatarUrl; }
     public List<String> getBadges() { return badges; }
+    public List<String> getDisplayedBadges() { return displayedBadges == null ? List.of() : displayedBadges; }
     public int getCredits() { return credits; }
     public int getReputation() { return reputation; }
     public LocalDateTime getCreatedAt() { return createdAt; }

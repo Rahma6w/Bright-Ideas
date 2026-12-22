@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import '../config/strings.dart';
 import 'package:provider/provider.dart';
 
 import '../config/app_theme.dart';
 import '../services/api_client.dart';
 import '../state/session_controller.dart';
 import '../widgets/auth_form_bits.dart';
+import 'forgot_password_screen.dart';
 import 'register_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -72,9 +74,9 @@ class _LoginScreenState extends State<LoginScreen> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
           children: [
-            const Text('Welcome back', style: TextStyle(color: AppColors.heading, fontWeight: FontWeight.w700, fontSize: 28)),
+            Text(tr('Welcome back'), style: TextStyle(color: AppColors.heading, fontWeight: FontWeight.w700, fontSize: 28)),
             const SizedBox(height: 6),
-            const Text('Sign in to react, reply and save ideas.', style: TextStyle(color: AppColors.muted)),
+            Text(tr('Sign in to react, reply and save ideas.'), style: TextStyle(color: AppColors.muted)),
             const SizedBox(height: 24),
             if (_message != null) FormAlert(_message!),
             LabeledField(
@@ -101,10 +103,14 @@ class _LoginScreenState extends State<LoginScreen> {
             FilledButton(onPressed: _sending ? null : _submit, child: Text(_sending ? 'Signing in…' : 'Sign in')),
             const SizedBox(height: 12),
             TextButton(
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const ForgotPasswordScreen())),
+              child: Text(tr('Forgot password?')),
+            ),
+            TextButton(
               onPressed: () => Navigator.of(context).pushReplacement(
                 MaterialPageRoute<void>(builder: (_) => const RegisterScreen()),
               ),
-              child: const Text('No account yet? Create one'),
+              child: Text(tr('No account yet? Create one')),
             ),
           ],
         ),

@@ -85,7 +85,8 @@ class AppTheme {
   }
 
   /// The top bar of the detail and sign-in screens.
-  static AppBar appBar({String? title}) => AppBar(
+  static AppBar appBar({String? title, List<Widget>? actions}) => AppBar(
+        actions: actions,
         title: title == null ? null : Text(title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 17)),
         backgroundColor: AppColors.bg,
         foregroundColor: AppColors.heading,

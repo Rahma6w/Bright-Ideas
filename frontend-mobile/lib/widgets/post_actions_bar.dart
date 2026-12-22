@@ -7,6 +7,8 @@ import '../screens/login_screen.dart';
 import '../services/api_client.dart';
 import '../services/bright_ideas_api.dart';
 import '../state/session_controller.dart';
+import 'gift_sheet.dart';
+import 'gift_tiers.dart';
 
 /// Every way of interacting with an idea, like the web app: Fire, Ice, replies and Save.
 ///  - Fire / Ice: one reaction per member. The same button again removes it; the other button replaces it.
@@ -66,6 +68,16 @@ class _PostActionsBarState extends State<PostActionsBar> {
       messenger.showSnackBar(SnackBar(content: Text(exception.message)));
     }
     if (mounted) setState(() => _reacting = false);
+  }
+
+  Future<void> _gift() async {
+    if (!await _requireSignIn('send gifts')) return;
+    if (!mounted) return;
+    final post = widget.post;
+    final onChanged = widget.onChanged;
+    final result = await showGiftSheet(context, post);
+    // The idea shows its new gifts at once.
+    if (result?.postGifts != null) onChanged(post.copyWith(gifts: result!.postGifts, boost: result.postBoost));
   }
 
   Future<void> _toggleSave() async {
@@ -135,6 +147,20 @@ class _PostActionsBarState extends State<PostActionsBar> {
           showLabel: false,
           onTap: widget.onRepliesTap ?? () {},
         ),
+        // The gifts the idea received, like the Fire / Ice counters.
+        for (final id in giftOrder)
+          if ((post.gifts[id] ?? 0) > 0) _GiftChip(giftId: id, count: post.gifts[id]!),
+        // You can't gift your own idea.
+        if (post.author.userId != context.watch<SessionController>().user?.userId)
+          _ActionChip(
+            label: 'Gift',
+            icon: Icons.card_giftcard,
+            color: AppColors.fire,
+            softColor: AppColors.fireSoft,
+            active: false,
+            enabled: true,
+            onTap: _gift,
+          ),
         _ActionChip(
           label: post.saved ? 'Saved' : 'Save',
           icon: post.saved ? Icons.bookmark : Icons.bookmark_border,
@@ -206,6 +232,37 @@ class _ActionChip extends StatelessWidget {
               ),
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// One kind of gift the idea received: its picture and how many.
+class _GiftChip extends StatelessWidget {
+  const _GiftChip({required this.giftId, required this.count});
+  final String giftId;
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      label: '$count ${giftLabels[giftId] ?? giftId}',
+      excludeSemantics: true,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(8, 4, 12, 4),
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: AppColors.border),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            GiftImage(giftId, size: 24),
+            const SizedBox(width: 6),
+            Text('$count', style: const TextStyle(color: AppColors.text, fontWeight: FontWeight.w700, fontSize: 13)),
+          ],
         ),
       ),
     );

@@ -47,6 +47,12 @@ module.exports = (env, argv) => {
       new HtmlWebpackPlugin({ template: './public/index.html' }),
       new webpack.DefinePlugin({
         'process.env.API_URL': JSON.stringify(process.env.API_URL || 'http://localhost:8080/api'),
+        // Development shortcut for the staff dashboard (see src/config/devAdmin.js).
+        'process.env.DEV_ADMIN_AUTO_LOGIN': JSON.stringify(
+          process.env.DEV_ADMIN_AUTO_LOGIN || (isProduction ? 'false' : 'true'),
+        ),
+        'process.env.DEV_ADMIN_EMAIL': JSON.stringify(process.env.DEV_ADMIN_EMAIL || 'staff.admin@example.test'),
+        'process.env.DEV_ADMIN_PASSWORD': JSON.stringify(process.env.DEV_ADMIN_PASSWORD || 'StaffAdmin2026'),
       }),
       isProduction &&
         new MiniCssExtractPlugin({ filename: 'css/[name].[contenthash:8].css' }),

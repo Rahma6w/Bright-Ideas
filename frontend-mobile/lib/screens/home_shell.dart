@@ -2,10 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../config/app_theme.dart';
+import '../config/strings.dart';
 import '../state/session_controller.dart';
 import 'feed_screen.dart';
+import 'admin_screen.dart';
+import 'credits_screen.dart';
+import 'gift_shop_screen.dart';
+import 'idea_form_screen.dart';
+import 'inbox_screen.dart';
 import 'login_screen.dart';
-import 'placeholder_screen.dart';
+import 'reputation_screen.dart';
+import 'settings_screen.dart';
 import 'profile_tab.dart';
 import 'saved_screen.dart';
 
@@ -20,6 +27,21 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   int _index = 0;
 
+  Future<void> _select(int value) async {
+    if (value != 2) {
+      setState(() => _index = value);
+      return;
+    }
+    // The + button: creating an idea needs a member.
+    final session = context.read<SessionController>();
+    final navigator = Navigator.of(context);
+    if (!await session.ensureSignedIn()) {
+      navigator.push(MaterialPageRoute<void>(builder: (_) => const LoginScreen()));
+      return;
+    }
+    navigator.push(MaterialPageRoute<void>(builder: (_) => const IdeaFormScreen()));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -29,12 +51,12 @@ class _HomeShellState extends State<HomeShell> {
         children: const [
           FeedScreen(),
           SavedScreen(),
-          PlaceholderScreen(title: 'Share an idea', text: 'Creating ideas from the phone comes in a later sprint.', icon: Icons.add_circle_outline),
-          PlaceholderScreen(title: 'Chat', text: 'Messages arrive in a later sprint.', icon: Icons.chat_bubble_outline),
+          SizedBox.shrink(), // the + button opens the idea form instead of a tab
+          InboxScreen(),
           ProfileTab(),
         ],
       ),
-      bottomNavigationBar: _BottomBar(index: _index, onSelect: (value) => setState(() => _index = value)),
+      bottomNavigationBar: _BottomBar(index: _index, onSelect: _select),
     );
   }
 }
@@ -55,13 +77,13 @@ class _BottomBar extends StatelessWidget {
           height: 64,
           child: Row(
             children: [
-              _Tab(label: 'Home', icon: Icons.home_outlined, selected: index == 0, onTap: () => onSelect(0)),
-              _Tab(label: 'Saved', icon: Icons.bookmark_border, selected: index == 1, onTap: () => onSelect(1)),
+              _Tab(label: tr('Home'), icon: Icons.home_outlined, selected: index == 0, onTap: () => onSelect(0)),
+              _Tab(label: tr('Saved'), icon: Icons.bookmark_border, selected: index == 1, onTap: () => onSelect(1)),
               Expanded(
                 child: Center(
                   child: Semantics(
                     button: true,
-                    label: 'Share an idea',
+                    label: tr('Share an idea'),
                     child: Material(
                       color: AppColors.primary,
                       shape: const CircleBorder(),
@@ -74,8 +96,8 @@ class _BottomBar extends StatelessWidget {
                   ),
                 ),
               ),
-              _Tab(label: 'Chat', icon: Icons.chat_bubble_outline, selected: index == 3, onTap: () => onSelect(3)),
-              _Tab(label: 'You', icon: Icons.person_outline, selected: index == 4, onTap: () => onSelect(4)),
+              _Tab(label: tr('Chat'), icon: Icons.chat_bubble_outline, selected: index == 3, onTap: () => onSelect(3)),
+              _Tab(label: tr('You'), icon: Icons.person_outline, selected: index == 4, onTap: () => onSelect(4)),
             ],
           ),
         ),
@@ -126,23 +148,30 @@ class _MenuDrawer extends StatelessWidget {
             const Text('Bright Ideas', style: TextStyle(color: AppColors.heading, fontWeight: FontWeight.w700, fontSize: 24)),
             const SizedBox(height: 4),
             Text(
-              session.user == null ? 'Browsing as a guest' : 'Signed in as @${session.user!.username}',
+              session.user == null ? tr('Browsing as a guest') : '@${session.user!.username}',
               style: const TextStyle(color: AppColors.muted),
             ),
             const SizedBox(height: 24),
             if (session.user == null)
               ListTile(
                 leading: const Icon(Icons.login),
-                title: const Text('Sign in'),
+                title: Text(tr('Sign in')),
                 onTap: () {
                   Navigator.of(context).pop();
                   Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const LoginScreen()));
                 },
               )
-            else
+            else ...[
+              _item(context, Icons.military_tech_outlined, tr('Reputation and badges'), const ReputationScreen()),
+              _item(context, Icons.bolt_outlined, tr('Sparks'), const CreditsScreen()),
+              _item(context, Icons.card_giftcard, tr('Gift shop'), const GiftShopScreen()),
+              if (session.user!.role == 'ADMIN') _item(context, Icons.shield_outlined, tr('Staff tools'), const AdminScreen()),
+            ],
+            _item(context, Icons.settings_outlined, tr('Settings'), const SettingsScreen()),
+            if (session.user != null)
               ListTile(
                 leading: const Icon(Icons.logout),
-                title: const Text('Sign out'),
+                title: Text(tr('Sign out')),
                 onTap: () {
                   Navigator.of(context).pop();
                   session.signOut();
@@ -153,4 +182,15 @@ class _MenuDrawer extends StatelessWidget {
       ),
     );
   }
+}
+
+Widget _item(BuildContext context, IconData icon, String title, Widget screen) {
+  return ListTile(
+    leading: Icon(icon),
+    title: Text(title),
+    onTap: () {
+      Navigator.of(context).pop();
+      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => screen));
+    },
+  );
 }

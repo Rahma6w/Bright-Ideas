@@ -71,6 +71,10 @@ async function request(path, options = {}) {
   return response.json();
 }
 
+/** Opens the real-time message channel (Server-Sent Events). Sent with fetch so the sign-in token can go in a header. */
+export const openMessageStream = (signal) =>
+  fetch(`${API_URL}/conversations/stream`, { headers: { Authorization: `Bearer ${getToken()}`, Accept: 'text/event-stream' }, signal });
+
 const send = (method, path, body) =>
   request(path, { method, ...(body !== undefined && { body: JSON.stringify(body) }) });
 const id = encodeURIComponent;
@@ -114,6 +118,13 @@ export const api = {
   savePost: (postId) => send('PUT', `/posts/${id(postId)}/save`),
   unsavePost: (postId) => send('DELETE', `/posts/${id(postId)}/save`),
 
+  // Sparks (credits and gifts)
+  getCreditsCatalog: () => request('/credits/catalog'),
+  getCreditsSummary: () => request('/credits/summary'),
+  buySparks: (packId) => send('POST', '/credits/purchase', { packId }),
+  sendGift: (gift) => send('POST', '/credits/gifts', gift),
+  getPostGifts: (postId) => request(`/credits/posts/${id(postId)}/gifts`),
+
   // Profiles
   getProfile: (userId) => request(`/users/${id(userId)}`),
   updateProfile: (profile) => send('PUT', '/users/me', profile),
@@ -121,6 +132,49 @@ export const api = {
   getUserComments: (userId) => request(`/users/${id(userId)}/comments`),
   getUserSupporting: (userId) => request(`/users/${id(userId)}/supporting`),
   getUserProjects: (userId) => request(`/users/${id(userId)}/projects`),
+  getMyBadges: () => request('/users/me/badges'),
+  setDisplayedBadges: (badges) => send('PUT', '/users/me/badges/display', { badges }),
   createProject: (project) => send('POST', '/projects', project),
   deleteProject: (projectId) => send('DELETE', `/projects/${id(projectId)}`),
+
+  // Messages (private conversations between members)
+  getConversations: () => request('/conversations'),
+  openConversation: (userId) => send('POST', '/conversations', { userId }),
+  getMessages: (conversationId, { since, before } = {}) => {
+    const query = new URLSearchParams();
+    if (since) query.set('since', since);
+    if (before) query.set('before', before);
+    const text = query.toString();
+    return request(`/conversations/${id(conversationId)}/messages${text ? `?${text}` : ''}`);
+  },
+  sendMessage: (conversationId, body) => send('POST', `/conversations/${id(conversationId)}/messages`, { body }),
+  markConversationRead: (conversationId) => send('POST', `/conversations/${id(conversationId)}/read`),
+  getRealisation: (postId) => request(`/posts/${id(postId)}/realisation`),
+  startRealisation: (postId, memberIds) => send('POST', `/posts/${id(postId)}/realisation`, { memberIds }),
+  completeRealisation: (postId) => send('POST', `/posts/${id(postId)}/realisation/complete`),
+  createGroup: (title, memberIds) => send('POST', '/conversations/groups', { title, memberIds }),
+  getUnreadCount: () => request('/conversations/unread-count'),
+  searchContacts: (search) => request(`/conversations/contacts?${new URLSearchParams({ search })}`),
+  // Staff dashboard (members with the ADMIN role only)
+  getAdminOverview: (range) => request(`/admin/overview?range=${id(range)}`),
+  getBadgeRequests: () => request('/admin/badge-requests'),
+  decideBadgeRequest: (requestId, status) => send('PUT', `/admin/badge-requests/${id(requestId)}`, { status }),
+  reportPost: (postId, report) => send('POST', `/posts/${id(postId)}/reports`, report),
+  reportProfile: (userId, report) => send('POST', `/users/${id(userId)}/reports`, report),
+  getReports: ({ status, search, page, size }) => {
+    const query = new URLSearchParams({ status, search: search.trim(), page, size });
+    return request(`/admin/reports?${query}`);
+  },
+  getAdminUsers: ({ query = '', status = '', page = 0, size = 8 } = {}) =>
+    request(`/admin/users?${new URLSearchParams({ query, ...(status && { status }), page, size })}`),
+  getAdminHistory: ({ status = '', page = 0, size = 8 } = {}) =>
+    request(`/admin/history?${new URLSearchParams({ ...(status && { status }), page, size })}`),
+  suspendUser: (userId) => send('POST', `/admin/users/${id(userId)}/suspend`),
+  reactivateUser: (userId) => send('POST', `/admin/users/${id(userId)}/reactivate`),
+  getAdminPosts: ({ query = '', status = '', page = 0, size = 8 } = {}) =>
+    request(`/admin/posts?${new URLSearchParams({ query, ...(status && { status }), page, size })}`),
+  hidePost: (postId) => send('POST', `/admin/posts/${id(postId)}/hide`),
+  restorePost: (postId) => send('POST', `/admin/posts/${id(postId)}/restore`),
+  deleteAccount: (password, confirmation) => send('POST', '/account/delete', { password, confirmation }),
+  decideReport: (reportId, status) => send('PUT', `/admin/reports/${id(reportId)}`, { status }),
 };

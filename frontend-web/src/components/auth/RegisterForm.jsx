@@ -4,8 +4,10 @@ import { useApp } from '../../context/AppContext';
 import { useSubmit } from '../../hooks/useSubmit';
 import { checkEmail, checkName, checkPassword, checkUsername } from '../../utils/validation';
 import Field from '../common/Field';
+import { useTranslation } from 'react-i18next';
 
 export default function RegisterForm() {
+  const { t } = useTranslation();
   const { signIn, showToast } = useApp();
   const [form, setForm] = useState({ name: '', username: '', email: '', password: '', confirmation: '' });
   const { errors, serverError, isSending, submit } = useSubmit();
@@ -17,7 +19,7 @@ export default function RegisterForm() {
       username: checkUsername(form.username),
       email: checkEmail(form.email),
       password: checkPassword(form.password),
-      confirmation: form.password !== form.confirmation ? 'The passwords don’t match.' : '',
+      confirmation: form.password !== form.confirmation ? t('The passwords don’t match.') : '',
     },
     async () => {
       const { confirmation, ...account } = form;
@@ -30,13 +32,13 @@ export default function RegisterForm() {
   return (
     <form className="form" onSubmit={handleSubmit} noValidate>
       {serverError && <p className="alert alert--error" role="alert">{serverError}</p>}
-      <Field label="Full name" autoComplete="name" maxLength={80} value={form.name} onChange={change('name')} placeholder="Your full name" error={errors.name} />
-      <Field label="Username" autoComplete="username" maxLength={30} value={form.username} onChange={change('username')} placeholder="alexmakes" error={errors.username} />
-      <Field label="Email" type="email" autoComplete="email" maxLength={120} value={form.email} onChange={change('email')} placeholder="you@example.com" error={errors.email} />
-      <Field label="Password" type="password" autoComplete="new-password" value={form.password} onChange={change('password')} placeholder="At least 8 characters" error={errors.password} />
-      <Field label="Confirm password" type="password" autoComplete="new-password" value={form.confirmation} onChange={change('confirmation')} placeholder="Repeat your password" error={errors.confirmation} />
+      <Field label={t('Full name')} autoComplete="name" maxLength={80} value={form.name} onChange={change('name')} placeholder={t('Your full name')} error={errors.name} />
+      <Field label={t('Username')} autoComplete="username" maxLength={30} value={form.username} onChange={change('username')} placeholder={t('alexmakes')} error={errors.username} />
+      <Field label={t('Email')} type="email" autoComplete="email" maxLength={120} value={form.email} onChange={change('email')} placeholder={t('you@example.com')} error={errors.email} />
+      <Field label={t('Password')} type="password" autoComplete="new-password" value={form.password} onChange={change('password')} placeholder={t('At least 8 characters')} error={errors.password} />
+      <Field label={t('Confirm password')} type="password" autoComplete="new-password" value={form.confirmation} onChange={change('confirmation')} placeholder={t('Repeat your password')} error={errors.confirmation} />
       <button type="submit" className="button button--primary" disabled={isSending}>
-        {isSending ? 'Please wait…' : 'Create account'}
+        {isSending ? t('Please wait…') : t('Create account')}
       </button>
     </form>
   );

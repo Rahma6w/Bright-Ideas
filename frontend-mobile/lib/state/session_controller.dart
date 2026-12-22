@@ -23,6 +23,25 @@ class SessionController extends ChangeNotifier {
   bool _signedOutByChoice = false;
 
   bool get isSignedIn => user != null;
+
+  /// Keeps the balance shown in the app in step with the server (after a purchase or a gift).
+  void updateCredits(int balance) {
+    final current = user;
+    if (current == null) return;
+    user = current.withCredits(balance);
+    notifyListeners();
+  }
+
+  /// Reads the member's account again (after editing the profile or earning badges).
+  Future<void> reload() async {
+    try {
+      user = await _api.me();
+      notifyListeners();
+    } on ApiException {
+      // Keep what we have.
+    }
+  }
+
   bool get isTestAccount => user?.email == DevAccount.email;
 
   /// On launch: use the saved token if there is one, otherwise sign in as the test member.

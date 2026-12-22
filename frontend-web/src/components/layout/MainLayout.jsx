@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { STAFF_ROUTE } from '../../config/navigation';
 import { useApp } from '../../context/AppContext';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import Header from './Header';
@@ -10,19 +11,31 @@ const COMPACT_QUERY = '(max-width: 1023px)';
 
 export default function MainLayout({ children }) {
   const { route } = useApp();
+  const isStaffPage = route === STAFF_ROUTE;
   const isCompact = useMediaQuery(COMPACT_QUERY);
+  const isReputationTabletQuery = useMediaQuery('(min-width: 700px) and (max-width: 1023px)');
+  const isReputationTablet = route === 'reputation' && isReputationTabletQuery;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const closeMenu = useCallback(() => setIsMenuOpen(false), []);
 
-  useEffect(closeMenu, [route, isCompact, closeMenu]);
+  useEffect(closeMenu, [route, isCompact, isReputationTablet, closeMenu]);
 
   return (
     <>
-      <Header isMenuOpen={isMenuOpen} onOpenMenu={() => setIsMenuOpen(true)} />
-      <div className="app-body">
-        <Sidebar isOverlay={isCompact} isOpen={isCompact && isMenuOpen} onClose={closeMenu} />
+      <Header
+        isMenuOpen={isMenuOpen}
+        onOpenMenu={() => setIsMenuOpen(true)}
+        showMenu={isCompact && !isReputationTablet}
+        className={isReputationTablet ? 'header--reputation-tablet' : ''}
+      />
+      <div className={`app-body ${route === 'reputation' ? 'app-body--reputation' : ''} ${isStaffPage ? 'app-body--wide' : ''}`}>
+        <Sidebar
+          isOverlay={isCompact && !isReputationTablet}
+          isOpen={isCompact && !isReputationTablet && isMenuOpen}
+          onClose={closeMenu}
+        />
         <main className="app-main">{children}</main>
-        <RightPanel />
+        {!isStaffPage && <RightPanel />}
       </div>
     </>
   );

@@ -5,6 +5,7 @@ import { useAsync } from '../../hooks/useAsync';
 import { formatRelativeTime } from '../../utils/format';
 import LoadingSpinner from '../common/LoadingSpinner';
 import PostList from '../feed/PostList';
+import { useTranslation } from 'react-i18next';
 
 const TABS = [
   { id: 'posts', label: 'Posts', count: 'postCount', load: 'getUserPosts', empty: 'No published ideas yet.' },
@@ -13,13 +14,14 @@ const TABS = [
 ];
 
 function TabContent({ tab, userId }) {
+  const { t } = useTranslation();
   const { openComments, showToast } = useApp();
   const load = useCallback(() => api[tab.load](userId), [tab, userId]);
   const { data, error, isLoading } = useAsync(load);
 
   if (isLoading) return <LoadingSpinner />;
-  if (error) return <p role="alert">This activity could not be loaded.</p>;
-  if (data.length === 0) return <p className="muted">{tab.empty}</p>;
+  if (error) return <p role="alert">{t('This activity could not be loaded.')}</p>;
+  if (data.length === 0) return <p className="muted">{t(tab.empty)}</p>;
   if (tab.id !== 'comments') return <PostList posts={data} />;
 
   const showConversation = (postId) =>
@@ -41,11 +43,12 @@ function TabContent({ tab, userId }) {
 }
 
 export default function ActivityFeed({ profile }) {
+  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState(TABS[0]);
 
   return (
-    <section aria-label="Activity">
-      <div className="activity-tabs" role="group" aria-label="Activity type">
+    <section aria-label={t('Activity')}>
+      <div className="activity-tabs" role="group" aria-label={t('Activity type')}>
         {TABS.map((tab) => (
           <button
             key={tab.id}
@@ -54,7 +57,7 @@ export default function ActivityFeed({ profile }) {
             aria-pressed={activeTab.id === tab.id}
             onClick={() => setActiveTab(tab)}
           >
-            {tab.label} {profile[tab.count]}
+            {t(tab.label)} {profile[tab.count]}
           </button>
         ))}
       </div>

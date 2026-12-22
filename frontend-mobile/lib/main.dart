@@ -4,10 +4,12 @@ import 'app.dart';
 import 'config/app_config.dart';
 import 'services/api_client.dart';
 import 'services/bright_ideas_api.dart';
+import 'services/message_stream.dart';
 import 'services/token_store.dart';
 import 'state/feed_controller.dart';
 import 'state/saved_controller.dart';
 import 'state/session_controller.dart';
+import 'state/settings_controller.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,6 +21,8 @@ void main() {
   final session = SessionController(api, tokens);
   final feed = FeedController(api);
   final saved = SavedController(api);
+  final settings = SettingsController();
+  final stream = MessageStream(api);
 
   // The server dropped our token: become a guest.
   client.onUnauthorized = session.handleExpiredToken;
@@ -32,13 +36,16 @@ void main() {
       feed.load();
       if (userId == null) {
         saved.reset();
+        stream.stop();
       } else {
         saved.load();
+        stream.start();
       }
     }
   });
 
-  runApp(BrightIdeasApp(api: api, session: session, feed: feed, saved: saved));
+  runApp(BrightIdeasApp(api: api, session: session, feed: feed, saved: saved, settings: settings, stream: stream));
+  settings.load();
   feed.load();
   session.restore();
 }

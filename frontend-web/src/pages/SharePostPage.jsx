@@ -9,7 +9,8 @@ import { CATEGORIES, categoryLabel } from '../config/categories';
 import { SHARE_ROUTE } from '../config/navigation';
 import { useApp } from '../context/AppContext';
 import { useSubmit } from '../hooks/useSubmit';
-import { FILE_PATTERN, MAX_FILE_SIZE } from '../utils/validation';
+import { FILE_PATTERN, sizeLimitFor } from '../utils/validation';
+import { useTranslation } from 'react-i18next';
 
 const BLANK = {
   title: '',
@@ -24,6 +25,7 @@ const BLANK = {
 const toForm = (post) => Object.fromEntries(Object.keys(BLANK).map((key) => [key, post[key]]));
 
 function PostEditor({ postId }) {
+  const { t } = useTranslation();
   const { navigate, showToast, changePost } = useApp();
   const [form, setForm] = useState(BLANK);
   const [files, setFiles] = useState([]);
@@ -55,11 +57,11 @@ function PostEditor({ postId }) {
 
   const addFiles = (event) => {
     const selected = [...event.target.files];
-    const allowed = selected.filter((file) => file.size <= MAX_FILE_SIZE && FILE_PATTERN.test(file.name));
+    const allowed = selected.filter((file) => file.size <= sizeLimitFor(file.name) && FILE_PATTERN.test(file.name));
     const room = 10 - form.mediaUrls.length - files.length;
     setFileError(
       allowed.length !== selected.length || allowed.length > room
-        ? 'Some files were skipped. Use up to 10 images, PDF, DOC/DOCX or PPT/PPTX files of 20 MB or less.'
+        ? t('Some files were skipped. Use up to 10 images, PDF, DOC/DOCX or PPT/PPTX files of 20 MB or less.')
         : '',
     );
     setFiles([...files, ...allowed.slice(0, Math.max(0, room))]);
@@ -69,9 +71,9 @@ function PostEditor({ postId }) {
   const save = (status) =>
     submit(
       {
-        title: form.title.trim() ? '' : 'Give your idea a title first.',
-        description: form.description.trim() ? '' : 'Add a description so people understand your idea.',
-        category: form.category ? '' : 'Choose a category.',
+        title: form.title.trim() ? '' : t('Give your idea a title first.'),
+        description: form.description.trim() ? '' : t('Add a description so people understand your idea.'),
+        category: form.category ? '' : t('Choose a category.'),
       },
       async () => {
         const uploaded = [];
@@ -89,7 +91,7 @@ function PostEditor({ postId }) {
         setSavedPost(result);
         setForm(toForm(result));
         changePost(result.postId, result);
-        showToast(status === 'DRAFT' ? 'Your draft has been saved' : 'Your idea is now published');
+        showToast(status === 'DRAFT' ? t('Your draft has been saved') : t('Your idea is now published'));
         loadMine();
       },
     );
@@ -123,30 +125,30 @@ function PostEditor({ postId }) {
     navigate(`${SHARE_ROUTE}/${post.postId}`);
   };
 
-  if (isLoading) return <LoadingSpinner label="Opening your idea…" />;
+  if (isLoading) return <LoadingSpinner label={t('Opening your idea…')} />;
   if (loadError) return <p className="alert alert--error" role="alert">{loadError}</p>;
 
   return (
     <>
       <form className="card form" onSubmit={(event) => event.preventDefault()} noValidate>
         {serverError && <p className="alert alert--error" role="alert">{serverError}</p>}
-        <Field label={`Title · ${form.title.length} / 120`} maxLength={120} value={form.title} onChange={change('title')} placeholder="Give your idea a clear, memorable name" error={errors.title} />
-        <Field label="Description" as="textarea" rows={7} maxLength={10000} value={form.description} onChange={change('description')} placeholder="What should exist, and why does it matter? Who could it help?" error={errors.description} />
+        <Field label={`Title · ${form.title.length} / 120`} maxLength={120} value={form.title} onChange={change('title')} placeholder={t('Give your idea a clear, memorable name')} error={errors.title} />
+        <Field label={t('Description')} as="textarea" rows={7} maxLength={10000} value={form.description} onChange={change('description')} placeholder={t('What should exist, and why does it matter? Who could it help?')} error={errors.description} />
         <div className="form__row">
-          <Field label="Category" as="select" value={form.category} onChange={change('category')} error={errors.category}>
-            <option value="">Select a category</option>
+          <Field label={t('Category')} as="select" value={form.category} onChange={change('category')} error={errors.category}>
+            <option value="">{t('Select a category')}</option>
             {CATEGORIES.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
           </Field>
-          <Field label="Visibility" as="select" value={form.visibility} onChange={change('visibility')}>
-            <option value="PUBLIC">Public · Anyone can discover this</option>
-            <option value="PRIVATE">Private · Only you can see this</option>
+          <Field label={t('Visibility')} as="select" value={form.visibility} onChange={change('visibility')}>
+            <option value="PUBLIC">{t('Public · Anyone can discover this')}</option>
+            <option value="PRIVATE">{t('Private · Only you can see this')}</option>
           </Field>
         </div>
 
         <label className="upload">
-          <input type="file" multiple accept="image/png,image/jpeg,image/gif,image/webp,.pdf,.doc,.docx,.ppt,.pptx" onChange={addFiles} />
-          <strong>Drop something that brings it to life</strong>
-          <span>Images, PDF, DOCX or PPTX · up to 20 MB</span>
+          <input type="file" multiple accept="image/png,image/jpeg,image/gif,image/webp,video/mp4,video/webm,video/quicktime,.pdf,.doc,.docx,.ppt,.pptx" onChange={addFiles} />
+          <strong>{t('Drop something that brings it to life')}</strong>
+          <span>{t('Images, videos, PDF, DOCX or PPTX · up to 20 MB (videos 50 MB)')}</span>
         </label>
         {fileError && <p className="field__error" role="alert">{fileError}</p>}
         {(form.mediaUrls.length > 0 || files.length > 0) && (
@@ -174,39 +176,39 @@ function PostEditor({ postId }) {
 
         <label className="switch">
           <span>
-            <strong>Let the community react</strong>
-            <small>Fire builds momentum. Ice opens a rethink.</small>
+            <strong>{t('Let the community react')}</strong>
+            <small>{t('Fire builds momentum. Ice opens a rethink.')}</small>
           </span>
           <input type="checkbox" role="switch" checked={form.communityReactionEnabled} onChange={(event) => change('communityReactionEnabled')(event.target.checked)} />
         </label>
 
         <div className="form__actions">
           <button type="button" className="button button--secondary" disabled={isSending} onClick={save('DRAFT')}>
-            {savedPost?.status === 'ACTIVE' ? 'Move back to draft' : 'Save draft'}
+            {savedPost?.status === 'ACTIVE' ? t('Move back to draft') : t('Save draft')}
           </button>
           <button type="button" className="button button--primary" disabled={isSending} onClick={save('ACTIVE')}>
-            {isSending ? 'Working…' : savedPost?.status === 'ACTIVE' ? 'Save changes' : 'Publish idea'}
+            {isSending ? t('Working…') : savedPost?.status === 'ACTIVE' ? t('Save changes') : t('Publish idea')}
           </button>
           {savedPost && (
             <>
-              <button type="button" className="link-button" onClick={startNew}>New idea</button>
-              <button type="button" className="link-button link-button--danger" onClick={remove}>Delete</button>
+              <button type="button" className="link-button" onClick={startNew}>{t('New idea')}</button>
+              <button type="button" className="link-button link-button--danger" onClick={remove}>{t('Delete')}</button>
             </>
           )}
         </div>
-        <p className="form__note">Your idea stays yours. Community support never transfers ownership or equity.</p>
+        <p className="form__note">{t('Your idea stays yours. Community support never transfers ownership or equity.')}</p>
       </form>
 
       {savedPost && (
-        <section aria-label="Preview">
-          <h2 className="section-title">As saved · {savedPost.status === 'ACTIVE' ? 'Published' : 'Draft'}</h2>
+        <section aria-label={t('Preview')}>
+          <h2 className="section-title">As saved · {savedPost.status === 'ACTIVE' ? t('Published') : t('Draft')}</h2>
           <PostCard post={savedPost} />
         </section>
       )}
 
       <section className="card">
-        <h2 className="section-title">Your posts</h2>
-        {myPosts.length === 0 && <p className="muted">No ideas yet. Your drafts and published ideas will appear here.</p>}
+        <h2 className="section-title">{t('Your posts')}</h2>
+        {myPosts.length === 0 && <p className="muted">{t('No ideas yet. Your drafts and published ideas will appear here.')}</p>}
         <ul className="row-list">
           {myPosts.map((post) => (
             <li key={post.postId}>
@@ -226,21 +228,22 @@ function PostEditor({ postId }) {
 }
 
 export default function SharePostPage() {
+  const { t } = useTranslation();
   const { currentUser, param, navigate } = useApp();
 
   return (
     <div className="page">
       <header className="page__header">
-        <h1 className="page__title">Every idea starts somewhere.</h1>
-        <p className="page__subtitle">It doesn’t need to be perfect. It just needs to be shared.</p>
+        <h1 className="page__title">{t('Every idea starts somewhere.')}</h1>
+        <p className="page__subtitle">{t('It doesn’t need to be perfect. It just needs to be shared.')}</p>
       </header>
       {currentUser ? (
         <PostEditor postId={param} />
       ) : (
         <EmptyState
-          title="Sign in to share an idea"
-          message="Your ideas belong to your account."
-          actionLabel="Sign in"
+          title={t('Sign in to share an idea')}
+          message={t('Your ideas belong to your account.')}
+          actionLabel={t('Sign in')}
           onAction={() => navigate('signin')}
         />
       )}

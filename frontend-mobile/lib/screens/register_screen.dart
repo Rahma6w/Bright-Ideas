@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../config/strings.dart';
 import 'package:provider/provider.dart';
 
 import '../config/app_theme.dart';
@@ -69,9 +70,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
           children: [
-            const Text('Create your account', style: TextStyle(color: AppColors.heading, fontWeight: FontWeight.w700, fontSize: 28)),
+            Text(tr('Create your account'), style: TextStyle(color: AppColors.heading, fontWeight: FontWeight.w700, fontSize: 28)),
             const SizedBox(height: 6),
-            const Text('Share ideas and help others build theirs.', style: TextStyle(color: AppColors.muted)),
+            Text(tr('Share ideas and help others build theirs.'), style: TextStyle(color: AppColors.muted)),
             const SizedBox(height: 24),
             if (_message != null) FormAlert(_message!),
             LabeledField(label: 'Full name', controller: _name, error: _errors['name'], autofillHints: const [AutofillHints.name]),
@@ -103,7 +104,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               onPressed: () => Navigator.of(context).pushReplacement(
                 MaterialPageRoute<void>(builder: (_) => const LoginScreen()),
               ),
-              child: const Text('Already a member? Sign in'),
+              child: Text(tr('Already a member? Sign in')),
             ),
           ],
         ),

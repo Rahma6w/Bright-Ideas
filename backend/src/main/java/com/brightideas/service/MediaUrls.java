@@ -9,7 +9,7 @@ import java.util.regex.Pattern;
  * front end. This keeps "javascript:" and third-party links out of ideas and profiles.
  */
 final class MediaUrls {
-    private static final Pattern ANY = Pattern.compile("^(/uploads/[0-9a-fA-F-]{36}\\.(png|jpe?g|gif|webp|pdf|docx?|pptx?)|/assets/(images|videos|avatars)/[A-Za-z0-9_-]+\\.(png|jpe?g|gif|webp|svg|mp4))$");
+    private static final Pattern ANY = Pattern.compile("^(/uploads/[0-9a-fA-F-]{36}\\.(png|jpe?g|gif|webp|pdf|docx?|pptx?|mp4|webm|mov)|/assets/(images|videos|avatars)/[A-Za-z0-9_-]+\\.(png|jpe?g|gif|webp|svg|mp4))$");
     private static final Pattern IMAGE = Pattern.compile("^.*\\.(png|jpe?g|gif|webp|svg)$");
     private MediaUrls() {}
 

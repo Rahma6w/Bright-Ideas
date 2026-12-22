@@ -1,0 +1,101 @@
+/* ---------- Sparks: Credits page, Gift shop, gift picker ---------- */
+.credits-balance {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  padding: var(--space-5);
+  border: 1px solid var(--color-warm-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-warm);
+}
+.credits-balance__label { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.credits-balance__amount { color: var(--color-heading); font-size: var(--font-size-hero); font-weight: var(--font-weight-bold); line-height: 1.1; }
+.credits-heading { margin-bottom: var(--space-3); font-size: var(--font-size-lg); }
+.credits-note { margin-top: var(--space-3); color: var(--color-text-muted); font-size: var(--font-size-xs); }
+
+.pack-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--space-3); }
+.pack {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: stretch;
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+/* The button fills the card and its text is centred (it used to stick out on the right). */
+.pack .button { width: 100%; min-width: 0; padding: 0 var(--space-2); white-space: normal; text-align: center; }
+.pack__tagline { color: var(--color-text-muted); font-size: var(--font-size-xs); }
+.pack__sparks { color: var(--color-heading); font-size: var(--font-size-lg); font-weight: var(--font-weight-bold); }
+.pack__price { margin-bottom: var(--space-2); color: var(--color-fire); font-weight: var(--font-weight-bold); }
+
+.history { border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.history__row { display: flex; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border); }
+.history__row:last-child { border-bottom: 0; }
+.history__main { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+.history__time { display: block; color: var(--color-text-muted); font-size: var(--font-size-2xs); }
+.history__amount { font-weight: var(--font-weight-bold); font-variant-numeric: tabular-nums; color: var(--color-primary); }
+.history__amount.is-spent { color: var(--color-fire); }
+
+.gift-tiers { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: var(--space-2); }
+.gift-tier {
+  display: grid;
+  width: 100%;
+  gap: 2px;
+  justify-items: center;
+  padding: var(--space-3) var(--space-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  text-align: center;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
+}
+.gift-tier:hover:not(:disabled) { border-color: var(--color-primary); transform: translateY(-1px); }
+.gift-tier.is-selected { border-color: var(--color-fire); background: var(--color-fire-soft); }
+.gift-tier:disabled { opacity: 0.5; }
+.gift-tier__icon { display: grid; place-items: center; height: 48px; margin-bottom: var(--space-1); }
+.gift-icon { object-fit: contain; flex: none; user-select: none; }
+.gift-tier__name { color: var(--color-heading); font-weight: var(--font-weight-bold); font-size: var(--font-size-sm); }
+.gift-tier__price { font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); }
+.gift-tier__hint { color: var(--color-text-muted); font-size: var(--font-size-2xs); }
+
+.gift-picker { display: grid; gap: var(--space-3); min-width: min(420px, 78vw); }
+.gift-picker__title { color: var(--color-heading); font-weight: var(--font-weight-bold); overflow-wrap: anywhere; }
+.gift-picker__balance { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.gift-picker__note { color: var(--color-text-muted); font-size: var(--font-size-2xs); text-align: center; }
+.gift-shop__actions { display: grid; gap: var(--space-2); justify-items: start; }
+
+.gift-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 24px;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-sm);
+  color: var(--color-fire);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+.gift-button:hover { background: var(--color-fire-soft); }
+@media (max-width: 767px) { .gift-button { min-height: 36px; } }
+
+/* Gifts under an idea, like the Fire / Ice counters */
+.post-gifts { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.post-gift {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 38px;
+  padding: 0 var(--space-3) 0 var(--space-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+.idea-card__badges { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-1); }
+.badge--trending { gap: 4px; background: var(--color-fire-soft); color: var(--color-fire); }
+@media (max-width: 767px) { .post-gift { height: 40px; } }

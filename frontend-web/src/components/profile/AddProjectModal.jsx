@@ -3,9 +3,11 @@ import { api } from '../../api';
 import { useSubmit } from '../../hooks/useSubmit';
 import Field from '../common/Field';
 import Modal from '../common/Modal';
+import { useTranslation } from 'react-i18next';
 
 /** Types match the backend enum ProjectType. */
 export default function AddProjectModal({ onSaved, onClose }) {
+  const { t } = useTranslation();
   const [form, setForm] = useState({ title: '', description: '', type: 'PROTOTYPE', fieldNotesLabel: '', fileInfo: '' });
   const [image, setImage] = useState(null);
   const { errors, serverError, isSending, submit } = useSubmit();
@@ -14,8 +16,8 @@ export default function AddProjectModal({ onSaved, onClose }) {
 
   const handleSubmit = submit(
     {
-      title: form.title.trim() ? '' : 'Give it a title.',
-      description: form.description.trim() ? '' : 'Add a short description.',
+      title: form.title.trim() ? '' : t('Give it a title.'),
+      description: form.description.trim() ? '' : t('Add a short description.'),
     },
     async () => {
       const imageUrl = isPrototype && image ? (await api.upload(image)).url : null;
@@ -30,30 +32,30 @@ export default function AddProjectModal({ onSaved, onClose }) {
   );
 
   return (
-    <Modal title="Add to the workbench" onClose={onClose}>
+    <Modal title={t('Add to the workbench')} onClose={onClose}>
       <form className="form" onSubmit={handleSubmit} noValidate>
         {serverError && <p className="alert alert--error" role="alert">{serverError}</p>}
-        <Field label="Type" as="select" value={form.type} onChange={change('type')}>
-          <option value="PROTOTYPE">Prototype</option>
-          <option value="FIELD_NOTES">Field notes</option>
+        <Field label={t('Type')} as="select" value={form.type} onChange={change('type')}>
+          <option value="PROTOTYPE">{t('Prototype')}</option>
+          <option value="FIELD_NOTES">{t('Field notes')}</option>
         </Field>
-        <Field label="Title" maxLength={120} value={form.title} onChange={change('title')} error={errors.title} data-autofocus />
-        <Field label="Short description" maxLength={300} value={form.description} onChange={change('description')} error={errors.description} />
+        <Field label={t('Title')} maxLength={120} value={form.title} onChange={change('title')} error={errors.title} data-autofocus />
+        <Field label={t('Short description')} maxLength={300} value={form.description} onChange={change('description')} error={errors.description} />
         {isPrototype ? (
           <label className="field">
-            <span>Picture (optional)</span>
+            <span>{t('Picture (optional)')}</span>
             <input type="file" accept="image/png,image/jpeg,image/gif,image/webp" onChange={(event) => setImage(event.target.files[0] ?? null)} />
           </label>
         ) : (
           <>
-            <Field label="Label (optional)" maxLength={60} value={form.fieldNotesLabel} onChange={change('fieldNotesLabel')} placeholder="FIELD NOTES / 002" />
-            <Field label="File details (optional)" maxLength={80} value={form.fileInfo} onChange={change('fileInfo')} placeholder="PDF · 12 pages" />
+            <Field label={t('Label (optional)')} maxLength={60} value={form.fieldNotesLabel} onChange={change('fieldNotesLabel')} placeholder={t('FIELD NOTES / 002')} />
+            <Field label={t('File details (optional)')} maxLength={80} value={form.fileInfo} onChange={change('fileInfo')} placeholder={t('PDF · 12 pages')} />
           </>
         )}
         <div className="form__actions">
-          <button type="button" className="button button--secondary" onClick={onClose}>Cancel</button>
+          <button type="button" className="button button--secondary" onClick={onClose}>{t('Cancel')}</button>
           <button type="submit" className="button button--primary" disabled={isSending}>
-            {isSending ? 'Adding…' : 'Add'}
+            {isSending ? t('Adding…') : t('Add')}
           </button>
         </div>
       </form>

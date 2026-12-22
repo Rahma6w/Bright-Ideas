@@ -35,4 +35,19 @@ class FeedRankingTest {
         assertEquals(List.of("fresh"), ids(FeedSort.NEW, TimeRange.ALL, "CAFE alex"));
         assertEquals(List.of(), ids(FeedSort.NEW, TimeRange.ALL, "cafe omar"));
     }
+
+    @Test void giftsBoostAnIdeaInTheFeed() {
+        List<Candidate> withGift = List.of(
+            new Candidate("fresh", now.minusHours(1), "A café bench Alex", 5, 0, 0),
+            new Candidate("gifted", now.minusHours(1), "Gifted idea", 0, 0, 0, 20));
+        assertEquals(List.of("gifted", "fresh"), FeedRanking.rank(withGift, FeedSort.HOT, TimeRange.ALL, "", now).stream().map(Candidate::postId).toList());
+        assertEquals(List.of("gifted", "fresh"), FeedRanking.rank(withGift, FeedSort.TOP, TimeRange.ALL, "", now).stream().map(Candidate::postId).toList());
+    }
+
+    @Test void aBoostFadesAsTheIdeaGetsOlder() {
+        List<Candidate> oldGift = List.of(
+            new Candidate("fresh", now.minusHours(1), "A", 5, 0, 0),
+            new Candidate("old-gifted", now.minusDays(30), "B", 0, 0, 0, 20));
+        assertEquals(List.of("fresh", "old-gifted"), FeedRanking.rank(oldGift, FeedSort.HOT, TimeRange.ALL, "", now).stream().map(Candidate::postId).toList());
+    }
 }

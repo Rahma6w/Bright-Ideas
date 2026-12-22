@@ -1,5 +1,6 @@
 package com.brightideas.service;
 
+import com.brightideas.credits.GiftBoosts;
 import com.brightideas.dto.PostResponse;
 import com.brightideas.dto.ReactionCounts;
 import com.brightideas.dto.UserSummary;
@@ -15,8 +16,9 @@ public class PostAssembler {
     private final UserService userService;
     private final PostStats postStats;
     private final SavedPostRepository savedPostRepository;
-    public PostAssembler(UserService userService, PostStats postStats, SavedPostRepository savedPostRepository) {
-        this.userService = userService; this.postStats = postStats; this.savedPostRepository = savedPostRepository;
+    private final GiftBoosts giftBoosts;
+    public PostAssembler(UserService userService, PostStats postStats, SavedPostRepository savedPostRepository, GiftBoosts giftBoosts) {
+        this.userService = userService; this.postStats = postStats; this.savedPostRepository = savedPostRepository; this.giftBoosts = giftBoosts;
     }
 
     public PostResponse toResponse(Post post, String viewerId) { return toResponses(List.of(post), viewerId).get(0); }
@@ -26,6 +28,7 @@ public class PostAssembler {
         List<String> postIds = posts.stream().map(Post::getPostId).toList();
         Map<String, UserSummary> authors = userService.summaries(posts.stream().map(Post::getUserId).toList());
         Map<String, PostStats.Stats> stats = postStats.of(postIds, viewerId);
+        Map<String, GiftBoosts.Summary> gifts = giftBoosts.summaries(postIds);
         Set<String> saved = new HashSet<>();
         if (viewerId != null) {
             savedPostRepository.findAllById(postIds.stream().map(postId -> SavedPost.idOf(viewerId, postId)).toList())
@@ -33,7 +36,8 @@ public class PostAssembler {
         }
         return posts.stream().map(post -> {
             PostStats.Stats s = stats.getOrDefault(post.getPostId(), PostStats.Stats.NONE);
-            return PostResponse.from(post, authors.get(post.getUserId()), new ReactionCounts(s.fire(), s.ice()), s.replies(), s.viewerReaction(), saved.contains(post.getPostId()));
+            return PostResponse.from(post, authors.get(post.getUserId()), new ReactionCounts(s.fire(), s.ice()), s.replies(), s.viewerReaction(), saved.contains(post.getPostId()),
+                gifts.getOrDefault(post.getPostId(), GiftBoosts.Summary.NONE).counts(), gifts.getOrDefault(post.getPostId(), GiftBoosts.Summary.NONE).boost());
         }).toList();
     }
 }

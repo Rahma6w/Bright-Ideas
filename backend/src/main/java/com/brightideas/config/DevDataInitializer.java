@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import java.time.LocalDateTime;
 import java.util.*;
@@ -71,7 +72,7 @@ public class DevDataInitializer {
         {"readable-labels", 1, 1500, "Translations matter here too."},
     };
 
-    @Bean CommandLineRunner seedDemoData(UserRepository users, PostRepository posts, CommentRepository comments,
+    @Bean @Order(1) CommandLineRunner seedDemoData(UserRepository users, PostRepository posts, CommentRepository comments,
             ReactionRepository reactions, ProjectRepository projects, PasswordEncoder passwordEncoder,
             @Value("${app.seed.enabled:true}") boolean enabled, @Value("${app.seed.demo-password:}") String demoPassword) {
         return args -> {
@@ -90,7 +91,7 @@ public class DevDataInitializer {
                 String email = m[1].split(" ")[0].toLowerCase(Locale.ROOT) + "@example.test";
                 User user = new User(m[1], m[0], email, passwordHash, Role.USER);
                 user.updateProfile(m[1], m[4], i == 0 ? "London, UK" : "", "/assets/avatars/" + m[3]);
-                user.grantDemoStanding(i == 0 ? List.of("Community Builder", "Golden Supporter") : List.of(), i == 0 || i == 9 ? 1240 : 300,
+                user.grantDemoStanding(List.of(), i == 0 || i == 9 ? 1240 : 300,
                     Integer.parseInt(m[2]), LocalDateTime.of(2025, 3, 1, 12, 0));
                 members.add(users.save(user));
             }

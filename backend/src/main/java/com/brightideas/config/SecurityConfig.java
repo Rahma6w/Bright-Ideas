@@ -94,11 +94,11 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login", "/api/auth/forgot-password", "/api/auth/reset-password").permitAll()
                 // Private "my own" routes come before the public patterns that would also match them.
-                .requestMatchers("/api/posts/mine", "/api/users/me").authenticated()
+                .requestMatchers("/api/posts/mine", "/api/users/me", "/api/users/me/badges").authenticated()
                 // Guests can read what is public.
                 .requestMatchers(HttpMethod.GET, "/api/feed", "/api/topics", "/api/contributors", "/api/posts/*", "/api/posts/*/comments",
                     "/api/users/*", "/api/users/*/posts", "/api/users/*/comments", "/api/users/*/supporting", "/api/users/*/projects",
-                    "/uploads/**").permitAll()
+                    "/uploads/**", "/assets/**").permitAll()
                 .requestMatchers("/error").permitAll()
                 .anyRequest().authenticated())
             .exceptionHandling(errors -> errors.authenticationEntryPoint(unauthorized))

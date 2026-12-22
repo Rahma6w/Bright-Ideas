@@ -12,12 +12,18 @@ import static com.brightideas.controller.CurrentUser.userId;
 
 @RestController @RequestMapping("/api/users")
 public class UserController {
-    private final ProfileService profileService; private final ProjectService projectService;
-    public UserController(ProfileService profileService, ProjectService projectService) {
-        this.profileService = profileService; this.projectService = projectService;
+    private final ProfileService profileService; private final ProjectService projectService; private final BadgeService badgeService;
+    public UserController(ProfileService profileService, ProjectService projectService, BadgeService badgeService) {
+        this.profileService = profileService; this.projectService = projectService; this.badgeService = badgeService;
     }
     @PutMapping("/me")
     public UserResponse update(@Valid @RequestBody ProfileRequest request, @AuthenticationPrincipal Jwt jwt) { return profileService.update(userId(jwt), request); }
+    @PutMapping("/me/badges/display")
+    public List<BadgeProgressResponse> displayBadges(@Valid @RequestBody DisplayBadgesRequest request, @AuthenticationPrincipal Jwt jwt) {
+        return badgeService.setDisplayed(userId(jwt), request);
+    }
+    @GetMapping("/me/badges")
+    public List<BadgeProgressResponse> badges(@AuthenticationPrincipal Jwt jwt) { return badgeService.getProgress(userId(jwt)); }
     @GetMapping("/{userId}")
     public ProfileResponse profile(@PathVariable("userId") String id, @AuthenticationPrincipal Jwt jwt) { return profileService.profile(id, userId(jwt)); }
     @GetMapping("/{userId}/posts")

@@ -1,4 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
+import i18n from '../i18n';
 
 const MAX_VISIBLE = 3;
 
@@ -8,7 +9,7 @@ export function useToasts() {
 
   const showToast = useCallback((message) => {
     nextId.current += 1;
-    const toast = { id: nextId.current, message };
+    const toast = { id: nextId.current, message: i18n.t(message) };
     setToasts((current) => [...current, toast].slice(-MAX_VISIBLE));
   }, []);
 

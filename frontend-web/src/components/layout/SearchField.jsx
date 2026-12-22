@@ -1,8 +1,10 @@
 import { X } from 'lucide-react';
 import { HOME_ROUTE } from '../../config/navigation';
 import { useApp } from '../../context/AppContext';
+import { useTranslation } from 'react-i18next';
 
 export default function SearchField() {
+  const { t } = useTranslation();
   const { filters, updateFilters, route, navigate } = useApp();
 
   const handleChange = (search) => {
@@ -15,8 +17,8 @@ export default function SearchField() {
       <input
         type="search"
         className="search__input"
-        placeholder="Search ideas, people, possibilities..."
-        aria-label="Search ideas by title, description, author or category"
+        placeholder={t('Search ideas, people, possibilities...')}
+        aria-label={t('Search ideas by title, description, author or category')}
         value={filters.search}
         onChange={(event) => handleChange(event.target.value)}
       />
@@ -25,7 +27,7 @@ export default function SearchField() {
           type="button"
           className="search__clear"
           onClick={() => handleChange('')}
-          aria-label="Clear search"
+          aria-label={t('Clear search')}
         >
           <X size={15} aria-hidden="true" />
         </button>

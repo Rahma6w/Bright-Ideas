@@ -1,5 +1,6 @@
 package com.brightideas.service;
 
+import com.brightideas.credits.GiftBoosts;
 import com.brightideas.dto.FeedPage;
 import com.brightideas.dto.UserSummary;
 import com.brightideas.entity.*;
@@ -20,9 +21,10 @@ public class FeedService {
     private final UserService userService;
     private final PostStats postStats;
     private final PostAssembler postAssembler;
-    public FeedService(PostRepository postRepository, PostService postService, UserService userService, PostStats postStats, PostAssembler postAssembler) {
+    private final GiftBoosts giftBoosts;
+    public FeedService(PostRepository postRepository, PostService postService, UserService userService, PostStats postStats, PostAssembler postAssembler, GiftBoosts giftBoosts) {
         this.postRepository = postRepository; this.postService = postService; this.userService = userService;
-        this.postStats = postStats; this.postAssembler = postAssembler;
+        this.postStats = postStats; this.postAssembler = postAssembler; this.giftBoosts = giftBoosts;
     }
 
     /** category may be null, meaning every category. */
@@ -31,12 +33,13 @@ public class FeedService {
             ? postRepository.findByStatusAndVisibility(PostStatus.ACTIVE, Visibility.PUBLIC)
             : postRepository.findByStatusAndVisibilityAndCategory(PostStatus.ACTIVE, Visibility.PUBLIC, category);
         Map<String, PostStats.Stats> stats = postStats.of(posts.stream().map(Post::getPostId).toList(), null);
+        Map<String, Long> boosts = giftBoosts.forPosts(posts.stream().map(Post::getPostId).toList());
         Map<String, UserSummary> authors = userService.summaries(posts.stream().map(Post::getUserId).toList());
         List<FeedRanking.Candidate> candidates = posts.stream().map(post -> {
             PostStats.Stats s = stats.getOrDefault(post.getPostId(), PostStats.Stats.NONE);
             String searchText = String.join(" ", post.getTitle(), post.getDescription(), authors.get(post.getUserId()).name(), post.getCategory().name().replace('_', ' '));
             LocalDateTime publishedAt = post.getPublishedAt() != null ? post.getPublishedAt() : post.getCreatedAt();
-            return new FeedRanking.Candidate(post.getPostId(), publishedAt, searchText, s.fire(), s.ice(), s.replies());
+            return new FeedRanking.Candidate(post.getPostId(), publishedAt, searchText, s.fire(), s.ice(), s.replies(), boosts.getOrDefault(post.getPostId(), 0L));
         }).toList();
         List<FeedRanking.Candidate> ranked = FeedRanking.rank(candidates, sort, timeRange, search, LocalDateTime.now());
 

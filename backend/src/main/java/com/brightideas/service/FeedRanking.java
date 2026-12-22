@@ -8,7 +8,7 @@ import java.util.*;
 /**
  * Feed ranking and search rules (pure functions).
  *
- *   engagement = fire + ice + 2 x replies
+ *   engagement = fire + ice + 2 x replies + boost   (boost = points from gifts, see the credits package)
  *   hot score  = engagement / (age in hours + 2) ^ 1.5
  *
  * Hot: highest hot score. New: latest publication. Top: highest engagement. Ties: newest first.
@@ -16,8 +16,12 @@ import java.util.*;
 public final class FeedRanking {
     private FeedRanking() {}
 
-    public record Candidate(String postId, LocalDateTime publishedAt, String searchText, long fire, long ice, long replies) {
-        long engagement() { return fire + ice + 2 * replies; }
+    public record Candidate(String postId, LocalDateTime publishedAt, String searchText, long fire, long ice, long replies, long boost) {
+        /** Without gifts. */
+        public Candidate(String postId, LocalDateTime publishedAt, String searchText, long fire, long ice, long replies) {
+            this(postId, publishedAt, searchText, fire, ice, replies, 0);
+        }
+        long engagement() { return fire + ice + 2 * replies + boost; }
     }
 
     static double hotScore(Candidate c, LocalDateTime now) {

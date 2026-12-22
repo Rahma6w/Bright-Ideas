@@ -28,6 +28,10 @@ class Post {
     this.viewerReaction,
     this.saved = false,
     this.communityReactionEnabled = true,
+    this.gifts = const {},
+    this.boost = 0,
+    this.status = 'ACTIVE',
+    this.visibility = 'PUBLIC',
   });
 
   final String postId;
@@ -45,12 +49,26 @@ class Post {
   final bool saved;
   final bool communityReactionEnabled;
 
+  /// Gifts the idea received: gift type ("STAR") -> how many. [boost] is what they add to its feed ranking.
+  final Map<String, int> gifts;
+  final int boost;
+
+  /// DRAFT, ACTIVE or HIDDEN, and PUBLIC or PRIVATE: needed to list and edit your own ideas.
+  final String status;
+  final String visibility;
+
+  /// Enough gift boost to be shown as "Trending" (an Aurora is worth 20). Same number as the web app.
+  static const trendingBoost = 20;
+  bool get isTrending => boost >= trendingBoost;
+
   Post copyWith({
     ReactionCounts? reactions,
     String? viewerReaction,
     bool clearViewerReaction = false,
     int? replyCount,
     bool? saved,
+    Map<String, int>? gifts,
+    int? boost,
   }) =>
       Post(
         postId: postId,
@@ -65,6 +83,10 @@ class Post {
         viewerReaction: clearViewerReaction ? null : (viewerReaction ?? this.viewerReaction),
         saved: saved ?? this.saved,
         communityReactionEnabled: communityReactionEnabled,
+        gifts: gifts ?? this.gifts,
+        boost: boost ?? this.boost,
+        status: status,
+        visibility: visibility,
       );
 
   static final RegExp _image = RegExp(r'\.(png|jpe?g|gif|webp|svg)$', caseSensitive: false);
@@ -90,7 +112,15 @@ class Post {
         viewerReaction: json['viewerReaction'] as String?,
         saved: json['saved'] as bool? ?? false,
         communityReactionEnabled: json['communityReactionEnabled'] as bool? ?? true,
+        gifts: _giftCounts(json['gifts']),
+        boost: (json['boost'] as num?)?.toInt() ?? 0,
+        status: json['status'] as String? ?? 'ACTIVE',
+        visibility: json['visibility'] as String? ?? 'PUBLIC',
       );
+
+  static Map<String, int> _giftCounts(Object? value) => value is Map
+      ? {for (final entry in value.entries) entry.key.toString(): (entry.value as num?)?.toInt() ?? 0}
+      : const {};
 }
 
 /// Mirrors the Java record FeedPage.

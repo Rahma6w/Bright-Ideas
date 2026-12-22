@@ -37,6 +37,35 @@ class ApiClient {
   Future<dynamic> put(String path, {Object? body}) => _send('PUT', path, body: body);
   Future<dynamic> delete(String path) => _send('DELETE', path);
 
+  /// Uploads one file (a picture or a video from the phone) to /media and returns {"url": "/uploads/..."}.
+  Future<dynamic> upload(String path, String filePath) async {
+    final token = await tokens.read();
+    final request = http.MultipartRequest('POST', Uri.parse('$baseUrl$path'));
+    request.headers['Accept'] = 'application/json';
+    if (token != null) request.headers['Authorization'] = 'Bearer $token';
+    request.files.add(await http.MultipartFile.fromPath('file', filePath));
+    final http.Response response;
+    try {
+      final streamed = await _client.send(request).timeout(const Duration(minutes: 3));
+      response = await http.Response.fromStream(streamed);
+    } catch (_) {
+      throw ApiException('We can’t reach the server. Please check that the backend is running.');
+    }
+    if (response.statusCode < 200 || response.statusCode >= 300) throw _errorFrom(response);
+    return jsonDecode(utf8.decode(response.bodyBytes));
+  }
+
+  /// A Server-Sent Events connection: every text line the server pushes. Used for real-time messages.
+  Stream<String> lines(String path) async* {
+    final token = await tokens.read();
+    final request = http.Request('GET', Uri.parse('$baseUrl$path'));
+    request.headers['Accept'] = 'text/event-stream';
+    if (token != null) request.headers['Authorization'] = 'Bearer $token';
+    final response = await _client.send(request);
+    if (response.statusCode != 200) throw ApiException('Live messages are not available.', statusCode: response.statusCode);
+    yield* response.stream.transform(utf8.decoder).transform(const LineSplitter());
+  }
+
   Future<dynamic> _send(String method, String path, {Map<String, String>? query, Object? body}) async {
     final token = await tokens.read();
     final uri = Uri.parse('$baseUrl$path').replace(queryParameters: query);

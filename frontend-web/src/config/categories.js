@@ -1,3 +1,4 @@
+import i18n from '../i18n';
 /** Values match the backend enum com.brightideas.entity.Category. */
 export const CATEGORIES = [
   { id: 'TECH', label: 'Tech' },
@@ -14,4 +15,4 @@ export const CATEGORIES = [
 export const ALL_CATEGORIES = 'ALL';
 export const CATEGORY_FILTERS = [{ id: ALL_CATEGORIES, label: 'All' }, ...CATEGORIES];
 
-export const categoryLabel = (id) => CATEGORIES.find((category) => category.id === id)?.label ?? id;
+export const categoryLabel = (id) => i18n.t(CATEGORIES.find((category) => category.id === id)?.label ?? id);
