@@ -123,4 +123,19 @@ export const api = {
   getUserProjects: (userId) => request(`/users/${id(userId)}/projects`),
   createProject: (project) => send('POST', '/projects', project),
   deleteProject: (projectId) => send('DELETE', `/projects/${id(projectId)}`),
+
+  // Messages (private conversations between members)
+  getConversations: () => request('/conversations'),
+  openConversation: (userId) => send('POST', '/conversations', { userId }),
+  getMessages: (conversationId, { since, before } = {}) => {
+    const query = new URLSearchParams();
+    if (since) query.set('since', since);
+    if (before) query.set('before', before);
+    const text = query.toString();
+    return request(`/conversations/${id(conversationId)}/messages${text ? `?${text}` : ''}`);
+  },
+  sendMessage: (conversationId, body) => send('POST', `/conversations/${id(conversationId)}/messages`, { body }),
+  markConversationRead: (conversationId) => send('POST', `/conversations/${id(conversationId)}/read`),
+  getUnreadCount: () => request('/conversations/unread-count'),
+  searchContacts: (search) => request(`/conversations/contacts?${new URLSearchParams({ search })}`),
 };

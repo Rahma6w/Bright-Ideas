@@ -7,7 +7,7 @@ import CreditsCard from './CreditsCard';
 
 /** Static column on desktop; slide-in navigation (overlay) on smaller screens. */
 export default function Sidebar({ isOverlay, isOpen, onClose }) {
-  const { route, navigate, savedIds, currentUser, signOut } = useApp();
+  const { route, navigate, savedIds, unreadMessages, currentUser, signOut } = useApp();
   const ref = useRef(null);
   useDialog(ref, onClose, isOpen);
 
@@ -53,6 +53,9 @@ export default function Sidebar({ isOverlay, isOpen, onClose }) {
                   <span>{label}</span>
                   {id === 'saved' && savedIds.length > 0 && (
                     <span className="nav-item__count">{savedIds.length}</span>
+                  )}
+                  {id === 'messages' && unreadMessages > 0 && (
+                    <span className="nav-item__count" aria-label={`${unreadMessages} unread`}>{unreadMessages > 99 ? '99+' : unreadMessages}</span>
                   )}
                 </button>
               </li>

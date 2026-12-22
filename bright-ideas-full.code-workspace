@@ -1,0 +1,8 @@
+{
+	"folders": [
+		{ "name": "backend (Spring Boot)", "path": "backend" },
+		{ "name": "frontend-web (React)", "path": "frontend-web" },
+		{ "name": "frontend-mobile (Flutter)", "path": "frontend-mobile" }
+	],
+	"settings": {}
+}

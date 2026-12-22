@@ -3,6 +3,7 @@ import { api, getToken, setToken, SIGNED_OUT_EVENT } from '../api';
 import { DEFAULT_FILTERS } from '../config/feed';
 import { HOME_ROUTE } from '../config/navigation';
 import { useHashRoute } from '../hooks/useHashRoute';
+import { usePolling } from '../hooks/usePolling';
 import { useToasts } from '../hooks/useToasts';
 
 const AppContext = createContext(null);
@@ -33,6 +34,7 @@ export function AppProvider({ children }) {
   // What changed on posts since they were loaded: { [postId]: fields of the post }
   const [postChanges, setPostChanges] = useState({});
   const [savedIds, setSavedIds] = useState([]);
+  const [unreadMessages, setUnreadMessages] = useState(0);
   const [filters, setFilters] = useState(DEFAULT_FILTERS);
   const [commentsPost, setCommentsPost] = useState(null);
   const [profileUserId, setProfileUserId] = useState(null);
@@ -84,6 +86,18 @@ export function AppProvider({ children }) {
       cancelled = true;
     };
   }, [userId]);
+
+  /** Asks the server how many messages are waiting; the Messages page calls it after reading. */
+  const refreshUnread = useCallback(() => {
+    if (!userId) {
+      setUnreadMessages(0);
+      return;
+    }
+    api.getUnreadCount().then(({ count }) => setUnreadMessages(count), () => {});
+  }, [userId]);
+
+  useEffect(refreshUnread, [refreshUnread]);
+  usePolling(refreshUnread, 20000, Boolean(userId));
 
   // Overlays belong to the page they were opened on.
   useEffect(() => {
@@ -151,7 +165,7 @@ export function AppProvider({ children }) {
     () => ({
       currentUser, setCurrentUser, isGuest, isStarting, startError, restoreSession,
       signIn, signOut, enterAsGuest, requireSignIn,
-      postChanges, changePost, savedIds, markSaved,
+      postChanges, changePost, savedIds, markSaved, unreadMessages, refreshUnread,
       filters, updateFilters, resetFilters,
       route, param, query, navigate,
       commentsPost,
@@ -163,7 +177,7 @@ export function AppProvider({ children }) {
       toasts, showToast, dismissToast,
     }),
     [currentUser, isGuest, isStarting, startError, restoreSession, signIn, signOut, enterAsGuest,
-      requireSignIn, postChanges, changePost, savedIds, markSaved, filters, updateFilters,
+      requireSignIn, postChanges, changePost, savedIds, markSaved, unreadMessages, refreshUnread, filters, updateFilters,
       resetFilters, route, param, query, navigate, commentsPost, profileUserId, toasts,
       showToast, dismissToast],
   );

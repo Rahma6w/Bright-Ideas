@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
+import ThemeToggle from './components/common/ThemeToggle';
 import './styles/variables.css';
 import './styles/global.css';
 import './styles/layout.css';
@@ -10,9 +11,12 @@ import './styles/overlays.css';
 import './styles/forms.css';
 import './styles/auth.css';
 import './styles/profile.css';
+import './styles/messages.css';
+import './styles/dark.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App />
+    <ThemeToggle />
   </StrictMode>,
 );

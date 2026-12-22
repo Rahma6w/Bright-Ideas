@@ -5,11 +5,12 @@ import ToastRegion from './components/common/Toast';
 import MainLayout from './components/layout/MainLayout';
 import ProfilePreview from './components/profile/ProfilePreview';
 import {
-  AUTH_ROUTES, HOME_ROUTE, PLACEHOLDER_TITLES, PROFILE_ROUTE, SAVED_ROUTE, SHARE_ROUTE,
+  AUTH_ROUTES, HOME_ROUTE, MESSAGES_ROUTE, PLACEHOLDER_TITLES, PROFILE_ROUTE, SAVED_ROUTE, SHARE_ROUTE,
 } from './config/navigation';
 import { AppProvider, useApp } from './context/AppContext';
 import AuthPage from './pages/AuthPage';
 import HomeFeedPage from './pages/HomeFeedPage';
+import MessagesPage from './pages/MessagesPage';
 import PlaceholderPage from './pages/PlaceholderPage';
 import ProfilePage from './pages/ProfilePage';
 import SavedPostsPage from './pages/SavedPostsPage';
@@ -19,6 +20,7 @@ function CurrentPage() {
   const { route, param, currentUser } = useApp();
   // A member who goes "back" to a sign-in screen simply sees the feed.
   if (route === HOME_ROUTE || (currentUser && AUTH_ROUTES.includes(route))) return <HomeFeedPage />;
+  if (route === MESSAGES_ROUTE) return <MessagesPage key={currentUser?.userId ?? 'guest'} />;
   if (route === SAVED_ROUTE) return <SavedPostsPage key={currentUser?.userId ?? 'guest'} />;
   if (route === SHARE_ROUTE) return <SharePostPage key={param ?? 'new'} />;
   if (route === PROFILE_ROUTE) {
