@@ -1,0 +1,54 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 520px;
+  margin: 64px auto;
+  padding: 36px;
+  background: white;
+  border: 1px solid #e3e2dd;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  color: #6b6b68;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.effects {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px 14px 32px;
+  background: #fcefed;
+  border-radius: 8px;
+  color: #a3261b;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.danger {
+  width: 100%;
+  min-height: 46px;
+  background: #a3261b;
+  border: 1px solid #a3261b;
+  border-radius: 8px;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@media (max-width: 599px) {
+  .page {
+    margin: 16px;
+    padding: 24px 22px;
+  }
+}

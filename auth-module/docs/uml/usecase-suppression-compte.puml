@@ -1,0 +1,28 @@
+@startuml usecase-suppression-compte
+title Cas d'utilisation : supprimer son compte
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Membre" as M
+
+rectangle "Bright Ideas (Web et Mobile)" {
+  usecase "S'authentifier" as UC1
+  usecase "Supprimer son compte" as UC2
+  usecase "Vérifier le mot de passe" as UC3
+  usecase "Saisir le mot de confirmation DELETE" as UC4
+  usecase "Confirmer dans la boîte finale" as UC5
+  usecase "Terminer la session" as UC6
+}
+
+M --> UC2
+UC2 ..> UC1 : <<include>>
+UC2 ..> UC3 : <<include>>
+UC2 ..> UC4 : <<include>>
+UC2 ..> UC5 : <<include>>
+UC2 ..> UC6 : <<include>>
+
+note bottom of UC2
+  Réservé aux membres : un invité n'a pas de compte,
+  un administrateur ne peut pas supprimer son compte ici.
+end note
+@enduml

@@ -1,0 +1,69 @@
+@startuml seq-suppression-compte
+title Séquence : suppression de son propre compte (Web et Mobile)
+skinparam sequenceMessageAlign left
+skinparam maxMessageSize 260
+
+actor "Membre" as M
+participant "Interface\n(React / Flutter)" as UI
+participant "SecurityConfig\n(CSRF + rôle)" as SEC
+participant "AccountDeletion\nController" as C
+participant "RateLimiter" as RL
+participant "AccountDeletion\nService" as S
+participant "PasswordEncoder" as PE
+database "MongoDB" as DB
+participant "SessionManager" as SM
+
+M -> UI : ouvre « Delete my account »
+M -> UI : saisit son mot de passe et le mot DELETE
+UI -> UI : valide les champs (mot de passe non vide, DELETE)
+alt champs invalides
+  UI --> M : messages sous les champs, aucun appel au serveur
+else champs valides
+  UI --> M : boîte « Delete your account for good? »
+  M -> UI : confirme (« Delete account »)
+  UI -> SEC : GET /api/auth/csrf puis\nPOST /api/account/delete {password, confirmation}
+  SEC -> SEC : vérifie le token CSRF et le rôle MEMBER ou ADMIN
+  alt non connecté
+    SEC --> UI : 401
+  else invité ou CSRF absent
+    SEC --> UI : 403
+  else autorisé
+    SEC -> C : delete(body, principal, request)
+    C -> RL : check("delete:" + userId, 5)
+    alt plus de 5 essais en 15 min
+      RL --> C : ApiException 429
+      C --> UI : 429 « Too many attempts »
+    else
+      C -> S : delete(principal, body)
+      S -> DB : findById(userId)
+      alt compte administrateur
+        S --> UI : 409 « Administrator accounts can't be deleted here »
+      else mot de confirmation faux
+        S --> UI : 400 fieldErrors.confirmation
+      else mot de passe faux
+        S -> PE : matches(password, hash)
+        PE --> S : false
+        S --> UI : 400 fieldErrors.password
+      else tout est correct
+        S -> PE : matches(password, hash)
+        PE --> S : true
+        S -> DB : supprime le token de réinitialisation
+        S -> DB : deleteById(userId)
+        S -> S : publie AccountDeleted(userId)
+        S --> C : terminé
+        C -> RL : reset("delete:" + userId)
+        C -> SM : close(request)
+        SM -> SM : invalide la session HTTP
+        C --> UI : 204 No Content
+        UI -> UI : Flutter : efface le cookie du téléphone
+        UI --> M : écran de connexion\n« Your account has been deleted. »
+      end
+    end
+  end
+end
+
+note over DB, SM
+  Les autres sessions du même compte (autres appareils) sont fermées par
+  CredentialsVersionFilter à leur prochaine requête : le compte n'existe plus.
+end note
+@enduml
