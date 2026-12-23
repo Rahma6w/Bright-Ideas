@@ -5,6 +5,7 @@ import '../config/app_theme.dart';
 import '../config/strings.dart';
 import '../state/session_controller.dart';
 import '../widgets/avatar.dart';
+import '../widgets/mural_art.dart';
 import '../widgets/edit_profile_sheet.dart';
 import '../widgets/my_ideas_section.dart';
 import '../widgets/profile_stats.dart';
@@ -49,12 +50,16 @@ class ProfileTab extends StatelessWidget {
               child: Text(tr('Create an account')),
             ),
           ] else ...[
-            Center(child: Avatar(name: user.name, url: user.avatarUrl, size: 84)),
-            const SizedBox(height: 16),
-            Center(
-              child: Text(user.name, style: const TextStyle(color: AppColors.heading, fontWeight: FontWeight.w700, fontSize: 24)),
+            MuralHeader(
+              child: Column(
+                children: [
+                  Avatar(name: user.name, url: user.avatarUrl, size: 84),
+                  const SizedBox(height: 12),
+                  Text(user.name, style: const TextStyle(color: AppColors.heading, fontWeight: FontWeight.w800, fontSize: 24)),
+                  Text('@${user.username}', style: const TextStyle(color: AppColors.muted)),
+                ],
+              ),
             ),
-            Center(child: Text('@${user.username}', style: const TextStyle(color: AppColors.muted))),
             const SizedBox(height: 20),
             Container(
               padding: const EdgeInsets.all(16),

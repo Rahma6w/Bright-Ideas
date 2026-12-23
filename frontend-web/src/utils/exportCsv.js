@@ -18,7 +18,6 @@ export function overviewToCsv(overview, rangeLabel) {
     ['Active members', kpis.activeMembers],
     ['Open reports', kpis.openReports],
     ['Reports needing attention', kpis.reportsNeedingAttention],
-    ['Badge requests pending', kpis.badgeRequestsPending],
     [],
     ['Period', 'Submitted', 'Published'],
     ...velocity.labels.map((label, index) => [label, velocity.submitted[index], velocity.published[index]]),

@@ -67,8 +67,9 @@ async function request(path, options = {}) {
     error.errors = errors;
     throw error;
   }
-  if (response.status === 204) return null;
-  return response.json();
+  // Some endpoints (like sending a report) answer 201 with no body.
+  const text = await response.text();
+  return text ? JSON.parse(text) : null;
 }
 
 /** Opens the real-time message channel (Server-Sent Events). Sent with fetch so the sign-in token can go in a header. */

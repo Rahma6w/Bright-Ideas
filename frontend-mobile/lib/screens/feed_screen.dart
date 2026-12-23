@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../config/app_theme.dart';
 import '../config/categories.dart';
 import '../state/feed_controller.dart';
+import '../widgets/mural_art.dart';
 import '../widgets/notification_bell.dart';
 import '../widgets/pill.dart';
 import '../widgets/post_card.dart';
@@ -95,32 +96,50 @@ class _Header extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 8),
-        Container(
-          width: double.infinity,
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            color: AppColors.banner,
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: AppColors.bannerBorder),
-          ),
-          child: const Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'THE FUTURE IS A GROUP PROJECT',
-                style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.w700, fontSize: 11, letterSpacing: 0.6),
-              ),
-              SizedBox(height: 12),
-              Text(
-                'What should exist next?',
-                style: TextStyle(color: AppColors.heading, fontWeight: FontWeight.w700, fontSize: 32, height: 1.15),
-              ),
-              SizedBox(height: 12),
-              Text(
-                'Big possibilities start with small conversations.',
-                style: TextStyle(color: AppColors.muted, fontSize: 15),
-              ),
-            ],
+        ClipRRect(
+          borderRadius: BorderRadius.circular(18),
+          child: Container(
+            width: double.infinity,
+            decoration: const BoxDecoration(color: AppColors.banner),
+            child: Stack(
+              children: [
+                const Positioned(right: -10, bottom: -6, width: 190, child: MuralArt(opacity: 0.9)),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: const [
+                        Expanded(flex: 46, child: SizedBox(height: 5, child: ColoredBox(color: Color(0xFF6A35C9)))),
+                        Expanded(flex: 29, child: SizedBox(height: 5, child: ColoredBox(color: Color(0xFFF5B82E)))),
+                        Expanded(flex: 25, child: SizedBox(height: 5, child: ColoredBox(color: Color(0xFFE8449A)))),
+                      ],
+                    ),
+                    const Padding(
+                      padding: EdgeInsets.fromLTRB(20, 18, 20, 22),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'THE FUTURE IS A GROUP PROJECT',
+                            style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.w700, fontSize: 11, letterSpacing: 0.6),
+                          ),
+                          SizedBox(height: 12),
+                          Text(
+                            'What should exist next?',
+                            style: TextStyle(color: AppColors.heading, fontWeight: FontWeight.w800, fontSize: 32, height: 1.15),
+                          ),
+                          SizedBox(height: 12),
+                          Text(
+                            'Big possibilities start with small conversations.',
+                            style: TextStyle(color: AppColors.muted, fontSize: 15),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
         const SizedBox(height: 16),

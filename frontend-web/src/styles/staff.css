@@ -52,7 +52,7 @@
 }
 
 /* KPI cards */
-.staff__kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+.staff__kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
 .kpi-card {
   display: grid;
   align-content: start;
@@ -65,6 +65,7 @@
 }
 .kpi-card--warning { border-color: var(--staff-warn-border); background: var(--staff-warn-bg); }
 .kpi-card__label { font-size: var(--font-size-sm); font-weight: var(--font-weight-bold); color: var(--color-text-muted); }
+.kpi-card--warning .kpi-card__value { color: var(--staff-warn-text); }
 .kpi-card--warning .kpi-card__label { color: var(--staff-warn-text); }
 .kpi-card__value { font-size: var(--font-size-2xl); font-weight: var(--font-weight-bold); color: var(--color-heading); line-height: 1.1; }
 .kpi-card__note { color: var(--color-text-muted); font-size: var(--font-size-sm); }

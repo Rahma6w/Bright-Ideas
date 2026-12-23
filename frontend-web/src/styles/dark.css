@@ -1,26 +1,29 @@
+/* Neon Night: dark theme (purple night, neon pink / cyan accents) */
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --color-bg: #11171c;
-  --color-surface: #1a232a;
-  --color-primary: #35739a;
-  --color-primary-hover: #4284ad;
-  --color-heading: #eef3f6;
-  --color-text: #d3dade;
-  --color-text-muted: #9ba6ad;
-  --color-border: #2c3841;
-  --color-border-strong: #3d4b55;
-  --color-banner: #18262f;
-  --color-banner-border: #2a3d4a;
-  --color-tint: #1f303a;
-  --color-warm: #2a221b;
-  --color-warm-border: #443628;
-  --color-fire: #f08a4b;
-  --color-fire-soft: #3a2418;
-  --color-ice: #8cc4e0;
-  --color-ice-soft: #183140;
-  --color-saved: #e0945a;
-  --color-focus: #6fb3dc;
-  --color-overlay: rgba(0, 0, 0, 0.6);
+  --color-bg: #0b0a1a;
+  --color-surface: #15122e;
+  --color-primary: #9d4edd;
+  --color-primary-hover: #b36af0;
+  --color-heading: #f6f1ff;
+  --color-text: #d3cdf0;
+  --color-text-muted: #9a93c0;
+  --color-border: #2d2756;
+  --color-border-strong: #43397a;
+  --color-banner: #1b1545;
+  --color-banner-border: #3a2d7a;
+  --color-tint: #1d1748;
+  --color-warm: #2b1838;
+  --color-warm-border: #4d2a63;
+  --color-fire: #ff9f45;
+  --color-fire-soft: #3a2218;
+  --color-ice: #35e0ff;
+  --color-ice-soft: #0f2c3d;
+  --color-saved: #ff5cc8;
+  --color-focus: #35e0ff;
+  --color-overlay: rgba(4, 2, 16, 0.72);
+  --shadow-card: 4px 4px 0 rgba(255, 60, 172, 0.22);
+  --shadow-hover: 0 0 0 1px #35e0ff, 0 0 22px rgba(53, 224, 255, 0.35);
 }
 .theme-toggle {
   position: fixed; right: 16px; bottom: 16px; z-index: 50;

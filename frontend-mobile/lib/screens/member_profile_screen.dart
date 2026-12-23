@@ -8,6 +8,7 @@ import '../services/api_client.dart';
 import '../services/bright_ideas_api.dart';
 import '../state/session_controller.dart';
 import '../widgets/avatar.dart';
+import '../widgets/mural_art.dart';
 import '../widgets/profile_stats.dart';
 import '../widgets/report_sheet.dart';
 import '../widgets/state_messages.dart';
@@ -85,10 +86,16 @@ class _MemberProfileScreenState extends State<MemberProfileScreen> {
             : ListView(
                 padding: const EdgeInsets.all(20),
                 children: [
-                  Center(child: Avatar(name: '${profile['name']}', url: profile['avatarUrl'] as String?, size: 84)),
-                  const SizedBox(height: 12),
-                  Center(child: Text('${profile['name']}', style: const TextStyle(color: AppColors.heading, fontWeight: FontWeight.w700, fontSize: 24))),
-                  Center(child: Text('@${profile['username']} · ${profile['reputation']} ${tr('Reputation')}', style: const TextStyle(color: AppColors.muted))),
+                  MuralHeader(
+                    child: Column(
+                      children: [
+                        Avatar(name: '${profile['name']}', url: profile['avatarUrl'] as String?, size: 84),
+                        const SizedBox(height: 12),
+                        Text('${profile['name']}', style: const TextStyle(color: AppColors.heading, fontWeight: FontWeight.w800, fontSize: 24)),
+                        Text('@${profile['username']} · ${profile['reputation']} ${tr('Reputation')}', style: const TextStyle(color: AppColors.muted)),
+                      ],
+                    ),
+                  ),
                   const SizedBox(height: 12),
                   ProfileStats(profile: profile),
                   if ('${profile['bio'] ?? ''}'.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 12), child: Text('${profile['bio']}')),

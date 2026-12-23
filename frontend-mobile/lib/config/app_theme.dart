@@ -1,26 +1,26 @@
 import 'package:flutter/material.dart';
 
-/// Same palette as frontend-web/src/styles/variables.css, so web and mobile look alike.
+/// "Mural" palette (purple, pink, gold). Dark mode inverts it (see widgets/dark_filter.dart): the result is the purple-black "Neon Night".
 class AppColors {
   AppColors._();
 
-  static const bg = Color(0xFFF3F2EE);
-  static const surface = Color(0xFFFFFFFF);
-  static const primary = Color(0xFF193447);
-  static const heading = Color(0xFF172F45);
-  static const text = Color(0xFF3F484D);
-  static const muted = Color(0xFF6C6D68);
-  static const border = Color(0xFFE5E2DB);
-  static const borderStrong = Color(0xFFD6D2C9);
-  static const banner = Color(0xFFEDF2F5);
-  static const bannerBorder = Color(0xFFDBE3E7);
-  static const tint = Color(0xFFEBF3F6);
-  static const fire = Color(0xFFC75F24);
-  static const fireSoft = Color(0xFFFFF0E6);
-  static const ice = Color(0xFF193447);
-  static const iceSoft = Color(0xFFE4F2F9);
-  static const saved = Color(0xFFA8591D);
-  static const warmSoft = Color(0xFFFFF6ED);
+  static const bg = Color(0xFFF6F0FB);
+  static const surface = Color(0xFFFDFAFF);
+  static const primary = Color(0xFF6A35C9);
+  static const heading = Color(0xFF2B1654);
+  static const text = Color(0xFF3E3556);
+  static const muted = Color(0xFF766C8E);
+  static const border = Color(0xFFE4DAF3);
+  static const borderStrong = Color(0xFFD3C4EA);
+  static const banner = Color(0xFFF1E8FF);
+  static const bannerBorder = Color(0xFFDCCBF7);
+  static const tint = Color(0xFFF1E8FF);
+  static const fire = Color(0xFFE4540B);
+  static const fireSoft = Color(0xFFFFE6D3);
+  static const ice = Color(0xFF12859C);
+  static const iceSoft = Color(0xFFD8F1F5);
+  static const saved = Color(0xFFC2410C);
+  static const warmSoft = Color(0xFFFFF0CF);
   static const danger = Color(0xFFB3261E);
   static const dangerSoft = Color(0xFFFDECEA);
 }

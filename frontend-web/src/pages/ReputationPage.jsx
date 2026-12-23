@@ -101,28 +101,6 @@ function BadgeProgress() {
           </div>
         </section>
       ))}
-
-      <section className="reputation-nomination" aria-labelledby="nomination-title">
-        <h2 className="reputation-nomination__title" id="nomination-title">
-          {t('Notice someone making a difference?')}
-        </h2>
-        <p className="reputation-nomination__note">
-          {t('Badge nominations are coming soon.')}
-        </p>
-        <div className="reputation-nomination__fields" aria-disabled="true">
-          <label htmlFor="nomination-member">
-            {t('Member handle')}
-            <input id="nomination-member" type="text" placeholder={t('@member')} disabled />
-          </label>
-          <label htmlFor="nomination-badge">
-            Badge
-            <select id="nomination-badge" defaultValue="" disabled>
-              <option value="" disabled>{t('Select a badge')}</option>
-              {badges.map(({ id, name }) => <option value={id} key={id}>{name}</option>)}
-            </select>
-          </label>
-        </div>
-      </section>
     </>
   );
 }

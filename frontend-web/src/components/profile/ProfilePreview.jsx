@@ -35,6 +35,7 @@ function ProfileDialog({ userId, onClose }) {
   };
 
   return (
+    <>
     <div className="modal">
       <div className="backdrop" onClick={onClose} />
       <div
@@ -76,6 +77,10 @@ function ProfileDialog({ userId, onClose }) {
         )}
       </div>
     </div>
+    {isReporting && user && (
+      <ReportDialog targetType="PROFILE" targetId={user.userId} targetLabel={user.username ? `@${user.username}` : user.name} onClose={() => setIsReporting(false)} />
+    )}
+    </>
   );
 }
 

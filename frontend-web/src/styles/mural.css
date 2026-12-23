@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Caveat:wght@600&display=swap');
+/* Mural (light) and Neon Night (dark): decorations on top of the colour variables.
+   Everything here is CSS only: no component was changed. */
+
+/* Paper texture: tiny SVG noise, drawn once by the browser (light theme only) */
+:root:not([data-theme='dark']) body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[data-theme='dark'] body {
+  background-image: radial-gradient(circle at 12% 0%, rgba(157, 78, 221, 0.22), transparent 38%),
+    radial-gradient(circle at 92% 18%, rgba(53, 224, 255, 0.12), transparent 34%);
+  background-attachment: fixed;
+}
+
+/* Header and sidebar */
+.header { border-bottom: 4px solid transparent; border-image: linear-gradient(90deg, #6a35c9, #e8449a, #f5b82e, #12a8c4) 1; }
+:root[data-theme='dark'] .header { border-image: linear-gradient(90deg, #9d4edd, #ff3cac, #35e0ff) 1; box-shadow: 0 6px 24px rgba(157, 78, 221, 0.25); }
+.nav-item.is-active, .nav-item[aria-current='page'] { background: var(--color-tint); color: var(--color-primary); }
+
+/* Welcome banner: striped purple / gold / pink with blob and sparkles */
+.welcome {
+  position: relative; overflow: hidden; border: 2px solid var(--color-heading);
+  background:
+    linear-gradient(115deg, #6a35c9 0 38%, #f5b82e 38% 46%, #e8449a 46% 100%);
+  box-shadow: 6px 6px 0 var(--color-heading);
+}
+.welcome__kicker, .welcome__title, .welcome__text { color: #fff; }
+.welcome__kicker { background: rgba(0, 0, 0, 0.25); padding: 3px 10px; border-radius: 99px; }
+.welcome__title { text-shadow: 2px 2px 0 rgba(43, 22, 84, 0.45); }
+.welcome .button--primary, .welcome__button { background: #f5b82e; color: #2b1654; border: 2px solid #2b1654; }
+:root[data-theme='dark'] .welcome {
+  border-color: #ff3cac; box-shadow: 0 0 28px rgba(255, 60, 172, 0.4);
+  background: linear-gradient(115deg, #2a0f5e 0 40%, #7a1fa2 40% 70%, #c2188a 70% 100%);
+}
+
+/* Cards: coloured top stripe that changes from card to card */
+.idea-card, .panel-card, .profile-card, .settings-card, .team-card, .credits-card { border-top: 6px solid var(--stripe, var(--color-primary)); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+.idea-list > :nth-child(5n+1), .team-list > :nth-child(5n+1) { --stripe: #6a35c9; }
+.idea-list > :nth-child(5n+2), .team-list > :nth-child(5n+2) { --stripe: #e8449a; }
+.idea-list > :nth-child(5n+3), .team-list > :nth-child(5n+3) { --stripe: #f5b82e; }
+.idea-list > :nth-child(5n+4), .team-list > :nth-child(5n+4) { --stripe: #12a8c4; }
+.idea-list > :nth-child(5n+5), .team-list > :nth-child(5n+5) { --stripe: #e4540b; }
+:root[data-theme='dark'] .idea-list > :nth-child(5n+1) { --stripe: #9d4edd; }
+:root[data-theme='dark'] .idea-list > :nth-child(5n+2) { --stripe: #ff3cac; }
+:root[data-theme='dark'] .idea-list > :nth-child(5n+4) { --stripe: #35e0ff; }
+.panel-card--warm { --stripe: #f5b82e; }
+.idea-card:hover { transform: translate(-2px, -3px); }
+
+/* Chips, buttons, avatars */
+.pill, .topic, .badge { border: 1.5px solid var(--color-border-strong); }
+.pill.is-active { background: linear-gradient(135deg, #6a35c9, #e8449a); border-color: transparent; }
+:root[data-theme='dark'] .pill.is-active { background: linear-gradient(135deg, #9d4edd, #ff3cac); box-shadow: 0 0 14px rgba(255, 60, 172, 0.5); }
+.button--primary { background: linear-gradient(135deg, var(--color-primary), #e8449a); border: 0; border-radius: var(--radius-pill); }
+.button--primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.button--secondary { border-radius: var(--radius-pill); }
+.avatar { box-shadow: 0 0 0 3px var(--color-surface), 0 0 0 5px var(--stripe, #e8449a); }
+.reaction { border-radius: var(--radius-pill); }
+
+/* Team space: sticky notes get a slight tilt like paper on a wall */
+.sticky { box-shadow: 3px 4px 0 rgba(43, 22, 84, 0.18); }
+.team-hero { background: linear-gradient(115deg, var(--color-banner), var(--color-warm)); border-radius: var(--radius-lg); }
+.team-column { border-radius: var(--radius-lg); background: var(--color-tint); }
+
+
+/* ---- Decorative art (blob, squiggle, sparkles) in banners, profile and team headers ---- */
+:root {
+  --art-pink: #e8449a; --art-lavender: #dfcef6; --art-gold: #f5b82e; --art-line: #6a35c9; --art-spark: #ffffff;
+  --font-display: 'Bricolage Grotesque', 'Instrument Sans', system-ui, sans-serif;
+}
+:root[data-theme='dark'] {
+  --art-pink: #ff3cac; --art-lavender: #41266a; --art-gold: #ffe45c; --art-line: #35e0ff; --art-spark: #35e0ff;
+}
+.mural-art { position: absolute; right: 0; bottom: 0; width: min(55%, 350px); height: auto; pointer-events: none; z-index: 0; }
+.welcome, .hero, .team-hero, .profile-card { position: relative; overflow: hidden; isolation: isolate; }
+.welcome > *:not(svg), .hero > *:not(svg), .team-hero > *:not(svg), .profile-card > *:not(svg):not(.profile-card__tools) { position: relative; z-index: 1; }
+.profile-card__tools { position: absolute; z-index: 2; }
+@media (max-width: 599px) { .profile-card__tools { position: static; } }
+.profile-card { background: var(--color-tint); }
+.profile-card__header, .profile-card > p { max-width: calc(100% - 270px); }
+.profile-card .profile-stats, .profile-card__badges { position: relative; z-index: 1; }
+.hero { background: linear-gradient(115deg, #6a35c9 0 46%, #f5b82e 46% 75%, #e8449a 75%); border: 2px solid var(--color-heading); box-shadow: 4px 4px 0 var(--color-heading); min-height: 120px; }
+:root[data-theme='dark'] .hero { background: linear-gradient(115deg, #2a0f5e 0 46%, #7a1fa2 46% 75%, #c2188a 75%); border-color: #ff3cac; box-shadow: 0 0 22px rgba(255, 60, 172, 0.35); }
+.team-hero { position: relative; min-height: 150px; }
+.team-hero .mural-art { opacity: .8; width: min(40%, 280px); }
+.welcome .mural-art { opacity: .9; }
+.hero .mural-art { opacity: .55; width: min(40%, 280px); }
+@media (max-width: 700px) {
+  .mural-art { opacity: .35 !important; width: 60%; }
+  .profile-card__header, .profile-card > p { max-width: 100%; }
+}
+
+/* Display font for titles, handwriting for sticky notes (as in the design reference) */
+h1, h2, .page__title, .welcome__title, .hero__title, .profile-card__name { font-family: var(--font-display); letter-spacing: -0.02em; }
+.sticky, .sticky textarea, .sticky p { font-family: 'Caveat', 'Instrument Sans', cursive; font-size: 1.25rem; line-height: 1.15; }
+@media (max-width: 1180px) {
+  .header__tagline { display: none; }
+  .header__actions, .header__group { gap: 10px; }
+  .header__credits { white-space: nowrap; }
+}

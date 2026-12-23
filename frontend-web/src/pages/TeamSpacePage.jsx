@@ -1,3 +1,4 @@
+import MuralArt from '../components/common/MuralArt';
 import { ArrowLeft, Hammer, MessageSquare } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -139,6 +140,7 @@ function TeamSpace({ postId }) {
     <div className="page team-space">
       <button type="button" className="button button--secondary team-back" onClick={() => navigate(TEAM_ROUTE)}><ArrowLeft size={16} aria-hidden="true" /> {t('All teams')}</button>
       <header className="team-hero">
+        <MuralArt />
         <div>
           <p className="team-hero__kicker">{done ? t('Realised') : t('In progress')}</p>
           <h1 className="page__title">{space.title}</h1>

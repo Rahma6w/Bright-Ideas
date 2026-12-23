@@ -1,3 +1,4 @@
+import MuralArt from '../common/MuralArt';
 import { Flag } from 'lucide-react';
 import { useState } from 'react';
 import { useApp } from '../../context/AppContext';
@@ -15,6 +16,7 @@ export default function ProfileCard({ profile, onEdit }) {
   const canReport = currentUser?.userId !== profile.userId;
   return (
     <section className="card profile-card">
+      <MuralArt />
       <div className="profile-card__tools">
       {canReport && (
         <button type="button" className="button button--secondary profile-card__report"

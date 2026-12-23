@@ -19,6 +19,7 @@ import './styles/reporting.css';
 import './styles/reputation.css';
 import './styles/staff.css';
 import './styles/team.css';
+import './styles/mural.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

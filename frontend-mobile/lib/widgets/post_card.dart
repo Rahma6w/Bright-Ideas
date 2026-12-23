@@ -31,7 +31,10 @@ class PostCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
-        child: Padding(
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          // A coloured stripe on top of each idea, a different colour from card to card.
+          Container(height: 6, color: _stripes[post.postId.hashCode.abs() % _stripes.length]),
+          Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -83,10 +86,13 @@ class PostCard extends StatelessWidget {
             ],
           ),
         ),
+        ]),
       ),
     );
   }
 }
+
+const _stripes = [Color(0xFF6A35C9), Color(0xFFE8449A), Color(0xFFF5B82E), Color(0xFF12A8C4), Color(0xFFE4540B)];
 
 /// Shown once gifts have pushed the idea up.
 class _TrendingBadge extends StatelessWidget {

@@ -1,3 +1,4 @@
+import MuralArt from '../common/MuralArt';
 import ShareIdeaButton from '../common/ShareIdeaButton';
 import { useTranslation } from 'react-i18next';
 
@@ -5,6 +6,7 @@ export default function WelcomeBanner() {
   const { t } = useTranslation();
   return (
     <section className="welcome" aria-labelledby="welcome-title">
+      <MuralArt />
       <p className="welcome__kicker">{t('The future is a group project')}</p>
       <h1 className="welcome__title" id="welcome-title">
         {t('What should exist next?')}

@@ -1,3 +1,4 @@
+import MuralArt from '../components/common/MuralArt';
 import { useCallback, useState } from 'react';
 import { api } from '../api';
 import EmptyState from '../components/common/EmptyState';
@@ -48,6 +49,7 @@ export default function ProfilePage({ userId }) {
   return (
     <div className="page">
       <header className="hero">
+        <MuralArt />
         <p className="hero__eyebrow">{t('A work in progress. Always.')}</p>
         <h1 className="hero__title">{t('Making room for better things.')}</h1>
       </header>
