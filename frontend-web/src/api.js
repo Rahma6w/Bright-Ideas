@@ -152,7 +152,22 @@ export const api = {
   getRealisation: (postId) => request(`/posts/${id(postId)}/realisation`),
   startRealisation: (postId, memberIds) => send('POST', `/posts/${id(postId)}/realisation`, { memberIds }),
   completeRealisation: (postId) => send('POST', `/posts/${id(postId)}/realisation/complete`),
+
+  // Team space
+  getTeams: () => request('/teams'),
+  getTeamSpace: (postId) => request(`/teams/${id(postId)}`),
+  addTeamItem: (postId, item) => send('POST', `/teams/${id(postId)}/items`, item),
+  editTeamItem: (postId, itemId, changes) => send('PATCH', `/teams/${id(postId)}/items/${id(itemId)}`, changes),
+  deleteTeamItem: (postId, itemId) => send('DELETE', `/teams/${id(postId)}/items/${id(itemId)}`),
+  saveTeamNote: (postId, content) => send('PUT', `/teams/${id(postId)}/note`, { content }),
+  changePassword: (currentPassword, newPassword) => send('POST', '/account/password', { currentPassword, newPassword }),
   createGroup: (title, memberIds) => send('POST', '/conversations/groups', { title, memberIds }),
+  getReactors: (postId) => request(`/posts/${id(postId)}/reactions`),
+  getGiftGivers: (postId) => request(`/posts/${id(postId)}/gift-givers`),
+  getNotifications: () => request('/notifications'),
+  getNotificationCount: () => request('/notifications/unread-count'),
+  markAllNotificationsRead: () => send('POST', '/notifications/read-all'),
+  markNotificationRead: (notificationId) => send('POST', `/notifications/${id(notificationId)}/read`),
   getUnreadCount: () => request('/conversations/unread-count'),
   searchContacts: (search) => request(`/conversations/contacts?${new URLSearchParams({ search })}`),
   // Staff dashboard (members with the ADMIN role only)

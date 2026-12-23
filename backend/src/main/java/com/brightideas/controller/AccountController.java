@@ -1,5 +1,6 @@
 package com.brightideas.controller;
 
+import com.brightideas.dto.ChangePasswordRequest;
 import com.brightideas.dto.DeleteAccountRequest;
 import com.brightideas.service.AccountService;
 import jakarta.validation.Valid;
@@ -17,4 +18,7 @@ public class AccountController {
 
     @PostMapping("/delete") @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@Valid @RequestBody DeleteAccountRequest request, @AuthenticationPrincipal Jwt jwt) { account.delete(userId(jwt), request); }
+
+    @PostMapping("/password") @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void changePassword(@Valid @RequestBody ChangePasswordRequest request, @AuthenticationPrincipal Jwt jwt) { account.changePassword(userId(jwt), request); }
 }

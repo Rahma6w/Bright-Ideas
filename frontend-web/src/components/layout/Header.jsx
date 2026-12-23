@@ -1,4 +1,4 @@
-import { Menu, User } from 'lucide-react';
+import { Bell, Menu, User } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { formatNumber } from '../../utils/format';
 import ShareIdeaButton from '../common/ShareIdeaButton';
@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 
 export default function Header({ isMenuOpen, onOpenMenu, showMenu, className = '' }) {
   const { t } = useTranslation();
-  const { currentUser, navigate } = useApp();
+  const { currentUser, navigate, unreadNotifications } = useApp();
 
   return (
     <header className={`header ${className}`}>
@@ -38,6 +38,12 @@ export default function Header({ isMenuOpen, onOpenMenu, showMenu, className = '
           </button>
           <ShareIdeaButton className="header__share" />
           <LanguageToggle />
+          {currentUser && (
+            <button type="button" className="icon-button header__bell" onClick={() => navigate('notifications')} aria-label={t('Notifications')}>
+              <Bell size={18} aria-hidden="true" />
+              {unreadNotifications > 0 && <span className="header__bell-count">{unreadNotifications > 99 ? '99+' : unreadNotifications}</span>}
+            </button>
+          )}
         </div>
         <button
           type="button"

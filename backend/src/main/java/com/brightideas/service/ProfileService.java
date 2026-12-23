@@ -38,7 +38,13 @@ public class ProfileService {
 
     public ProfileResponse profile(String userId, String viewerId) {
         User user = userService.getUser(userId);
-        return ProfileResponse.from(user, postService.publicPostsOf(userId).size(), commentService.byUser(userId, viewerId).size(), supportedIds(userId, viewerId).size());
+        return ProfileResponse.from(user, postService.publicPostsOf(userId).size(), commentService.byUser(userId, viewerId).size(), supportedIds(userId, viewerId).size(), likesReceived(userId));
+    }
+    /** Fire reactions on this member's public ideas (not counting their own). */
+    private long likesReceived(String userId) {
+        List<String> ids = postService.publicPostsOf(userId).stream().map(post -> post.getPostId()).toList();
+        if (ids.isEmpty()) return 0;
+        return reactionRepository.findByPostIdIn(ids).stream().filter(r -> r.getType() == ReactionType.FIRE && !r.getUserId().equals(userId)).count();
     }
     public List<PostResponse> posts(String userId, String viewerId) {
         userService.getUser(userId);

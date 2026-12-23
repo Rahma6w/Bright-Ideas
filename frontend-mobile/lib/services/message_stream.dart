@@ -12,7 +12,12 @@ class MessageStream {
   final StreamController<Map<String, dynamic>> _controller = StreamController<Map<String, dynamic>>.broadcast();
   bool _running = false;
 
+  final StreamController<Map<String, dynamic>> _notifications = StreamController<Map<String, dynamic>>.broadcast();
+
   Stream<Map<String, dynamic>> get messages => _controller.stream;
+
+  /// Likes, replies, gifts, team invitations and staff decisions, the moment they happen.
+  Stream<Map<String, dynamic>> get notifications => _notifications.stream;
 
   /// Call after signing in. Reconnects by itself if the connection drops.
   void start() {
@@ -32,9 +37,9 @@ class MessageStream {
           if (!_running) break;
           if (line.startsWith('event:')) {
             event = line.substring(6).trim();
-          } else if (line.startsWith('data:') && event == 'message') {
+          } else if (line.startsWith('data:') && (event == 'message' || event == 'notification')) {
             final decoded = jsonDecode(line.substring(5).trim());
-            if (decoded is Map<String, dynamic>) _controller.add(decoded);
+            if (decoded is Map<String, dynamic>) (event == 'message' ? _controller : _notifications).add(decoded);
             event = null;
           }
         }

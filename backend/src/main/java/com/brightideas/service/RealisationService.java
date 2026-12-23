@@ -18,6 +18,7 @@ import java.util.List;
 public class RealisationService {
     private final RealisationRepository realisations; private final PostRepository posts; private final MessagingService messaging;
 
+    @org.springframework.beans.factory.annotation.Autowired(required = false) private NotificationService notifications;
     public RealisationService(RealisationRepository realisations, PostRepository posts, MessagingService messaging) {
         this.realisations = realisations; this.posts = posts; this.messaging = messaging;
     }
@@ -32,7 +33,10 @@ public class RealisationService {
         if (title.length() > 60) title = title.substring(0, 59) + "…";
         String conversationId = messaging.createGroup(userId, new GroupRequest(title, memberIds), 2).conversationId();
         try {
-            return RealisationResponse.from(realisations.save(new Realisation(postId, userId, conversationId)));
+            RealisationResponse result = RealisationResponse.from(realisations.save(new Realisation(postId, userId, conversationId)));
+            if (notifications != null && memberIds != null)
+                memberIds.forEach(member -> notifications.notify(member, userId, "TEAM", "invited you to build “" + post.getTitle() + "” together", postId));
+            return result;
         } catch (DuplicateKeyException ex) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "This idea already has a team.");
         }

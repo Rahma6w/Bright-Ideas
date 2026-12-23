@@ -21,6 +21,7 @@ public class CommentService {
     private final PostService postService;
     private final UserService userService;
     private final BadgeService badgeService;
+    @org.springframework.beans.factory.annotation.Autowired(required = false) private NotificationService notifications;
     public CommentService(CommentRepository commentRepository, PostService postService, UserService userService, BadgeService badgeService) {
         this.commentRepository = commentRepository; this.postService = postService; this.userService = userService; this.badgeService = badgeService;
     }
@@ -40,6 +41,8 @@ public class CommentService {
         boolean warmWelcome = isWarmWelcome(post, userId);
         Comment comment = commentRepository.save(new Comment(postId, userId, body.trim(), warmWelcome));
         badgeService.refresh(userId);
+        if (notifications != null)
+            notifications.notify(post.getUserId(), userId, "COMMENT", "replied to your idea “" + post.getTitle() + "”", postId);
         return CommentResponse.from(comment, post.getTitle(), author);
     }
 

@@ -5,7 +5,7 @@ import ToastRegion from './components/common/Toast';
 import MainLayout from './components/layout/MainLayout';
 import ProfilePreview from './components/profile/ProfilePreview';
 import {
-  AUTH_ROUTES, HOME_ROUTE, MESSAGES_ROUTE, PLACEHOLDER_TITLES, PROFILE_ROUTE, SAVED_ROUTE, SHARE_ROUTE, STAFF_ROUTE,
+  AUTH_ROUTES, HOME_ROUTE, MESSAGES_ROUTE, PLACEHOLDER_TITLES, PROFILE_ROUTE, SAVED_ROUTE, SHARE_ROUTE, STAFF_ROUTE, TEAM_ROUTE,
 } from './config/navigation';
 import { AppProvider, useApp } from './context/AppContext';
 import AuthPage from './pages/AuthPage';
@@ -17,12 +17,14 @@ import PlaceholderPage from './pages/PlaceholderPage';
 import ProfilePage from './pages/ProfilePage';
 import ReputationPage from './pages/ReputationPage';
 import SavedPostsPage from './pages/SavedPostsPage';
+import NotificationsPage from './pages/NotificationsPage';
 import SettingsPage from './pages/SettingsPage';
 import SharePostPage from './pages/SharePostPage';
 import StaffDashboardPage from './pages/StaffDashboardPage';
+import TeamSpacePage from './pages/TeamSpacePage';
 
 function CurrentPage() {
-  const { route, param, currentUser } = useApp();
+  const { route, param, currentUser, navigate } = useApp();
   // A member who goes "back" to a sign-in screen simply sees the feed.
   if (route === HOME_ROUTE || (currentUser && AUTH_ROUTES.includes(route))) return <HomeFeedPage />;
   if (route === MESSAGES_ROUTE) return <MessagesPage key={currentUser?.userId ?? 'guest'} />;
@@ -36,7 +38,15 @@ function CurrentPage() {
   if (route === 'credits') return <CreditsPage />;
   if (route === 'gift-shop') return <GiftShopPage />;
   if (route === 'settings') return <SettingsPage />;
-  if (route === STAFF_ROUTE) return <StaffDashboardPage />;
+  if (route === TEAM_ROUTE) return <TeamSpacePage key={`${currentUser?.userId ?? 'guest'}-${param ?? 'all'}`} postId={param} />;
+  if (route === 'notifications') return <NotificationsPage key={currentUser?.userId ?? 'guest'} />;
+  if (route === STAFF_ROUTE) {
+    // Staff only: anyone else is turned away and nothing about their session changes.
+    if (currentUser?.role !== 'ADMIN') {
+      return <EmptyState title="Staff only" message="This page is only for the Bright Ideas staff." actionLabel="Back to home feed" onAction={() => navigate(HOME_ROUTE)} />;
+    }
+    return <StaffDashboardPage />;
+  }
   return <PlaceholderPage title={PLACEHOLDER_TITLES[route] ?? 'Page not found'} />;
 }
 

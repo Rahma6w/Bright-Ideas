@@ -33,6 +33,7 @@ export default function ProfileCard({ profile, onEdit }) {
         <div>
           <h2 className="profile-card__name">{profile.name}</h2>
           <p className="muted">@{profile.username} · {pluralise(profile.reputation, 'reputation point')}</p>
+          {currentUser?.userId === profile.userId && currentUser.email && <p className="muted">{currentUser.email}</p>}
         </div>
       </div>
       {profile.bio && <p>{profile.bio}</p>}
@@ -41,6 +42,12 @@ export default function ProfileCard({ profile, onEdit }) {
           {profile.badges.map((badge) => <li key={badge} className="badge">✦ {badge}</li>)}
         </ul>
       )}
+      <ul className="profile-stats">
+        <li><strong>{profile.postCount}</strong><span>{t('Ideas')}</span></li>
+        <li><strong>{profile.likesReceived ?? 0}</strong><span>{t('Likes received')}</span></li>
+        <li><strong>{profile.supportingCount}</strong><span>{t('Supporting')}</span></li>
+        <li><strong>{profile.commentCount}</strong><span>{t('Replies')}</span></li>
+      </ul>
       <p className="muted">
         {profile.location && `${profile.location} · `}
         Joined {joined(profile.createdAt)} · {pluralise(profile.postCount, 'idea')} shared

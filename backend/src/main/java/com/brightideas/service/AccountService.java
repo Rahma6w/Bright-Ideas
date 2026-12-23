@@ -1,5 +1,6 @@
 package com.brightideas.service;
 
+import com.brightideas.dto.ChangePasswordRequest;
 import com.brightideas.dto.DeleteAccountRequest;
 import com.brightideas.entity.*;
 import com.brightideas.repository.UserRepository;
@@ -44,6 +45,17 @@ public class AccountService {
         mongo.remove(Query.query(Criteria.where("userId").is(userId)), SavedPost.class);
         mongo.remove(Query.query(Criteria.where("userId").is(userId)), Project.class);
         user.anonymise(passwordEncoder.encode(UUID.randomUUID().toString()));
+        users.save(user);
+    }
+
+    /** Changing the password signs the member out everywhere: old tokens stop working (credentialsVersion). */
+    public void changePassword(String userId, ChangePasswordRequest request) {
+        rateLimiter.check("change-password:" + userId, 5);
+        User user = users.findById(userId).filter(u -> u.getStatus() == AccountStatus.ACTIVE)
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Account not found."));
+        if (request.currentPassword().getBytes(StandardCharsets.UTF_8).length > 72 || !passwordEncoder.matches(request.currentPassword(), user.getPasswordHash()))
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Your current password is incorrect.");
+        user.changePassword(passwordEncoder.encode(request.newPassword()));
         users.save(user);
     }
 }

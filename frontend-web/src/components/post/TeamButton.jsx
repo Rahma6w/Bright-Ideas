@@ -29,8 +29,11 @@ export default function TeamButton({ post }) {
     const done = team.status === 'REALISED';
     return (
       <>
+        <button type="button" className="gift-button" onClick={() => navigate(`team/${post.postId}`)}>
+          <Hammer size={14} strokeWidth={2.4} aria-hidden="true" /> {done ? t('Realised') : t('Team space')}
+        </button>
         <button type="button" className="gift-button" onClick={() => navigate(`messages/${team.conversationId}`)}>
-          <Hammer size={14} strokeWidth={2.4} aria-hidden="true" /> {done ? t('Realised') : t('Team chat')}
+          {t('Team chat')}
         </button>
         {!done && (
           <button
@@ -57,7 +60,7 @@ export default function TeamButton({ post }) {
           onStarted={(started) => {
             setTeam(started);
             setIsOpen(false);
-            navigate(`messages/${started.conversationId}`);
+            navigate(`team/${post.postId}`);
           }}
         />
       )}

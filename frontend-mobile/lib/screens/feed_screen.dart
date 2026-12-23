@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../config/app_theme.dart';
 import '../config/categories.dart';
 import '../state/feed_controller.dart';
+import '../widgets/notification_bell.dart';
 import '../widgets/pill.dart';
 import '../widgets/post_card.dart';
 import '../widgets/state_messages.dart';
@@ -90,20 +91,7 @@ class _Header extends StatelessWidget {
               onPressed: () => Scaffold.of(context).openDrawer(),
             ),
             const Spacer(),
-            Material(
-              color: AppColors.banner,
-              shape: const StadiumBorder(),
-              child: InkWell(
-                customBorder: const StadiumBorder(),
-                onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Messages arrive in a later sprint.')),
-                ),
-                child: const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16, vertical: 9),
-                  child: Text('Inbox', style: TextStyle(color: AppColors.heading, fontWeight: FontWeight.w700, fontSize: 13)),
-                ),
-              ),
-            ),
+            const NotificationBell(),
           ],
         ),
         const SizedBox(height: 8),

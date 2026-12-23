@@ -7,6 +7,7 @@ import '../screens/login_screen.dart';
 import '../services/api_client.dart';
 import '../services/bright_ideas_api.dart';
 import '../state/session_controller.dart';
+import 'engagement_sheet.dart';
 import 'gift_sheet.dart';
 import 'gift_tiers.dart';
 
@@ -146,6 +147,16 @@ class _PostActionsBarState extends State<PostActionsBar> {
           enabled: widget.onRepliesTap != null,
           showLabel: false,
           onTap: widget.onRepliesTap ?? () {},
+        ),
+        _ActionChip(
+          label: 'Who reacted',
+          icon: Icons.people_outline,
+          color: AppColors.muted,
+          softColor: AppColors.surface,
+          active: false,
+          enabled: true,
+          showLabel: false,
+          onTap: () => showEngagementSheet(context, post.postId),
         ),
         // The gifts the idea received, like the Fire / Ice counters.
         for (final id in giftOrder)

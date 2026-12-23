@@ -27,6 +27,7 @@ public class AdminManagementService {
     static final int MAX_PAGE_SIZE = 50;
     private final UserRepository users; private final PostRepository posts; private final MongoTemplate mongo; private final AdminActionLog history;
 
+    @org.springframework.beans.factory.annotation.Autowired(required = false) private NotificationService notifications;
     public AdminManagementService(UserRepository users, PostRepository posts, MongoTemplate mongo, AdminActionLog history) {
         this.users = users; this.posts = posts; this.mongo = mongo; this.history = history;
     }
@@ -106,6 +107,8 @@ public class AdminManagementService {
         if (post.getStatus() != from) throw new ResponseStatusException(HttpStatus.CONFLICT, wrongState);
         mongo.updateFirst(Query.query(Criteria.where("_id").is(postId)), new Update().set("status", to), Post.class);
         history.record(adminId, type, "IDEA", postId, verb + post.getTitle());
+        if (notifications != null)
+            notifications.notify(post.getUserId(), null, "MODERATION", to == PostStatus.HIDDEN ? "Your idea “" + post.getTitle() + "” was hidden by the staff." : "Your idea “" + post.getTitle() + "” is visible again.", postId);
         return row(posts.findById(postId).orElse(post));
     }
 

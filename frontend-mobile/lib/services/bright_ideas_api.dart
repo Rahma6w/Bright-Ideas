@@ -249,4 +249,26 @@ class BrightIdeasApi {
       _map(await _client.post('/posts/${_id(postId)}/realisation', body: {'memberIds': memberIds}));
 
   Future<void> completeRealisation(String postId) => _client.post('/posts/${_id(postId)}/realisation/complete');
+
+  // Who reacted / gift givers / notifications
+  Future<List<Map<String, dynamic>>> reactors(String postId) async => _maps(await _client.get('/posts/${_id(postId)}/reactions'));
+  Future<List<Map<String, dynamic>>> giftGivers(String postId) async => _maps(await _client.get('/posts/${_id(postId)}/gift-givers'));
+  Future<List<Map<String, dynamic>>> notifications() async => _maps(await _client.get('/notifications'));
+  Future<int> notificationCount() async => (_map(await _client.get('/notifications/unread-count'))['count'] as num).toInt();
+  Future<void> markAllNotificationsRead() => _client.post('/notifications/read-all');
+  Future<void> markNotificationRead(String id) => _client.post('/notifications/${_id(id)}/read');
+
+  // Team space
+  Future<List<Map<String, dynamic>>> teams() async => _maps(await _client.get('/teams'));
+  Future<Map<String, dynamic>> teamSpace(String postId) async => _map(await _client.get('/teams/${_id(postId)}'));
+  Future<Map<String, dynamic>> addTeamItem(String postId, Map<String, dynamic> item) async =>
+      _map(await _client.post('/teams/${_id(postId)}/items', body: item));
+  Future<Map<String, dynamic>> editTeamItem(String postId, String itemId, Map<String, dynamic> changes) async =>
+      _map(await _client.patch('/teams/${_id(postId)}/items/${_id(itemId)}', body: changes));
+  Future<void> deleteTeamItem(String postId, String itemId) => _client.delete('/teams/${_id(postId)}/items/${_id(itemId)}');
+  Future<void> saveTeamNote(String postId, String content) => _client.put('/teams/${_id(postId)}/note', body: {'content': content});
+
+  // Settings
+  Future<void> changePassword(String currentPassword, String newPassword) =>
+      _client.post('/account/password', body: {'currentPassword': currentPassword, 'newPassword': newPassword});
 }

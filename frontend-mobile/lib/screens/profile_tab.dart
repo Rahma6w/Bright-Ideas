@@ -7,6 +7,7 @@ import '../state/session_controller.dart';
 import '../widgets/avatar.dart';
 import '../widgets/edit_profile_sheet.dart';
 import '../widgets/my_ideas_section.dart';
+import '../widgets/profile_stats.dart';
 import '../widgets/workbench_section.dart';
 import 'credits_screen.dart';
 import 'gift_shop_screen.dart';
@@ -87,6 +88,8 @@ class ProfileTab extends StatelessWidget {
               child: Text(tr('Reputation and badges')),
             ),
             const SizedBox(height: 20),
+            ProfileStatsLoader(userId: user.userId),
+            const SizedBox(height: 12),
             const MyIdeasSection(),
             const SizedBox(height: 20),
             WorkbenchSection(userId: user.userId, editable: true),

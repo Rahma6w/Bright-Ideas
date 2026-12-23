@@ -13,6 +13,7 @@ import 'inbox_screen.dart';
 import 'login_screen.dart';
 import 'reputation_screen.dart';
 import 'settings_screen.dart';
+import 'team_space_screen.dart';
 import 'profile_tab.dart';
 import 'saved_screen.dart';
 
@@ -162,6 +163,7 @@ class _MenuDrawer extends StatelessWidget {
                 },
               )
             else ...[
+              _item(context, Icons.groups_outlined, tr('Team space'), const TeamSpaceScreen()),
               _item(context, Icons.military_tech_outlined, tr('Reputation and badges'), const ReputationScreen()),
               _item(context, Icons.bolt_outlined, tr('Sparks'), const CreditsScreen()),
               _item(context, Icons.card_giftcard, tr('Gift shop'), const GiftShopScreen()),

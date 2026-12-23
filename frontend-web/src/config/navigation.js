@@ -5,11 +5,11 @@ import {
   Coins,
   Gift,
   House,
-  Lock,
   MessageSquare,
   Settings,
   Shield,
   User,
+  Users,
 } from 'lucide-react';
 
 export const HOME_ROUTE = 'home';
@@ -18,6 +18,7 @@ export const SHARE_ROUTE = 'share';
 export const PROFILE_ROUTE = 'profile';
 export const MESSAGES_ROUTE = 'messages';
 export const STAFF_ROUTE = 'staff';
+export const TEAM_ROUTE = 'team';
 
 /** Routes of the sign-in screens. */
 export const AUTH_ROUTES = ['signin', 'register', 'forgot', 'reset-password', 'terms'];
@@ -26,7 +27,7 @@ export const AUTH_ROUTES = ['signin', 'register', 'forgot', 'reset-password', 't
 export const NAV_ITEMS = [
   { id: HOME_ROUTE, label: 'Home feed', icon: House },
   { id: SAVED_ROUTE, label: 'Saved & favourites', icon: Bookmark },
-  { id: 'workspace', label: 'Private workspace', icon: Lock },
+  { id: TEAM_ROUTE, label: 'Team space', icon: Users },
   { id: MESSAGES_ROUTE, label: 'Messages', icon: MessageSquare },
   { id: 'notifications', label: 'Notifications', icon: Bell },
   { id: 'reputation', label: 'Reputation & badges', icon: Award },
@@ -46,7 +47,7 @@ export const FOOTER_LINKS = [
 /** Every route that currently renders a placeholder page. */
 export const PLACEHOLDER_TITLES = Object.fromEntries(
   [
-    ...NAV_ITEMS.filter(({ id }) => ![HOME_ROUTE, SAVED_ROUTE, PROFILE_ROUTE, MESSAGES_ROUTE, STAFF_ROUTE].includes(id)),
+    ...NAV_ITEMS.filter(({ id }) => ![HOME_ROUTE, SAVED_ROUTE, PROFILE_ROUTE, MESSAGES_ROUTE, STAFF_ROUTE, TEAM_ROUTE].includes(id)),
     ...FOOTER_LINKS,
   ].map(({ id, label }) => [id, label]),
 );

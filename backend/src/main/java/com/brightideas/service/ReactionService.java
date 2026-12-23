@@ -19,6 +19,7 @@ public class ReactionService {
     private final UserService userService;
     private final PostAssembler postAssembler;
     private final BadgeService badgeService;
+    @org.springframework.beans.factory.annotation.Autowired(required = false) private NotificationService notifications;
     public ReactionService(MongoTemplate mongoTemplate, PostService postService, UserService userService, PostAssembler postAssembler, BadgeService badgeService) {
         this.mongoTemplate = mongoTemplate; this.postService = postService; this.userService = userService; this.postAssembler = postAssembler; this.badgeService = badgeService;
     }
@@ -32,6 +33,8 @@ public class ReactionService {
         boolean wasFire = previous != null && previous.getType() == ReactionType.FIRE;
         boolean isFire = type == ReactionType.FIRE;
         if (wasFire != isFire) changeReputation(post, userId, isFire ? 1 : -1);
+        if (isFire && !wasFire && notifications != null)
+            notifications.notify(post.getUserId(), userId, "LIKE", "gave fire to your idea “" + post.getTitle() + "”", postId);
         if (wasFire != isFire) {
             badgeService.refresh(userId);
             if (!post.getUserId().equals(userId)) badgeService.refresh(post.getUserId());

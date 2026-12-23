@@ -48,6 +48,17 @@ public class MessageStream {
         }
     }
 
+    /** Pushes any named event (for example a notification) to every open tab of one member. */
+    public void publishEvent(String memberId, String eventName, Object data) {
+        for (SseEmitter emitter : connections.getOrDefault(memberId, List.of())) {
+            try {
+                emitter.send(SseEmitter.event().name(eventName).data(data));
+            } catch (IOException | IllegalStateException ex) {
+                connections.get(memberId).remove(emitter);
+            }
+        }
+    }
+
     /** Keeps idle connections from being closed by proxies. */
     @org.springframework.scheduling.annotation.Scheduled(fixedRate = 25000)
     public void heartbeat() {

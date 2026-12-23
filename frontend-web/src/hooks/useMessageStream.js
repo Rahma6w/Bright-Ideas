@@ -7,10 +7,12 @@ const RETRY_MS = 3000;
  * Real-time messages: keeps one Server-Sent Events connection open and calls `onMessage(message)` the moment the
  * server pushes a new message. If the connection drops it reconnects after a few seconds.
  */
-export function useMessageStream(onMessage, enabled = true) {
+export function useMessageStream(onMessage, enabled = true, onNotification = null) {
   const latest = useRef(onMessage);
+  const latestNotification = useRef(onNotification);
   useEffect(() => {
     latest.current = onMessage;
+    latestNotification.current = onNotification;
   });
 
   useEffect(() => {
@@ -35,8 +37,11 @@ export function useMessageStream(onMessage, enabled = true) {
           events.forEach((raw) => {
             const name = /^event:\s*(.+)$/m.exec(raw)?.[1];
             const data = /^data:\s*(.+)$/m.exec(raw)?.[1];
-            if (name === 'message' && data) {
+            if (name === 'message' && data && latest.current) {
               try { latest.current(JSON.parse(data)); } catch { /* ignore a broken event */ }
+            }
+            if (name === 'notification' && data && latestNotification.current) {
+              try { latestNotification.current(JSON.parse(data)); } catch { /* ignore a broken event */ }
             }
           });
         }

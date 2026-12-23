@@ -1,5 +1,7 @@
 import { Flame } from 'lucide-react';
+import { useState } from 'react';
 import { useReactions } from '../../hooks/usePost';
+import EngagementModal from '../credits/EngagementModal';
 import AnimatedCount from '../common/AnimatedCount';
 import { useTranslation } from 'react-i18next';
 
@@ -12,6 +14,7 @@ const REACTIONS = [
 export default function ReactionButtons({ post }) {
   const { t } = useTranslation();
   const { activeReaction, counts, isDisabled, toggleReaction } = useReactions(post);
+  const [isListOpen, setIsListOpen] = useState(false);
 
   return (
     <div className="reactions" role="group" aria-label={t('Reactions')}>
@@ -32,6 +35,8 @@ export default function ReactionButtons({ post }) {
           <AnimatedCount value={counts[style]} />
         </button>
       ))}
+      <button type="button" className="link-button engagement-link" onClick={() => setIsListOpen(true)}>{t('Who reacted')}</button>
+      {isListOpen && <EngagementModal postId={post.postId} onClose={() => setIsListOpen(false)} />}
     </div>
   );
 }

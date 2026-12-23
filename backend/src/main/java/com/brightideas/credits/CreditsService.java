@@ -34,6 +34,7 @@ public class CreditsService {
     private final CreditsLedger ledger;
     private final BadgeService badgeService;
 
+    @org.springframework.beans.factory.annotation.Autowired(required = false) private com.brightideas.service.NotificationService notifications;
     public CreditsService(UserService userService, PostService postService, UserRepository userRepository,
                           CreditTransactionRepository transactions, CreditsLedger ledger, BadgeService badgeService) {
         this.userService = userService; this.postService = postService; this.userRepository = userRepository;
@@ -100,6 +101,8 @@ public class CreditsService {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "You already sent the free gift here.");
         }
         ledger.addReputation(recipient.getUserId(), gift.boostPoints());
+        if (notifications != null)
+            notifications.notify(recipient.getUserId(), senderId, "GIFT", "sent you a " + gift.label() + (postTitle != null ? " on “" + postTitle + "”" : ""), postId);
         // Gift badges: one for the sender, one for the receiver.
         badgeService.refresh(senderId);
         badgeService.refresh(recipient.getUserId());

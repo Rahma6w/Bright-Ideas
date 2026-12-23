@@ -20,6 +20,11 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> {
   final _password = TextEditingController();
   final _confirmation = TextEditingController();
+  final _currentPassword = TextEditingController();
+  final _newPassword = TextEditingController();
+  final _newPasswordAgain = TextEditingController();
+  String? _passwordError;
+  bool _changingPassword = false;
   String? _error;
   bool _busy = false;
 
@@ -27,7 +32,43 @@ class _SettingsScreenState extends State<SettingsScreen> {
   void dispose() {
     _password.dispose();
     _confirmation.dispose();
+    _currentPassword.dispose();
+    _newPassword.dispose();
+    _newPasswordAgain.dispose();
     super.dispose();
+  }
+
+  Future<void> _changePassword() async {
+    final api = context.read<BrightIdeasApi>();
+    final session = context.read<SessionController>();
+    final navigator = Navigator.of(context);
+    String? problem;
+    if (_currentPassword.text.isEmpty) {
+      problem = tr('Enter your current password.');
+    } else if (_newPassword.text.length < 8) {
+      problem = tr('Use at least 8 characters.');
+    } else if (_newPassword.text != _newPasswordAgain.text) {
+      problem = tr('The two passwords are not the same.');
+    }
+    if (problem != null) {
+      setState(() => _passwordError = problem);
+      return;
+    }
+    setState(() {
+      _changingPassword = true;
+      _passwordError = null;
+    });
+    try {
+      await api.changePassword(_currentPassword.text, _newPassword.text);
+      // The server signs the member out everywhere after a password change.
+      await session.signOut();
+      navigator.popUntil((route) => route.isFirst);
+    } on ApiException catch (failure) {
+      setState(() {
+        _passwordError = failure.errors['newPassword'] ?? failure.errors['currentPassword'] ?? failure.message;
+        _changingPassword = false;
+      });
+    }
   }
 
   Future<void> _delete() async {
@@ -82,6 +123,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
               onChanged: settings.setDark,
             ),
             if (user != null) ...[
+              const Divider(height: 40),
+              Text(tr('Your account'), style: const TextStyle(color: AppColors.heading, fontWeight: FontWeight.w700, fontSize: 16)),
+              const SizedBox(height: 8),
+              Text(user.name, style: const TextStyle(fontWeight: FontWeight.w600)),
+              Text('@${user.username}', style: const TextStyle(color: AppColors.muted)),
+              Text(user.email, style: const TextStyle(color: AppColors.muted)),
+              const Divider(height: 40),
+              Text(tr('Change password'), style: const TextStyle(color: AppColors.heading, fontWeight: FontWeight.w700, fontSize: 16)),
+              const SizedBox(height: 12),
+              if (_passwordError != null) FormAlert(_passwordError!),
+              LabeledField(label: tr('Current password'), controller: _currentPassword, obscure: true),
+              LabeledField(label: tr('New password'), controller: _newPassword, obscure: true),
+              LabeledField(label: tr('Confirm the new password'), controller: _newPasswordAgain, obscure: true),
+              FilledButton(onPressed: _changingPassword ? null : _changePassword, child: Text(tr('Change password'))),
               const Divider(height: 40),
               Text(tr('Delete my account'), style: const TextStyle(color: AppColors.danger, fontWeight: FontWeight.w700, fontSize: 16)),
               const SizedBox(height: 6),

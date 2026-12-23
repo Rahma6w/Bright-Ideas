@@ -8,6 +8,7 @@ import '../services/api_client.dart';
 import '../services/bright_ideas_api.dart';
 import '../state/session_controller.dart';
 import '../widgets/avatar.dart';
+import '../widgets/profile_stats.dart';
 import '../widgets/report_sheet.dart';
 import '../widgets/state_messages.dart';
 import '../widgets/workbench_section.dart';
@@ -88,6 +89,8 @@ class _MemberProfileScreenState extends State<MemberProfileScreen> {
                   const SizedBox(height: 12),
                   Center(child: Text('${profile['name']}', style: const TextStyle(color: AppColors.heading, fontWeight: FontWeight.w700, fontSize: 24))),
                   Center(child: Text('@${profile['username']} · ${profile['reputation']} ${tr('Reputation')}', style: const TextStyle(color: AppColors.muted))),
+                  const SizedBox(height: 12),
+                  ProfileStats(profile: profile),
                   if ('${profile['bio'] ?? ''}'.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 12), child: Text('${profile['bio']}')),
                   const SizedBox(height: 12),
                   Wrap(spacing: 8, runSpacing: 8, children: [for (final badge in (profile['badges'] as List<dynamic>? ?? const [])) Chip(label: Text('✦ $badge'))]),

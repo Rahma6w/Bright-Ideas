@@ -1,6 +1,6 @@
 import { X } from 'lucide-react';
 import { useRef } from 'react';
-import { NAV_ITEMS } from '../../config/navigation';
+import { NAV_ITEMS, STAFF_ROUTE } from '../../config/navigation';
 import { useApp } from '../../context/AppContext';
 import { useDialog } from '../../hooks/useDialog';
 import CreditsCard from './CreditsCard';
@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 /** Static column on desktop; slide-in navigation (overlay) on smaller screens. */
 export default function Sidebar({ isOverlay, isOpen, onClose }) {
   const { t } = useTranslation();
-  const { route, navigate, savedIds, unreadMessages, currentUser, signOut } = useApp();
+  const { route, navigate, savedIds, unreadMessages, unreadNotifications, currentUser, signOut } = useApp();
   const ref = useRef(null);
   useDialog(ref, onClose, isOpen);
 
@@ -43,7 +43,7 @@ export default function Sidebar({ isOverlay, isOpen, onClose }) {
 
         <nav aria-label={t('Main')}>
           <ul className="sidebar__list">
-            {NAV_ITEMS.map(({ id, label, icon: Icon }) => (
+            {NAV_ITEMS.filter(({ id }) => id !== STAFF_ROUTE || currentUser?.role === 'ADMIN').map(({ id, label, icon: Icon }) => (
               <li key={id}>
                 <button
                   type="button"
@@ -55,6 +55,9 @@ export default function Sidebar({ isOverlay, isOpen, onClose }) {
                   <span>{t(label)}</span>
                   {id === 'saved' && savedIds.length > 0 && (
                     <span className="nav-item__count">{savedIds.length}</span>
+                  )}
+                  {id === 'notifications' && unreadNotifications > 0 && (
+                    <span className="nav-item__count" aria-label={t('{{count}} unread', { count: unreadNotifications })}>{unreadNotifications > 99 ? '99+' : unreadNotifications}</span>
                   )}
                   {id === 'messages' && unreadMessages > 0 && (
                     <span className="nav-item__count" aria-label={t('{{count}} unread', { count: unreadMessages })}>{unreadMessages > 99 ? '99+' : unreadMessages}</span>

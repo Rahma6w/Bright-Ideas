@@ -60,7 +60,7 @@ export default function Workbench({ userId, isOwner }) {
         <h2 className="section-title">{t('On the workbench')}</h2>
         {isOwner && (
           <button type="button" className="button button--secondary" onClick={() => setIsAdding(true)}>
-            + Add feature
+            {t('Add to the workbench')}
           </button>
         )}
       </div>
