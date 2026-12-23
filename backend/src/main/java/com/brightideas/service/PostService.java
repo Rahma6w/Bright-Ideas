@@ -60,6 +60,11 @@ public class PostService {
     public List<Post> publicPostsOf(String userId) {
         return postRepository.findByUserIdAndStatusAndVisibilityOrderByPublishedAtDesc(userId, PostStatus.ACTIVE, Visibility.PUBLIC);
     }
+    /** Published ideas shown on a profile: public ones, plus the member's own private ideas when they look at their own profile. */
+    public List<Post> postsOnProfile(String userId, String viewerId) {
+        if (userId.equals(viewerId)) return postRepository.findByUserIdAndStatusOrderByPublishedAtDesc(userId, PostStatus.ACTIVE);
+        return publicPostsOf(userId);
+    }
     /** The ideas with these ids that the viewer may see, in the order of the ids. */
     public List<Post> visiblePosts(List<String> postIds, String viewerId) {
         Map<String, Post> found = new ArrayList<>(postRepository.findAllById(postIds)).stream().collect(Collectors.toMap(Post::getPostId, Function.identity()));

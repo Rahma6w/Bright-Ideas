@@ -26,7 +26,7 @@ export const AUTH_ROUTES = ['signin', 'register', 'forgot', 'reset-password', 't
 /** Sidebar destinations, in display order. */
 export const NAV_ITEMS = [
   { id: HOME_ROUTE, label: 'Home feed', icon: House },
-  { id: SAVED_ROUTE, label: 'Saved & favourites', icon: Bookmark },
+  { id: SAVED_ROUTE, label: 'Saved', icon: Bookmark },
   { id: TEAM_ROUTE, label: 'Team space', icon: Users },
   { id: MESSAGES_ROUTE, label: 'Messages', icon: MessageSquare },
   { id: 'notifications', label: 'Notifications', icon: Bell },

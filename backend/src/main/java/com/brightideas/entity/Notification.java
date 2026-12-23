@@ -13,7 +13,7 @@ public class Notification {
     @Indexed private String userId;       // who gets it
     private String actorId;               // who caused it (null for the system)
     private String actorName;
-    private String type;                  // LIKE, COMMENT, GIFT, TEAM, MODERATION
+    private String type;                  // LIKE, COMMENT, GIFT, TEAM, BADGE, MODERATION
     private String text;
     private String postId;                // where to go when it is tapped (may be null)
     private boolean read;

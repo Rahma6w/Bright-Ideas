@@ -227,6 +227,38 @@ class _TeamDetailScreenState extends State<TeamDetailScreen> {
     }
   }
 
+  Future<void> _reopen() async {
+    try {
+      await context.read<BrightIdeasApi>().reopenTeam(widget.postId);
+      _load();
+    } catch (problem) {
+      _tell(problem);
+    }
+  }
+
+  Future<void> _deleteSpace() async {
+    final api = context.read<BrightIdeasApi>();
+    final navigator = Navigator.of(context);
+    final sure = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(tr('Delete team space')),
+        content: Text(tr('The whiteboard, tasks and notes are lost. The idea and the team chat stay.')),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(dialog).pop(false), child: Text(tr('Cancel'))),
+          TextButton(onPressed: () => Navigator.of(dialog).pop(true), child: Text(tr('Delete'))),
+        ],
+      ),
+    );
+    if (sure != true) return;
+    try {
+      await api.deleteTeam(widget.postId);
+      navigator.pop();
+    } catch (problem) {
+      _tell(problem);
+    }
+  }
+
   Future<(String, String)?> _askText({required String title, String initial = '', bool withColors = false}) {
     final controller = TextEditingController(text: initial);
     var color = _stickyColors.first;
@@ -302,6 +334,14 @@ class _TeamDetailScreenState extends State<TeamDetailScreen> {
             ),
             if (!done && me != null && me.userId == '${space['ownerId']}')
               TextButton(onPressed: _markRealised, child: Text(tr('Mark as realised'))),
+            if (me != null && me.userId == '${space['ownerId']}')
+              PopupMenuButton<String>(
+                onSelected: (choice) => choice == 'reopen' ? _reopen() : _deleteSpace(),
+                itemBuilder: (_) => [
+                  if (done) PopupMenuItem(value: 'reopen', child: Text(tr('Reopen'))),
+                  PopupMenuItem(value: 'delete', child: Text(tr('Delete team space'))),
+                ],
+              ),
           ],
           bottom: TabBar(
             labelColor: AppColors.primary,

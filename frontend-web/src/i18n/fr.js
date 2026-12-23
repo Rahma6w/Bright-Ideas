@@ -2,7 +2,7 @@
 const fr = {
   // Navigation and layout
   'Home feed': "Fil d'actualité",
-  'Saved & favourites': 'Enregistrées et favoris',
+  'Saved': 'Enregistrées',
   'Team space': 'Espace d’équipe',
   Messages: 'Messages',
   Notifications: 'Notifications',
@@ -79,8 +79,8 @@ const fr = {
   '{{n}}m ago': 'il y a {{n}} min', '{{n}}h ago': 'il y a {{n}} h', '{{n}}d ago': 'il y a {{n}} j',
   '{{n}}w ago': 'il y a {{n}} sem.', '{{n}}mo ago': 'il y a {{n}} mois', '{{n}}y ago': 'il y a {{n}} an(s)',
   'Your browser cannot play this video.': 'Votre navigateur ne peut pas lire cette vidéo.',
-  'Removed from Saved & favourites': 'Retirée des enregistrées et favoris',
-  'Saved to Saved & favourites': 'Ajoutée aux enregistrées et favoris',
+  'Removed from Saved': 'Retirée des enregistrées',
+  'Saved to Saved': 'Ajoutée aux enregistrées',
   // Sign-in prompts (toasts)
   'Sign in to send gifts': 'Connectez-vous pour offrir des cadeaux',
   'Sign in to save ideas': 'Connectez-vous pour enregistrer des idées',
@@ -267,5 +267,8 @@ const fr = {
   'Confirm the new password': 'Confirmez le nouveau mot de passe', 'Enter your current password.': 'Entrez votre mot de passe actuel.', 'Use at least 8 characters.': 'Utilisez au moins 8 caractères.', 'The two passwords are not the same.': 'Les deux mots de passe ne sont pas identiques.',
   'Password changed. Please sign in again.': 'Mot de passe changé. Veuillez vous reconnecter.', 'Your data': 'Vos données', 'Download a copy of your account details and your ideas as a file.': 'Téléchargez une copie des informations de votre compte et de vos idées.',
   'Download my data': 'Télécharger mes données', 'Sign out': 'Se déconnecter',
+  'Edit': 'Modifier', 'Reopen': 'Rouvrir', 'Delete team space': 'Supprimer l’espace d’équipe', 'Back in progress.': 'Remise en cours.', 'Team space deleted.': 'Espace d’équipe supprimé.',
+  'Delete this team space? The whiteboard, tasks and notes are lost. The idea and the team chat stay.': 'Supprimer cet espace d’équipe ? Le tableau blanc, les tâches et les notes sont perdus. L’idée et la discussion d’équipe restent.',
+  'Report sent. Thank you, the team will review it.': 'Signalement envoyé. Merci, l’équipe va l’examiner.', 'Close': 'Fermer',
 };
 export default fr;

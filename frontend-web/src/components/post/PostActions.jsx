@@ -1,6 +1,7 @@
-import { Gift } from 'lucide-react';
+import { Gift, Pencil } from 'lucide-react';
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
+import { SHARE_ROUTE } from '../../config/navigation';
 import { useApp } from '../../context/AppContext';
 import { usePost } from '../../hooks/usePost';
 import { pluralise } from '../../utils/format';
@@ -13,7 +14,7 @@ import { useTranslation } from 'react-i18next';
 
 export default function PostActions({ post }) {
   const { t } = useTranslation();
-  const { openComments, currentUser, requireSignIn } = useApp();
+  const { openComments, currentUser, requireSignIn, navigate } = useApp();
   const [isGifting, setIsGifting] = useState(false);
   const { replyCount } = usePost(post);
 
@@ -38,6 +39,11 @@ export default function PostActions({ post }) {
         >
           <Gift size={14} strokeWidth={2.4} aria-hidden="true" />
           {t('Gift')}
+        </button>
+      )}
+      {post.author.userId === currentUser?.userId && (
+        <button type="button" className="gift-button" onClick={() => navigate(`${SHARE_ROUTE}/${post.postId}`)}>
+          <Pencil size={14} strokeWidth={2.4} aria-hidden="true" /> {t('Edit')}
         </button>
       )}
       {post.author.userId === currentUser?.userId && post.status === 'ACTIVE' && <TeamButton post={post} />}

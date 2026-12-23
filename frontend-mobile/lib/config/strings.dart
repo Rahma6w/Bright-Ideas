@@ -9,6 +9,9 @@ class Strings {
 String tr(String english) => Strings.current == 'fr' ? (_fr[english] ?? english) : english;
 
 const Map<String, String> _fr = {
+  'The whiteboard, tasks and notes are lost. The idea and the team chat stay.': 'Le tableau blanc, les tâches et les notes sont perdus. L’idée et la discussion d’équipe restent.',
+  'Delete team space': 'Supprimer l’espace d’équipe',
+  'Reopen': 'Rouvrir',
   // Tabs and menu
   'Home': 'Accueil',
   'Saved': 'Enregistrées',

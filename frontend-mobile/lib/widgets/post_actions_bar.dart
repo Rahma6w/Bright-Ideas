@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../config/app_theme.dart';
 import '../models/post.dart';
+import '../screens/idea_form_screen.dart';
 import '../screens/login_screen.dart';
 import '../services/api_client.dart';
 import '../services/bright_ideas_api.dart';
@@ -69,6 +70,19 @@ class _PostActionsBarState extends State<PostActionsBar> {
       messenger.showSnackBar(SnackBar(content: Text(exception.message)));
     }
     if (mounted) setState(() => _reacting = false);
+  }
+
+  Future<void> _edit() async {
+    final post = widget.post;
+    final onChanged = widget.onChanged;
+    final api = context.read<BrightIdeasApi>();
+    final changed = await Navigator.of(context).push<bool>(MaterialPageRoute<bool>(builder: (_) => IdeaFormScreen(post: post)));
+    if (changed != true) return;
+    try {
+      onChanged(await api.post(post.postId));
+    } on ApiException {
+      // the idea was saved; the list shows the new version the next time it loads
+    }
   }
 
   Future<void> _gift() async {
@@ -171,6 +185,17 @@ class _PostActionsBarState extends State<PostActionsBar> {
             active: false,
             enabled: true,
             onTap: _gift,
+          ),
+        // Only the author can edit an idea (title, visibility, files...).
+        if (post.author.userId == context.watch<SessionController>().user?.userId)
+          _ActionChip(
+            label: 'Edit',
+            icon: Icons.edit_outlined,
+            color: AppColors.muted,
+            softColor: AppColors.surface,
+            active: false,
+            enabled: true,
+            onTap: _edit,
           ),
         _ActionChip(
           label: post.saved ? 'Saved' : 'Save',

@@ -7,7 +7,7 @@ import { TEAM_ROUTE } from '../config/navigation';
 import { useApp } from '../context/AppContext';
 import { useTranslation } from 'react-i18next';
 
-const ICONS = { LIKE: '🔥', COMMENT: '💬', GIFT: '🎁', TEAM: '🤝', MODERATION: '🛡️' };
+const ICONS = { LIKE: '🔥', COMMENT: '💬', GIFT: '🎁', TEAM: '🤝', BADGE: '🏅', MODERATION: '🛡️' };
 const TABS = [
   { id: 'all', label: 'All activity' },
   { id: 'unread', label: 'Unread' },

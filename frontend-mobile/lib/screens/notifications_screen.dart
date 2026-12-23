@@ -25,7 +25,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   String? _error;
   StreamSubscription<Map<String, dynamic>>? _subscription;
 
-  static const _icons = {'LIKE': '🔥', 'COMMENT': '💬', 'GIFT': '🎁', 'TEAM': '🤝', 'MODERATION': '🛡️'};
+  static const _icons = {'LIKE': '🔥', 'COMMENT': '💬', 'GIFT': '🎁', 'TEAM': '🤝', 'BADGE': '🏅', 'MODERATION': '🛡️'};
 
   @override
   void initState() {

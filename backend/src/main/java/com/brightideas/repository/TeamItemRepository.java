@@ -7,4 +7,5 @@ import java.util.List;
 public interface TeamItemRepository extends MongoRepository<TeamItem, String> {
     List<TeamItem> findByPostIdOrderByCreatedAtAsc(String postId);
     long countByPostId(String postId);
+    void deleteByPostId(String postId);
 }

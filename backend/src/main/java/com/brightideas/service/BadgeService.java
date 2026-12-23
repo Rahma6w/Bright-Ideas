@@ -50,6 +50,7 @@ public class BadgeService {
     private final UserService userService;
     private final MongoTemplate mongoTemplate;
     private final CreditTransactionRepository transactions;
+    @org.springframework.beans.factory.annotation.Autowired(required = false) private NotificationService notifications;
 
     public BadgeService(
         PostRepository postRepository,
@@ -109,6 +110,7 @@ public class BadgeService {
         if (!newlyEarned.isEmpty()) {
             Update update = new Update().addToSet("badges").each(newlyEarned.toArray());
             mongoTemplate.updateFirst(Query.query(Criteria.where("_id").is(userId)), update, User.class);
+            if (notifications != null) newlyEarned.forEach(name -> notifications.notify(userId, null, "BADGE", "You earned the badge “" + name + "”", null));
         }
 
         return BADGES.stream().map(badge -> {

@@ -303,3 +303,9 @@
   background: transparent; color: var(--color-text); font-size: var(--font-size-sm); font-weight: 600; cursor: pointer;
 }
 .language-toggle:hover { border-color: var(--color-primary); color: var(--color-primary); }
+
+/* Small screens: the theme and language buttons shrink so they do not cover the page. */
+@media (max-width: 600px) {
+  .theme-toggle { width: 34px; height: 34px; right: 10px; bottom: 10px; }
+  .language-toggle { min-width: 0; height: 30px; padding: 0 8px; font-size: var(--font-size-2xs); }
+}

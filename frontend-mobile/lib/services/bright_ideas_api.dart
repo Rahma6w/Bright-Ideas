@@ -248,6 +248,11 @@ class BrightIdeasApi {
   Future<Map<String, dynamic>> startRealisation(String postId, List<String> memberIds) async =>
       _map(await _client.post('/posts/${_id(postId)}/realisation', body: {'memberIds': memberIds}));
 
+  /// Leader only: put a realised team back "in progress".
+  Future<void> reopenTeam(String postId) => _client.post('/teams/${_id(postId)}/reopen');
+  /// Leader only: delete the team space (the idea and the team chat stay).
+  Future<void> deleteTeam(String postId) => _client.delete('/teams/${_id(postId)}');
+
   Future<void> completeRealisation(String postId) => _client.post('/posts/${_id(postId)}/realisation/complete');
 
   // Who reacted / gift givers / notifications
@@ -255,6 +260,9 @@ class BrightIdeasApi {
   Future<List<Map<String, dynamic>>> giftGivers(String postId) async => _maps(await _client.get('/posts/${_id(postId)}/gift-givers'));
   Future<List<Map<String, dynamic>>> notifications() async => _maps(await _client.get('/notifications'));
   Future<int> notificationCount() async => (_map(await _client.get('/notifications/unread-count'))['count'] as num).toInt();
+  /// How many badge notifications are still unread (the counter next to "Reputation and badges").
+  Future<int> unreadBadgeCount() async => ((_map(await _client.get('/notifications/unread-count'))['badges'] as num?) ?? 0).toInt();
+  Future<void> markBadgeNotificationsRead() => _client.post('/notifications/read-badges');
   Future<void> markAllNotificationsRead() => _client.post('/notifications/read-all');
   Future<void> markNotificationRead(String id) => _client.post('/notifications/${_id(id)}/read');
 

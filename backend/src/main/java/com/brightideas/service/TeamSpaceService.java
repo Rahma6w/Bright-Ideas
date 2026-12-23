@@ -97,6 +97,27 @@ public class TeamSpaceService {
         notes.save(note);
     }
 
+    /** Only the leader (the author of the idea) can change the status back to "in progress". */
+    public void reopen(String postId, String userId) {
+        Realisation team = leaderAccess(postId, userId);
+        team.reopen();
+        realisations.save(team);
+    }
+
+    /** Only the leader can delete the team space: its team, board and notes. The idea itself and the group chat stay. */
+    public void deleteSpace(String postId, String userId) {
+        Realisation team = leaderAccess(postId, userId);
+        items.deleteByPostId(postId);
+        notes.deleteById(postId);
+        realisations.delete(team);
+    }
+
+    private Realisation leaderAccess(String postId, String userId) {
+        Realisation team = access(postId, userId);
+        if (!team.getOwnerId().equals(userId)) throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Only the team leader can do this.");
+        return team;
+    }
+
     /** The same "not found" for a missing team and for a team the member is not in, so ids cannot be probed. */
     private Realisation access(String postId, String userId) {
         Realisation team = realisations.findByPostId(postId).orElseThrow(this::notFound);

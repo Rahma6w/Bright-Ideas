@@ -156,10 +156,15 @@ Mariem's post-creation module is the reference. Follow it in new code.
 - **Language:** English everywhere.
 - **Demo data:** profile counters are now calculated from real documents.
 
-## 8. Not built yet
+## 8. What the application contains (Sprint 2)
 
-Private workspace, messages, notifications, reputation page, gift shop, earning or sending credits,
-settings, staff dashboard, and the text of the legal pages. These routes show a placeholder.
+Ideas (create, edit, private or public, images and videos), home feed (Hot, New, Top), Fire and Ice reactions,
+replies, saved ideas, profiles with a workbench (portfolio), badges and reputation, reports, credits ("Sparks")
+with a simulated payment, a gift shop, private and group messaging, live notifications, a team space for each
+idea (whiteboard, task board, notes), settings (change password, download data, delete account), French and
+English, light and dark mode, and a staff dashboard (reports, accounts, publications, statistics).
+The mobile app (Flutter) has every member feature. The staff dashboard is on the web, plus a short "Staff tools" screen on mobile.
+Not planned: Arabic, repost, creating badges from the admin page.
 
 ## 9. Before putting it online
 
@@ -171,3 +176,33 @@ settings, staff dashboard, and the text of the legal pages. These routes show a 
 - Uploaded files are public to anyone who has their address, including files on private ideas.
 - Spring Boot 3.4 no longer receives free updates (since the end of 2025). It was kept to match the
   reference; plan an upgrade.
+
+## 10. Mobile app (Flutter)
+
+```bash
+cd frontend-mobile
+flutter pub get
+flutter run                                   # Android emulator (it reaches the computer at 10.0.2.2)
+flutter run --release --dart-define=API_URL=http://YOUR_COMPUTER_IP:8080/api    # a real phone, same Wi-Fi
+```
+
+On Windows, allow the API through the firewall once (PowerShell as administrator):
+`New-NetFirewallRule -DisplayName "Bright Ideas API" -Direction Inbound -LocalPort 8080 -Protocol TCP -Action Allow`
+
+## 11. Testing the live features (messages, notifications, team space)
+
+They need two signed-in members at the same time, on **one** running back end.
+
+- **Same computer:** open the site in a normal window and in a private window, and sign in as two different members.
+- **Several computers:** one computer runs MongoDB, the back end and the web app; the others open `http://HOST_IP:5173`.
+  On the host, start the back end with `CORS_ALLOWED_ORIGINS=http://HOST_IP:5173` and the web app with
+  `API_URL=http://HOST_IP:8080/api` (PowerShell: `$env:API_URL="http://HOST_IP:8080/api"; npm start -- --host 0.0.0.0`).
+- A phone running the Flutter app can join the same back end (section 10).
+
+Test accounts: the demo members `alex@example.test` and `jamie@example.test` (password = `DEMO_PASSWORD` from `.env`),
+and the staff account `staff.admin@example.test` / `StaffAdmin2026` (development only, set `DEV_ADMIN=false` before any real deployment).
+
+## 12. Project follow-up
+
+- Code: https://github.com/Rahma6w/Bright-Ideas (branches `feature/*`, `sprint-2/integration`, `main`)
+- Plan, tasks, burndown, bugs and decisions: https://docs.google.com/spreadsheets/d/1hKY7tXnrBH3VbtC7_uY819JEPtaJaP-HlCK5cvfDlhg

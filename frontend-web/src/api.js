@@ -151,6 +151,8 @@ export const api = {
   markConversationRead: (conversationId) => send('POST', `/conversations/${id(conversationId)}/read`),
   getRealisation: (postId) => request(`/posts/${id(postId)}/realisation`),
   startRealisation: (postId, memberIds) => send('POST', `/posts/${id(postId)}/realisation`, { memberIds }),
+  reopenTeam: (postId) => send('POST', `/teams/${id(postId)}/reopen`),
+  deleteTeam: (postId) => send('DELETE', `/teams/${id(postId)}`),
   completeRealisation: (postId) => send('POST', `/posts/${id(postId)}/realisation/complete`),
 
   // Team space
@@ -166,6 +168,7 @@ export const api = {
   getGiftGivers: (postId) => request(`/posts/${id(postId)}/gift-givers`),
   getNotifications: () => request('/notifications'),
   getNotificationCount: () => request('/notifications/unread-count'),
+  markBadgeNotificationsRead: () => send('POST', '/notifications/read-badges'),
   markAllNotificationsRead: () => send('POST', '/notifications/read-all'),
   markNotificationRead: (notificationId) => send('POST', `/notifications/${id(notificationId)}/read`),
   getUnreadCount: () => request('/conversations/unread-count'),

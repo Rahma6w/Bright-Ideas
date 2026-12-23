@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 /** Static column on desktop; slide-in navigation (overlay) on smaller screens. */
 export default function Sidebar({ isOverlay, isOpen, onClose }) {
   const { t } = useTranslation();
-  const { route, navigate, savedIds, unreadMessages, unreadNotifications, currentUser, signOut } = useApp();
+  const { route, navigate, savedIds, unreadMessages, unreadNotifications, unreadBadges, currentUser, signOut } = useApp();
   const ref = useRef(null);
   useDialog(ref, onClose, isOpen);
 
@@ -58,6 +58,9 @@ export default function Sidebar({ isOverlay, isOpen, onClose }) {
                   )}
                   {id === 'notifications' && unreadNotifications > 0 && (
                     <span className="nav-item__count" aria-label={t('{{count}} unread', { count: unreadNotifications })}>{unreadNotifications > 99 ? '99+' : unreadNotifications}</span>
+                  )}
+                  {id === 'reputation' && unreadBadges > 0 && (
+                    <span className="nav-item__count" aria-label={t('{{count}} new', { count: unreadBadges })}>{unreadBadges}</span>
                   )}
                   {id === 'messages' && unreadMessages > 0 && (
                     <span className="nav-item__count" aria-label={t('{{count}} unread', { count: unreadMessages })}>{unreadMessages > 99 ? '99+' : unreadMessages}</span>

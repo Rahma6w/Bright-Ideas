@@ -8,4 +8,5 @@ import java.util.List;
 public interface NotificationRepository extends MongoRepository<Notification, String> {
     List<Notification> findByUserIdOrderByCreatedAtDesc(String userId, Pageable page);
     long countByUserIdAndReadFalse(String userId);
+    long countByUserIdAndTypeAndReadFalse(String userId, String type);
 }

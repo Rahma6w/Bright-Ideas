@@ -15,5 +15,6 @@ public interface PostRepository extends MongoRepository<Post, String> {
     Optional<Post> findByPostIdAndUserId(String postId, String userId);
     List<Post> findByStatusAndVisibility(PostStatus status, Visibility visibility);
     List<Post> findByStatusAndVisibilityAndCategory(PostStatus status, Visibility visibility, Category category);
+    List<Post> findByUserIdAndStatusOrderByPublishedAtDesc(String userId, PostStatus status);
     List<Post> findByUserIdAndStatusAndVisibilityOrderByPublishedAtDesc(String userId, PostStatus status, Visibility visibility);
 }

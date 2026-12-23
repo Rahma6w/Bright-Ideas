@@ -37,6 +37,7 @@ export function AppProvider({ children }) {
   const [savedIds, setSavedIds] = useState([]);
   const [unreadMessages, setUnreadMessages] = useState(0);
   const [unreadNotifications, setUnreadNotifications] = useState(0);
+  const [unreadBadges, setUnreadBadges] = useState(0);
   const [filters, setFilters] = useState(DEFAULT_FILTERS);
   const [commentsPost, setCommentsPost] = useState(null);
   const [profileUserId, setProfileUserId] = useState(null);
@@ -105,14 +106,16 @@ export function AppProvider({ children }) {
   const refreshNotifications = useCallback(() => {
     if (!userId) {
       setUnreadNotifications(0);
+      setUnreadBadges(0);
       return;
     }
-    api.getNotificationCount().then(({ count }) => setUnreadNotifications(count), () => {});
+    api.getNotificationCount().then(({ count, badges }) => { setUnreadNotifications(count); setUnreadBadges(badges ?? 0); }, () => {});
   }, [userId]);
   useEffect(refreshNotifications, [refreshNotifications]);
   usePolling(refreshNotifications, 60000, Boolean(userId));
   useMessageStream(null, Boolean(userId), (notification) => {
     setUnreadNotifications((count) => count + 1);
+    if (notification.type === 'BADGE') setUnreadBadges((count) => count + 1);
     showToast(`${notification.actorName ? `${notification.actorName} ` : ''}${notification.text}`);
     window.dispatchEvent(new CustomEvent('brightideas:notification', { detail: notification }));
   });
@@ -182,7 +185,7 @@ export function AppProvider({ children }) {
     () => ({
       currentUser, setCurrentUser, isGuest, isStarting, startError, restoreSession,
       signIn, signOut, enterAsGuest, requireSignIn,
-      postChanges, changePost, savedIds, markSaved, unreadMessages, refreshUnread, unreadNotifications, refreshNotifications,
+      postChanges, changePost, savedIds, markSaved, unreadMessages, refreshUnread, unreadNotifications, unreadBadges, refreshNotifications,
       filters, updateFilters, resetFilters,
       route, param, query, navigate,
       commentsPost,
@@ -194,7 +197,7 @@ export function AppProvider({ children }) {
       toasts, showToast, dismissToast,
     }),
     [currentUser, isGuest, isStarting, startError, restoreSession, signIn, signOut, enterAsGuest,
-      requireSignIn, postChanges, changePost, savedIds, markSaved, unreadMessages, refreshUnread, unreadNotifications, refreshNotifications, filters, updateFilters,
+      requireSignIn, postChanges, changePost, savedIds, markSaved, unreadMessages, refreshUnread, unreadNotifications, unreadBadges, refreshNotifications, filters, updateFilters,
       resetFilters, route, param, query, navigate, commentsPost, profileUserId, toasts,
       showToast, dismissToast],
   );

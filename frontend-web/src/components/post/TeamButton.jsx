@@ -26,24 +26,11 @@ export default function TeamButton({ post }) {
   if (team === undefined) return null;
 
   if (team) {
-    const done = team.status === 'REALISED';
     return (
       <>
         <button type="button" className="gift-button" onClick={() => navigate(`team/${post.postId}`)}>
-          <Hammer size={14} strokeWidth={2.4} aria-hidden="true" /> {done ? t('Realised') : t('Team space')}
+          <Hammer size={14} strokeWidth={2.4} aria-hidden="true" /> {t('Team space')}
         </button>
-        <button type="button" className="gift-button" onClick={() => navigate(`messages/${team.conversationId}`)}>
-          {t('Team chat')}
-        </button>
-        {!done && (
-          <button
-            type="button"
-            className="gift-button"
-            onClick={() => api.completeRealisation(post.postId).then(setTeam, (problem) => showToast(problem.message))}
-          >
-            {t('Mark as realised')}
-          </button>
-        )}
       </>
     );
   }

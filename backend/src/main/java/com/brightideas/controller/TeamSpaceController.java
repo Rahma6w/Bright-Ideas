@@ -19,6 +19,12 @@ public class TeamSpaceController {
     @GetMapping
     public List<TeamSummary> mine(@AuthenticationPrincipal Jwt jwt) { return teams.teams(userId(jwt)); }
 
+    @PostMapping("/{postId}/reopen") @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void reopen(@PathVariable String postId, @AuthenticationPrincipal Jwt jwt) { teams.reopen(postId, userId(jwt)); }
+
+    @DeleteMapping("/{postId}") @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteSpace(@PathVariable String postId, @AuthenticationPrincipal Jwt jwt) { teams.deleteSpace(postId, userId(jwt)); }
+
     @GetMapping("/{postId}")
     public TeamSpaceResponse space(@PathVariable String postId, @AuthenticationPrincipal Jwt jwt) { return teams.space(postId, userId(jwt)); }
 

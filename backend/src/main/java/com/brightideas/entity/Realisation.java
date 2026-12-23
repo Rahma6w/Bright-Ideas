@@ -29,6 +29,9 @@ public class Realisation {
 
     public void complete() { this.status = Status.REALISED; this.completedAt = LocalDateTime.now().truncatedTo(ChronoUnit.MILLIS); }
 
+    /** The leader changed their mind: the team is working on it again. */
+    public void reopen() { this.status = Status.IN_PROGRESS; this.completedAt = null; }
+
     public String getRealisationId() { return realisationId; }
     public String getPostId() { return postId; }
     public String getOwnerId() { return ownerId; }

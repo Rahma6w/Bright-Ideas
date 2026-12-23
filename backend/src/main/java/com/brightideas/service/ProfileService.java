@@ -38,7 +38,7 @@ public class ProfileService {
 
     public ProfileResponse profile(String userId, String viewerId) {
         User user = userService.getUser(userId);
-        return ProfileResponse.from(user, postService.publicPostsOf(userId).size(), commentService.byUser(userId, viewerId).size(), supportedIds(userId, viewerId).size(), likesReceived(userId));
+        return ProfileResponse.from(user, postService.postsOnProfile(userId, viewerId).size(), commentService.byUser(userId, viewerId).size(), supportedIds(userId, viewerId).size(), likesReceived(userId));
     }
     /** Fire reactions on this member's public ideas (not counting their own). */
     private long likesReceived(String userId) {
@@ -48,7 +48,7 @@ public class ProfileService {
     }
     public List<PostResponse> posts(String userId, String viewerId) {
         userService.getUser(userId);
-        return postAssembler.toResponses(postService.publicPostsOf(userId), viewerId);
+        return postAssembler.toResponses(postService.postsOnProfile(userId, viewerId), viewerId);
     }
     public List<CommentResponse> comments(String userId, String viewerId) {
         userService.getUser(userId);

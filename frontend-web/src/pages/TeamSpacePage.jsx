@@ -114,6 +114,27 @@ function TeamSpace({ postId }) {
     }
   };
 
+  const isLeader = space.ownerId === currentUser.userId;
+  const reopen = async () => {
+    try {
+      await api.reopenTeam(postId);
+      showToast('Back in progress.');
+      load();
+    } catch (problem) {
+      showError(problem);
+    }
+  };
+  const deleteSpace = async () => {
+    if (!window.confirm(t('Delete this team space? The whiteboard, tasks and notes are lost. The idea and the team chat stay.'))) return;
+    try {
+      await api.deleteTeam(postId);
+      showToast('Team space deleted.');
+      navigate(TEAM_ROUTE);
+    } catch (problem) {
+      showError(problem);
+    }
+  };
+
   return (
     <div className="page team-space">
       <button type="button" className="button button--secondary team-back" onClick={() => navigate(TEAM_ROUTE)}><ArrowLeft size={16} aria-hidden="true" /> {t('All teams')}</button>
@@ -134,7 +155,9 @@ function TeamSpace({ postId }) {
         </div>
         <div className="team-hero__actions">
           <button type="button" className="button button--secondary" onClick={() => navigate(`messages/${space.conversationId}`)}><MessageSquare size={16} aria-hidden="true" /> {t('Team chat')}</button>
-          {!done && space.ownerId === currentUser.userId && <button type="button" className="button button--primary" onClick={markRealised}>{t('Mark as realised')}</button>}
+          {!done && isLeader && <button type="button" className="button button--primary" onClick={markRealised}>{t('Mark as realised')}</button>}
+          {done && isLeader && <button type="button" className="button button--secondary" onClick={reopen}>{t('Reopen')}</button>}
+          {isLeader && <button type="button" className="button button--secondary" onClick={deleteSpace}>{t('Delete team space')}</button>}
         </div>
       </header>
 

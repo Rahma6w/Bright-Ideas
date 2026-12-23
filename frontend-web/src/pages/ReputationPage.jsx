@@ -56,10 +56,12 @@ function BadgeCard({ badge, onToggleShown }) {
 
 function BadgeProgress() {
   const { t } = useTranslation();
-  const { showToast } = useApp();
+  const { showToast, refreshNotifications } = useApp();
   const { data: loaded, error, isLoading } = useAsync(api.getMyBadges);
   const [badges, setBadges] = useState(null);
   useEffect(() => { if (loaded) setBadges(loaded); }, [loaded]);
+  // Looking at the badges clears the new-badge counter in the menu.
+  useEffect(() => { if (loaded) api.markBadgeNotificationsRead().then(refreshNotifications, () => {}); }, [loaded, refreshNotifications]);
 
   // The member picks up to 3 earned badges for their profile. Picking none shows them all.
   const toggleShown = (badge) => {

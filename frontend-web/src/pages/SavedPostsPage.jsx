@@ -36,7 +36,7 @@ export default function SavedPostsPage() {
   return (
     <div className="page">
       <header className="page__header">
-        <h1 className="page__title">{t('Saved & favourites')}</h1>
+        <h1 className="page__title">{t('Saved')}</h1>
         <p className="page__subtitle">{t('Ideas you keep close.')}</p>
       </header>
       {currentUser ? (

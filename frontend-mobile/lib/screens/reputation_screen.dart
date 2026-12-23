@@ -31,6 +31,8 @@ class _ReputationScreenState extends State<ReputationScreen> {
     try {
       final list = await context.read<BrightIdeasApi>().myBadges();
       if (mounted) setState(() => _badges = list);
+      // Looking at the badges clears the new-badge counter in the menu.
+      context.read<BrightIdeasApi>().markBadgeNotificationsRead().catchError((_) {});
     } on ApiException catch (problem) {
       if (mounted) setState(() => _error = problem.message);
     }

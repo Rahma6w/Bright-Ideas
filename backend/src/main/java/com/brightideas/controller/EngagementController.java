@@ -27,7 +27,12 @@ public class EngagementController {
     @GetMapping("/notifications")
     public List<NotificationItem> notifications(@AuthenticationPrincipal Jwt jwt) { return notifications.list(userId(jwt)); }
     @GetMapping("/notifications/unread-count")
-    public Map<String, Long> unread(@AuthenticationPrincipal Jwt jwt) { return Map.of("count", notifications.unread(userId(jwt))); }
+    public Map<String, Long> unread(@AuthenticationPrincipal Jwt jwt) {
+        return Map.of("count", notifications.unread(userId(jwt)), "badges", notifications.unreadOfType(userId(jwt), "BADGE"));
+    }
+    /** Opening "Reputation & badges" clears the new-badge counter. */
+    @PostMapping("/notifications/read-badges") @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void readBadges(@AuthenticationPrincipal Jwt jwt) { notifications.markTypeRead(userId(jwt), "BADGE"); }
     @PostMapping("/notifications/read-all") @ResponseStatus(HttpStatus.NO_CONTENT)
     public void readAll(@AuthenticationPrincipal Jwt jwt) { notifications.markAllRead(userId(jwt)); }
     @PostMapping("/notifications/{id}/read") @ResponseStatus(HttpStatus.NO_CONTENT)

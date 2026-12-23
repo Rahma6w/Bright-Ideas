@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../config/app_theme.dart';
+import '../services/bright_ideas_api.dart';
 import '../config/strings.dart';
 import '../state/session_controller.dart';
 import 'feed_screen.dart';
@@ -164,7 +165,24 @@ class _MenuDrawer extends StatelessWidget {
               )
             else ...[
               _item(context, Icons.groups_outlined, tr('Team space'), const TeamSpaceScreen()),
-              _item(context, Icons.military_tech_outlined, tr('Reputation and badges'), const ReputationScreen()),
+              FutureBuilder<int>(
+                // Asked again each time the menu opens: new badges since you last looked.
+                future: context.read<BrightIdeasApi>().unreadBadgeCount().catchError((_) => 0),
+                builder: (context, snapshot) {
+                  final fresh = snapshot.data ?? 0;
+                  return ListTile(
+                    leading: const Icon(Icons.military_tech_outlined),
+                    title: Text(tr('Reputation and badges')),
+                    trailing: fresh > 0
+                        ? CircleAvatar(radius: 11, backgroundColor: AppColors.primary, child: Text('$fresh', style: const TextStyle(color: Colors.white, fontSize: 12)))
+                        : null,
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const ReputationScreen()));
+                    },
+                  );
+                },
+              ),
               _item(context, Icons.bolt_outlined, tr('Sparks'), const CreditsScreen()),
               _item(context, Icons.card_giftcard, tr('Gift shop'), const GiftShopScreen()),
               if (session.user!.role == 'ADMIN') _item(context, Icons.shield_outlined, tr('Staff tools'), const AdminScreen()),

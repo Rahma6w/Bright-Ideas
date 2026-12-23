@@ -49,7 +49,7 @@ export function useSavePost(post) {
     try {
       await (isSaved ? api.unsavePost(post.postId) : api.savePost(post.postId));
       markSaved(post.postId, !isSaved);
-      showToast(isSaved ? i18n.t('Removed from Saved & favourites') : i18n.t('Saved to Saved & favourites'));
+      showToast(isSaved ? i18n.t('Removed from Saved') : i18n.t('Saved to Saved'));
     } catch (error) {
       showToast(error.message);
     } finally {

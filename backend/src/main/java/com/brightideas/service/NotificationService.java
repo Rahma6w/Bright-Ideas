@@ -39,6 +39,13 @@ public class NotificationService {
 
     public long unread(String userId) { return notifications.countByUserIdAndReadFalse(userId); }
 
+    /** Unread notifications of one kind, e.g. BADGE (the counter next to "Reputation & badges"). */
+    public long unreadOfType(String userId, String type) { return notifications.countByUserIdAndTypeAndReadFalse(userId, type); }
+
+    public void markTypeRead(String userId, String type) {
+        mongo.updateMulti(Query.query(Criteria.where("userId").is(userId).and("type").is(type).and("read").is(false)), new Update().set("read", true), Notification.class);
+    }
+
     public void markAllRead(String userId) {
         mongo.updateMulti(Query.query(Criteria.where("userId").is(userId).and("read").is(false)), new Update().set("read", true), Notification.class);
     }
