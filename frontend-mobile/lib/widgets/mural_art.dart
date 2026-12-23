@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'dark_filter.dart';
 // Decorative blob, squiggle and sparkles (same drawing as the web version, 350 x 245 units).
 class MuralArt extends StatelessWidget {
   const MuralArt({
@@ -26,7 +26,7 @@ class MuralArt extends StatelessWidget {
         opacity: opacity,
         child: AspectRatio(
           aspectRatio: 350 / 245,
-          child: CustomPaint(painter: _MuralPainter(pink, lavender, gold, line, spark)),
+           child: ReInvert(child: CustomPaint(painter: _MuralPainter(pink, lavender, gold, line, spark))),
         ),
       ),
     );
@@ -53,12 +53,14 @@ class MuralHeader extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Row(
-                  children: const [
-                    Expanded(flex: 46, child: SizedBox(height: 5, child: ColoredBox(color: Color(0xFF6A35C9)))),
-                    Expanded(flex: 29, child: SizedBox(height: 5, child: ColoredBox(color: Color(0xFFF5B82E)))),
-                    Expanded(flex: 25, child: SizedBox(height: 5, child: ColoredBox(color: Color(0xFFE8449A)))),
-                  ],
+                ReInvert(
+                  child: Row(
+                    children: const [
+                      Expanded(flex: 46, child: SizedBox(height: 5, child: ColoredBox(color: Color(0xFF6A35C9)))),
+                      Expanded(flex: 29, child: SizedBox(height: 5, child: ColoredBox(color: Color(0xFFF5B82E)))),
+                      Expanded(flex: 25, child: SizedBox(height: 5, child: ColoredBox(color: Color(0xFFE8449A)))),
+                    ],
+                  ),
                 ),
                 Padding(padding: const EdgeInsets.all(18), child: child),
               ],

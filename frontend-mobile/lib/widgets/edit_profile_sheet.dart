@@ -36,7 +36,7 @@ class _EditProfileState extends State<_EditProfile> {
   late final _bio = TextEditingController(text: widget.user.bio);
   late final _location = TextEditingController(text: widget.user.location);
   final _picker = ImagePicker();
-  String? _photoPath;
+  XFile? _photoFile;
   String? _error;
   Map<String, String> _fieldErrors = const {};
   bool _busy = false;
@@ -52,7 +52,7 @@ class _EditProfileState extends State<_EditProfile> {
   Future<void> _photo(ImageSource source) async {
     try {
       final file = await _picker.pickImage(source: source, maxWidth: 800, imageQuality: 85);
-      if (file != null) setState(() => _photoPath = file.path);
+      if (file != null) setState(() => _photoFile = file);
     } catch (_) {
       setState(() => _error = 'The camera or gallery could not be opened.');
     }
@@ -68,7 +68,7 @@ class _EditProfileState extends State<_EditProfile> {
       _fieldErrors = const {};
     });
     try {
-      final avatar = _photoPath == null ? widget.user.avatarUrl : await api.uploadFile(_photoPath!);
+      final avatar = _photoFile == null ? widget.user.avatarUrl : await api.uploadFile(_photoFile!);
       await api.updateProfile(name: _name.text.trim(), bio: _bio.text.trim(), location: _location.text.trim(), avatarUrl: avatar);
       await session.reload();
       navigator.pop();
@@ -95,7 +95,7 @@ class _EditProfileState extends State<_EditProfile> {
             LabeledField(label: tr('Name'), controller: _name, error: _fieldErrors['name']),
             LabeledField(label: tr('Bio'), controller: _bio, error: _fieldErrors['bio']),
             LabeledField(label: tr('Location'), controller: _location, error: _fieldErrors['location']),
-            Text(tr('Profile photo') + (_photoPath == null ? '' : ' ✓'), style: const TextStyle(color: AppColors.heading, fontWeight: FontWeight.w700)),
+            Text(tr('Profile photo') + (_photoFile == null ? '' : ' ✓'), style: const TextStyle(color: AppColors.heading, fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
             Row(
               children: [

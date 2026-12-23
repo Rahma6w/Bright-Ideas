@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
-
+import 'package:image_picker/image_picker.dart';
 import 'token_store.dart';
 
 /// Every failed call ends up as one of these. [errors] maps a field name to its message (like the web app).
@@ -39,12 +39,12 @@ class ApiClient {
   Future<dynamic> delete(String path) => _send('DELETE', path);
 
   /// Uploads one file (a picture or a video from the phone) to /media and returns {"url": "/uploads/..."}.
-  Future<dynamic> upload(String path, String filePath) async {
+  Future<dynamic> upload(String path, XFile file) async {
     final token = await tokens.read();
     final request = http.MultipartRequest('POST', Uri.parse('$baseUrl$path'));
     request.headers['Accept'] = 'application/json';
     if (token != null) request.headers['Authorization'] = 'Bearer $token';
-    request.files.add(await http.MultipartFile.fromPath('file', filePath));
+     request.files.add(http.MultipartFile.fromBytes('file', await file.readAsBytes(), filename: file.name));
     final http.Response response;
     try {
       final streamed = await _client.send(request).timeout(const Duration(minutes: 3));

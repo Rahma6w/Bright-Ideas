@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../config/strings.dart';
 import 'package:provider/provider.dart';
-
+import '../widgets/card_payment_dialog.dart';
 import '../config/app_theme.dart';
 import '../models/credits.dart';
 import '../services/api_client.dart';
@@ -51,6 +51,8 @@ class _CreditsScreenState extends State<CreditsScreen> {
 
   Future<void> _buy(PackInfo pack) async {
     if (_buying != null) return;
+    if (!await showCardPaymentDialog(context, pack)) return;
+    if (!mounted) return;
     final api = context.read<BrightIdeasApi>();
     final session = context.read<SessionController>();
     final messenger = ScaffoldMessenger.of(context);
@@ -151,7 +153,10 @@ class _PackCard extends StatelessWidget {
               ],
             ),
           ),
-          OutlinedButton(onPressed: disabled ? null : onBuy, child: Text(busy ? 'Adding…' : 'Simulate purchase')),
+                    OutlinedButton(
+                      style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44)),
+                      onPressed: disabled ? null : onBuy,
+                      child: Text(busy ? 'Adding…' : 'Simulate purchase'),),
         ],
       ),
     );

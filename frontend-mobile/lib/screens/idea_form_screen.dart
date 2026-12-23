@@ -29,7 +29,7 @@ class _IdeaFormScreenState extends State<IdeaFormScreen> {
   bool _isPublic = true;
   bool _reactions = true;
   List<String> _keptMedia = [];
-  final List<String> _newFiles = []; // paths of pictures and videos picked on the phone
+  final List<XFile> _newFiles = []; // paths of pictures and videos picked on the phone
   bool _sending = false;
   String? _error;
   Map<String, String> _fieldErrors = const {};
@@ -60,7 +60,7 @@ class _IdeaFormScreenState extends State<IdeaFormScreen> {
   Future<void> _pick(Future<XFile?> Function() chooser) async {
     try {
       final file = await chooser();
-      if (file != null) setState(() => _newFiles.add(file.path));
+      if (file != null) setState(() => _newFiles.add(file));
     } catch (_) {
       setState(() => _error = 'The camera or gallery could not be opened.');
     }
@@ -90,8 +90,8 @@ class _IdeaFormScreenState extends State<IdeaFormScreen> {
     });
     try {
       final uploaded = <String>[];
-      for (final path in _newFiles) {
-        uploaded.add(await api.uploadFile(path));
+            for (final file in _newFiles) {
+              uploaded.add(await api.uploadFile(file));
       }
       final body = {
         'title': _title.text.trim(),
@@ -164,8 +164,8 @@ class _IdeaFormScreenState extends State<IdeaFormScreen> {
               children: [
                 for (final url in _keptMedia)
                   InputChip(label: Text(url.split('/').last, overflow: TextOverflow.ellipsis), onDeleted: () => setState(() => _keptMedia.remove(url))),
-                for (final path in _newFiles)
-                  InputChip(label: Text(path.split('/').last, overflow: TextOverflow.ellipsis), onDeleted: () => setState(() => _newFiles.remove(path))),
+                for (final file in _newFiles)
+                  InputChip(label: Text(file.name, overflow: TextOverflow.ellipsis), onDeleted: () => setState(() => _newFiles.remove(file))),
               ],
             ),
             const SizedBox(height: 8),

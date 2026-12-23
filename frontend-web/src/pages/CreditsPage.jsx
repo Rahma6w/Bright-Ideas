@@ -3,6 +3,7 @@ import { api } from '../api';
 import EmptyState from '../components/common/EmptyState';
 import LoadingSpinner from '../components/common/LoadingSpinner';
 import GiftIcon from '../components/credits/GiftIcon';
+import CardPaymentModal from '../components/credits/CardPaymentModal';
 import { formatDinars } from '../config/gifts';
 import { useApp } from '../context/AppContext';
 import { useAsync } from '../hooks/useAsync';
@@ -35,6 +36,7 @@ function CreditsContent() {
   const { data, error, isLoading } = useAsync(load);
   const [summary, setSummary] = useState(null);
   const [buying, setBuying] = useState(null);
+  const [paying, setPaying] = useState(null);
 
   useEffect(() => {
     if (data) setSummary(data);
@@ -42,12 +44,13 @@ function CreditsContent() {
 
   const buy = async (pack) => {
     setBuying(pack.id);
-    try {
-      const updated = await api.buySparks(pack.id);
-      setSummary(updated);
-      setCurrentUser((user) => (user ? { ...user, credits: updated.balance } : user));
-      showToast(`${formatNumber(pack.sparks)} demo Sparks added`);
-    } catch (problem) {
+        try {
+          const updated = await api.buySparks(pack.id);
+          setSummary(updated);
+          setCurrentUser((user) => (user ? { ...user, credits: updated.balance } : user));
+          showToast(`${formatNumber(pack.sparks)} demo Sparks added`);
+          setPaying(null);
+        } catch (problem) {
       showToast(problem.message);
     } finally {
       setBuying(null);

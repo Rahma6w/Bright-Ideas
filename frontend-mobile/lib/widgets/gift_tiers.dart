@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'dark_filter.dart';
 import '../config/app_theme.dart';
 import '../models/credits.dart';
 
@@ -37,7 +37,7 @@ class GiftImage extends StatelessWidget {
   Widget build(BuildContext context) {
     final path = giftImages[giftId];
     if (path == null) return SizedBox(width: size, height: size);
-    return Image.asset(path, width: size, height: size, fit: BoxFit.contain, excludeFromSemantics: true);
+    return ReInvert(child: Image.asset(path, width: size, height: size, fit: BoxFit.contain, excludeFromSemantics: true));
   }
 }
 

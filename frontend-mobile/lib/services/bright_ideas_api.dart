@@ -5,7 +5,7 @@ import '../models/credits.dart';
 import '../models/post.dart';
 import '../models/user.dart';
 import 'api_client.dart';
-
+import 'package:image_picker/image_picker.dart';
 /// One method per endpoint, named like frontend-web/src/api.js. Screens never build URLs themselves.
 class BrightIdeasApi {
   BrightIdeasApi(this._client);
@@ -147,8 +147,8 @@ class BrightIdeasApi {
   Future<void> deletePost(String postId) => _client.delete('/posts/${_id(postId)}');
 
   /// Uploads a picture or video taken or chosen on the phone. Returns its address ("/uploads/...").
-  Future<String> uploadFile(String filePath) async {
-    final json = _map(await _client.upload('/media', filePath));
+    Future<String> uploadFile(XFile file) async {
+      final json = _map(await _client.upload('/media', file));
     return json['url'] as String;
   }
 

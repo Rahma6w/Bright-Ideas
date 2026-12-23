@@ -57,6 +57,11 @@ class ProfileTab extends StatelessWidget {
                   const SizedBox(height: 12),
                   Text(user.name, style: const TextStyle(color: AppColors.heading, fontWeight: FontWeight.w800, fontSize: 24)),
                   Text('@${user.username}', style: const TextStyle(color: AppColors.muted)),
+                  if (user.location.isNotEmpty) Text(user.location, style: const TextStyle(color: AppColors.muted)),
+                  if (user.bio.isNotEmpty) ...[
+                    const SizedBox(height: 8),
+                    Text(user.bio, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.text)),
+                  ],
                 ],
               ),
             ),

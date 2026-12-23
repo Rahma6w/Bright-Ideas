@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import '../widgets/dark_filter.dart';
 /// "Mural" palette (purple, pink, gold). Dark mode inverts it (see widgets/dark_filter.dart): the result is the purple-black "Neon Night".
 class AppColors {
   AppColors._();
@@ -20,7 +20,8 @@ class AppColors {
   static const ice = Color(0xFF12859C);
   static const iceSoft = Color(0xFFD8F1F5);
   static const saved = Color(0xFFC2410C);
-  static const warmSoft = Color(0xFFFFF0CF);
+  // Dark mode inverts colours, so in dark mode we start from a different colour to end up with a soft amber (about #3A2C14).
+  static Color get warmSoft => DarkMode.on ? const Color(0xFFDED0B8) : const Color(0xFFFFF0CF);
   static const danger = Color(0xFFB3261E);
   static const dangerSoft = Color(0xFFFDECEA);
 }

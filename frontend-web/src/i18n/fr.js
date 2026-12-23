@@ -270,5 +270,10 @@ const fr = {
   'Edit': 'Modifier', 'Reopen': 'Rouvrir', 'Delete team space': 'Supprimer l’espace d’équipe', 'Back in progress.': 'Remise en cours.', 'Team space deleted.': 'Espace d’équipe supprimé.',
   'Delete this team space? The whiteboard, tasks and notes are lost. The idea and the team chat stay.': 'Supprimer cet espace d’équipe ? Le tableau blanc, les tâches et les notes sont perdus. L’idée et la discussion d’équipe restent.',
   'Report sent. Thank you, the team will review it.': 'Signalement envoyé. Merci, l’équipe va l’examiner.', 'Close': 'Fermer',
+    'Pay by card': 'Payer par carte', 'Card number': 'Numéro de carte', 'Expiry (MM/YY)': 'Expiration (MM/AA)', 'Security code': 'Code de sécurité',
+    'Name on the card': 'Nom sur la carte', 'Pay': 'Payer', 'The card is only checked here. Nothing is sent or stored.': 'La carte est vérifiée ici seulement. Rien n’est envoyé ni enregistré.',
+    'Enter all the digits of your card.': 'Saisissez tous les chiffres de votre carte.', 'This card number is not valid.': 'Ce numéro de carte n’est pas valide.',
+    'Use the format MM/YY.': 'Utilisez le format MM/AA.', 'This card has expired.': 'Cette carte est expirée.', 'Enter the security code.': 'Saisissez le code de sécurité.',
+    'Enter the name on the card.': 'Saisissez le nom sur la carte.',
 };
 export default fr;
