@@ -24,7 +24,7 @@
 
 .staff__header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-3); }
 .staff__crumb { color: var(--color-text-muted); font-size: var(--font-size-sm); }
-.staff__export { min-height: 38px; padding: 0 var(--space-4); }
+.staff__export { min-height: 38px; padding: 0 var(--space-4); text-decoration: none; }
 .staff-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 
 .staff-select,
@@ -52,7 +52,7 @@
 }
 
 /* KPI cards */
-.staff__kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+.staff__kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
 .kpi-card {
   display: grid;
   align-content: start;
@@ -63,6 +63,12 @@
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
 }
+.kpi-card--link { position: relative; transition: border-color var(--transition-fast); }
+.kpi-card--link:hover { border-color: var(--color-primary); }
+.kpi-card__link { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); color: inherit; text-decoration: none; }
+.kpi-card__link::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-md); }
+.kpi-card__link:focus-visible { outline: 0; }
+.kpi-card__link:focus-visible::after { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .kpi-card--warning { border-color: var(--staff-warn-border); background: var(--staff-warn-bg); }
 .kpi-card__label { font-size: var(--font-size-sm); font-weight: var(--font-weight-bold); color: var(--color-text-muted); }
 .kpi-card--warning .kpi-card__value { color: var(--staff-warn-text); }
@@ -75,7 +81,8 @@
 .kpi-card__muted { color: var(--color-text-muted); font-weight: var(--font-weight-regular); }
 
 /* Cards */
-.staff__charts { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-4); }
+.staff__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.staff__charts > :first-child { grid-column: 1 / -1; } /* velocity takes the whole row */
 .staff-card {
   min-width: 0;
   padding: var(--space-5);
@@ -187,6 +194,10 @@
 .staff-btn--reject { border-color: transparent; background: var(--staff-bad-bg); color: var(--staff-bad-text); }
 .staff-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
 
+.staff-choice { display: flex; gap: var(--space-2); }
+.staff-status { height: 34px; padding: 0 var(--space-2); border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); font-size: var(--font-size-sm); font-weight: var(--font-weight-bold); }
+.staff-status option { background: var(--color-surface); color: var(--color-text); }
+
 /* Undo toast */
 .undo-toast {
   position: fixed;
@@ -225,3 +236,8 @@
 .danger-zone { max-width: 460px; border: 1px solid #e0b4b4; border-radius: 16px; padding: 20px; }
 .button--danger { background: #b3261e; color: #fff; border: 0; }
 .button--danger:disabled { opacity: 0.6; }
+
+/* Names that open an idea or a member */
+.staff-link { color: inherit; text-decoration: underline; text-decoration-color: var(--color-border-strong); text-underline-offset: 3px; }
+.staff-link:hover { color: var(--color-primary); text-decoration-color: currentColor; }
+.staff-idea { max-width: 720px; }

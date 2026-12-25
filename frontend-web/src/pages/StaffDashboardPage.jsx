@@ -1,15 +1,16 @@
-import { Download } from 'lucide-react';
+import { ArrowLeft, Download, History } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '../api';
 import CategoryBars from '../components/staff/CategoryBars';
 import GiftStats from '../components/staff/GiftStats';
 import KpiCard from '../components/staff/KpiCard';
 import { HistoryTable, IdeasTable, MembersTable } from '../components/staff/AdminLists';
-import ModerationTable from '../components/staff/ModerationTable';
+import ReportsTables from '../components/staff/ReportsTables';
+import StaffIdea from '../components/staff/StaffIdea';
 import VelocityChart from '../components/staff/VelocityChart';
 import EmptyState from '../components/common/EmptyState';
 import LoadingSpinner from '../components/common/LoadingSpinner';
-import { HOME_ROUTE } from '../config/navigation';
+import { HOME_ROUTE, STAFF_ROUTE } from '../config/navigation';
 import { useApp } from '../context/AppContext';
 import { downloadCsv, overviewToCsv } from '../utils/exportCsv';
 import { useTranslation } from 'react-i18next';
@@ -20,17 +21,46 @@ const RANGES = [
   { id: 'ytd', label: 'Year to date' },
 ];
 
-function StaffContent() {
+// Each of these is its own page: #/staff/ideas, #/staff/members…
+const SECTIONS = {
+  ideas: { title: 'Total ideas', Content: IdeasTable },
+  members: { title: 'Total members', Content: MembersTable },
+  reports: { title: 'Reports', Content: ReportsTables },
+  history: { title: 'Staff history', Content: HistoryTable },
+};
+
+function StaffSection({ title, Content }) {
+  const { t } = useTranslation();
+  const [problem, setProblem] = useState('');
+
+  return (
+    <div className="page staff">
+      <header className="staff__header">
+        <div>
+          <p className="staff__crumb">{t('Staff dashboard')}</p>
+          <h1 className="page__title">{t(title)}</h1>
+        </div>
+        <a className="button button--secondary staff__export" href={`#/${STAFF_ROUTE}`}>
+          <ArrowLeft size={16} aria-hidden="true" /> {t('Operations overview')}
+        </a>
+      </header>
+      {problem && <p className="staff-alert" role="alert">{problem}</p>}
+      <Content onError={setProblem} />
+    </div>
+  );
+}
+
+function StaffOverview() {
   const { t } = useTranslation();
   const [range, setRange] = useState('30d');
   const [overview, setOverview] = useState(null);
   const [overviewError, setOverviewError] = useState('');
-  const [problem, setProblem] = useState('');
-  const reportProblem = useCallback((message) => setProblem(message), []);
+  const [totalMembers, setTotalMembers] = useState(null);
 
   // Numbers: keep showing the previous ones while new ones load.
-  const loadOverview = useCallback(() => api.getAdminOverview(range).then(
-    (data) => { setOverview(data); setOverviewError(''); },
+  // The member total is the size of the members list (the overview only counts active members).
+  const loadOverview = useCallback(() => Promise.all([api.getAdminOverview(range), api.getAdminUsers({ size: 1 })]).then(
+    ([data, members]) => { setOverview(data); setTotalMembers(members.totalItems); setOverviewError(''); },
     (error) => setOverviewError(error.message),
   ), [range]);
   useEffect(() => { loadOverview(); }, [loadOverview]);
@@ -51,6 +81,9 @@ function StaffContent() {
           <h1 className="page__title">{t('Operations overview')}</h1>
         </div>
         <div className="staff-tools">
+          <a className="button button--secondary staff__export" href={`#/${STAFF_ROUTE}/history`}>
+            <History size={16} aria-hidden="true" /> {t('Staff history')}
+          </a>
           <select
             className="staff-select"
             value={range}
@@ -65,7 +98,6 @@ function StaffContent() {
         </div>
       </header>
 
-      {problem && <p className="staff-alert" role="alert">{problem}</p>}
       {overviewError && !overview && (
         <EmptyState title={t('The numbers could not be loaded')} message={overviewError} actionLabel={t('Try again')} onAction={loadOverview} />
       )}
@@ -74,11 +106,13 @@ function StaffContent() {
       {overview && (
         <>
           <div className="staff__kpis">
-            <KpiCard label={t('Total ideas')} value={kpis.totalIdeas} growth={kpis.ideasGrowthPercent} />
+            <KpiCard label={t('Total ideas')} value={kpis.totalIdeas} growth={kpis.ideasGrowthPercent} href={`#/${STAFF_ROUTE}/ideas`} />
+            <KpiCard label={t('Total members')} value={totalMembers} href={`#/${STAFF_ROUTE}/members`} />
             <KpiCard label={t('Active members')} value={kpis.activeMembers} growth={kpis.membersGrowthPercent} />
             <KpiCard
               label={t('Open reports')}
               value={kpis.openReports}
+              href={`#/${STAFF_ROUTE}/reports`}
               tone={kpis.reportsNeedingAttention > 0 ? 'warning' : 'default'}
               note={kpis.reportsNeedingAttention > 0 ? `${kpis.reportsNeedingAttention} need attention · open for over 24h` : t('Nothing waiting over 24h')}
             />
@@ -106,18 +140,13 @@ function StaffContent() {
           </div>
         </>
       )}
-
-      <ModerationTable onChanged={loadOverview} onError={reportProblem} />
-      <MembersTable onError={reportProblem} />
-      <IdeasTable onError={reportProblem} />
-      <HistoryTable onError={reportProblem} />
     </div>
   );
 }
 
 export default function StaffDashboardPage() {
   const { t } = useTranslation();
-  const { currentUser, navigate } = useApp();
+  const { currentUser, navigate, param, query } = useApp();
   if (currentUser?.role !== 'ADMIN') {
     return (
       <div className="page">
@@ -130,5 +159,7 @@ export default function StaffDashboardPage() {
       </div>
     );
   }
-  return <StaffContent />;
+  if (param === 'idea') return <StaffIdea key={query.get('id')} postId={query.get('id')} />;
+  const section = Object.hasOwn(SECTIONS, param) ? SECTIONS[param] : null;
+  return section ? <StaffSection key={param} {...section} /> : <StaffOverview />;
 }

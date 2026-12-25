@@ -275,5 +275,12 @@ const fr = {
     'Enter all the digits of your card.': 'Saisissez tous les chiffres de votre carte.', 'This card number is not valid.': 'Ce numéro de carte n’est pas valide.',
     'Use the format MM/YY.': 'Utilisez le format MM/AA.', 'This card has expired.': 'Cette carte est expirée.', 'Enter the security code.': 'Saisissez le code de sécurité.',
     'Enter the name on the card.': 'Saisissez le nom sur la carte.',
+    // Staff dashboard pages
+    'Total members': 'Total des membres', Reports: 'Signalements', 'Idea reports': 'Signalements d’idées', 'Member reports': 'Signalements de membres',
+    'Reported by': 'Signalé par', Keep: 'Conserver', All: 'Tous', 'Not resolved': 'Non résolu', Resolved: 'Résolu', 'by {{name}}': 'par {{name}}',
+    'Search reports…': 'Rechercher des signalements…', 'No report matches these filters.': 'Aucun signalement ne correspond à ces filtres.',
+    'Reports could not be loaded.': 'Impossible de charger les signalements.',
+    Back: 'Retour', 'This idea could not be loaded.': 'Impossible de charger cette idée.',
+    'This idea is hidden or private, so only a preview is available.': 'Cette idée est masquée ou privée : seul un aperçu est disponible.',
 };
 export default fr;

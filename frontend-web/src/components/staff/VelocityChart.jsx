@@ -1,6 +1,5 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 
-const WIDTH = 640;
 const HEIGHT = 250;
 const PAD = { top: 16, right: 16, bottom: 28, left: 38 };
 
@@ -30,6 +29,16 @@ function smoothPath(points) {
 export default function VelocityChart({ velocity }) {
   const [active, setActive] = useState(null);
   const { labels } = velocity;
+  // Draw at the real width of the card, so a wide chart does not get taller or bigger text.
+  const plot = useRef(null);
+  const [WIDTH, setWidth] = useState(640);
+  useLayoutEffect(() => {
+    const measure = () => setWidth(plot.current.clientWidth || 640);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(plot.current);
+    return () => observer.disconnect();
+  }, []);
   const max = niceMax(Math.max(0, ...velocity.submitted, ...velocity.published));
   const innerWidth = WIDTH - PAD.left - PAD.right;
   const innerHeight = HEIGHT - PAD.top - PAD.bottom;
@@ -49,7 +58,7 @@ export default function VelocityChart({ velocity }) {
         ))}
       </ul>
 
-      <div className="velocity__plot">
+      <div className="velocity__plot" ref={plot}>
         <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label="Ideas submitted and published over the selected period; the table below has the same numbers">
           {gridValues.map((value) => (
             <g key={value}>

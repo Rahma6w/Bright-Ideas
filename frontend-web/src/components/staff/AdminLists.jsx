@@ -1,5 +1,6 @@
 import { api } from '../../api';
 import ManageTable, { when } from './ManageTable';
+import { IdeaLink, MemberLink } from './StaffLinks';
 
 const MEMBER_FILTERS = [
   { id: '', label: 'All members' },
@@ -13,7 +14,7 @@ const IDEA_FILTERS = [
 ];
 
 const memberColumns = [
-  { label: 'Member', render: (row) => (<><p className="staff-person__name">{row.name}</p><p className="staff-muted">@{row.username}</p></>) },
+  { label: 'Member', render: (row) => (<><p className="staff-person__name"><MemberLink userId={row.userId}>{row.name}</MemberLink></p><p className="staff-muted">@{row.username}</p></>) },
   { label: 'Email', field: 'email', muted: true },
   { label: 'Role', field: 'role', muted: true },
   { label: 'Status', render: (row, t) => <span className={`staff-chip staff-chip--${row.status === 'ACTIVE' ? 'resolved' : 'open'}`}>{t(row.status === 'ACTIVE' ? 'Active' : 'Suspended')}</span> },
@@ -21,7 +22,7 @@ const memberColumns = [
 ];
 
 const ideaColumns = [
-  { label: 'Idea', render: (row) => (<><p className="staff-person__name">{row.title}</p><p className="staff-muted staff-clamp">{row.excerpt}</p></>) },
+  { label: 'Idea', render: (row) => (<><p className="staff-person__name"><IdeaLink postId={row.postId}>{row.title}</IdeaLink></p><p className="staff-muted staff-clamp">{row.excerpt}</p></>) },
   { label: 'Author', field: 'authorName', muted: true },
   { label: 'Category', field: 'category', muted: true },
   { label: 'Status', render: (row, t) => <span className={`staff-chip staff-chip--${row.status === 'ACTIVE' ? 'resolved' : 'open'}`}>{t(row.status === 'ACTIVE' ? 'Visible' : 'Hidden')}</span> },
