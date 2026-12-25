@@ -82,7 +82,7 @@ function CreditsContent() {
                 type="button"
                 className="button button--secondary"
                 disabled={buying !== null}
-                onClick={() => buy(pack)}
+                onClick={() => setPaying(pack)}
               >
                 {buying === pack.id ? t('Adding…') : t('Simulate purchase')}
               </button>
@@ -118,6 +118,9 @@ function CreditsContent() {
         )}
         <p className="credits-note">{t('Sparks are simulated, non-transferable and have no cash value.')}</p>
       </section>
+            {paying && (
+              <CardPaymentModal pack={paying} isPaying={buying !== null} onPay={() => buy(paying)} onClose={() => setPaying(null)} />
+            )}
     </>
   );
 }
