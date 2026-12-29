@@ -1,3 +1,4 @@
+// Bright Ideas — Écran Flutter (home_shell) de l'application mobile Android.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -26,9 +27,11 @@ class HomeShell extends StatefulWidget {
   State<HomeShell> createState() => _HomeShellState();
 }
 
+// Classe _HomeShellState : gère l'affichage ou la logique associée.
 class _HomeShellState extends State<HomeShell> {
   int _index = 0;
 
+  // Méthode _select : traite cette action ou construit l'interface.
   Future<void> _select(int value) async {
     if (value != 2) {
       setState(() => _index = value);
@@ -45,6 +48,7 @@ class _HomeShellState extends State<HomeShell> {
   }
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return Scaffold(
       drawer: const _MenuDrawer(),
@@ -63,6 +67,7 @@ class _HomeShellState extends State<HomeShell> {
   }
 }
 
+// Classe _BottomBar : gère l'affichage ou la logique associée.
 class _BottomBar extends StatelessWidget {
   const _BottomBar({required this.index, required this.onSelect});
 
@@ -70,6 +75,7 @@ class _BottomBar extends StatelessWidget {
   final ValueChanged<int> onSelect;
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return Container(
       decoration: const BoxDecoration(color: AppColors.surface, border: Border(top: BorderSide(color: AppColors.border))),
@@ -108,6 +114,7 @@ class _BottomBar extends StatelessWidget {
   }
 }
 
+// Classe _Tab : gère l'affichage ou la logique associée.
 class _Tab extends StatelessWidget {
   const _Tab({required this.label, required this.icon, required this.selected, required this.onTap});
 
@@ -117,6 +124,7 @@ class _Tab extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     final color = selected ? AppColors.primary : AppColors.muted;
     return Expanded(
@@ -135,10 +143,12 @@ class _Tab extends StatelessWidget {
   }
 }
 
+// Classe _MenuDrawer : gère l'affichage ou la logique associée.
 class _MenuDrawer extends StatelessWidget {
   const _MenuDrawer();
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     final session = context.watch<SessionController>();
     return Drawer(
@@ -204,6 +214,7 @@ class _MenuDrawer extends StatelessWidget {
   }
 }
 
+// Méthode _item : traite cette action ou construit l'interface.
 Widget _item(BuildContext context, IconData icon, String title, Widget screen) {
   return ListTile(
     leading: Icon(icon),

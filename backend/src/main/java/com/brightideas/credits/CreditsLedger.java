@@ -1,5 +1,6 @@
 package com.brightideas.credits;
 
+/* Bright Ideas — Module Crédits Sparks & Cadeaux (CreditsLedger) (transactions et catalogue). */
 /**
  * The only door to the numbers on a User (credits and reputation).
  * It is an interface so CreditsService can be tested without a database.

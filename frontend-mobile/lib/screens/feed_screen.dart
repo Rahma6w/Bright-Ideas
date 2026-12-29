@@ -1,3 +1,4 @@
+// Bright Ideas — Écran Flutter (feed_screen) de l'application mobile Android.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -19,23 +20,27 @@ class FeedScreen extends StatefulWidget {
   State<FeedScreen> createState() => _FeedScreenState();
 }
 
+// Classe _FeedScreenState : gère l'affichage ou la logique associée.
 class _FeedScreenState extends State<FeedScreen> {
   final ScrollController _scroll = ScrollController();
   final TextEditingController _search = TextEditingController();
 
   @override
+  // Méthode initState : traite cette action ou construit l'interface.
   void initState() {
     super.initState();
     _scroll.addListener(_loadMoreNearTheEnd);
   }
 
   @override
+  // Méthode dispose : traite cette action ou construit l'interface.
   void dispose() {
     _scroll.dispose();
     _search.dispose();
     super.dispose();
   }
 
+  // Méthode _loadMoreNearTheEnd : traite cette action ou construit l'interface.
   void _loadMoreNearTheEnd() {
     if (_scroll.position.pixels > _scroll.position.maxScrollExtent - 320) {
       context.read<FeedController>().loadMore();
@@ -43,6 +48,7 @@ class _FeedScreenState extends State<FeedScreen> {
   }
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     final feed = context.watch<FeedController>();
     return SafeArea(
@@ -74,11 +80,13 @@ class _FeedScreenState extends State<FeedScreen> {
   }
 }
 
+// Classe _Header : gère l'affichage ou la logique associée.
 class _Header extends StatelessWidget {
   const _Header({required this.searchController});
   final TextEditingController searchController;
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     final feed = context.watch<FeedController>();
     return Column(
@@ -211,11 +219,13 @@ class _Header extends StatelessWidget {
   }
 }
 
+// Classe _Footer : gère l'affichage ou la logique associée.
 class _Footer extends StatelessWidget {
   const _Footer({required this.feed});
   final FeedController feed;
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     if (feed.isLoading || feed.isLoadingMore) return const Loading();
     if (feed.error != null) return ErrorMessage(message: feed.error!, onRetry: feed.load);

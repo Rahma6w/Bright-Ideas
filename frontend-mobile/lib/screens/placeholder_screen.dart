@@ -1,3 +1,4 @@
+// Bright Ideas — Écran Flutter (placeholder_screen) de l'application mobile Android.
 import 'package:flutter/material.dart';
 
 import '../config/app_theme.dart';
@@ -11,6 +12,7 @@ class PlaceholderScreen extends StatelessWidget {
   final IconData icon;
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return SafeArea(
       child: Center(

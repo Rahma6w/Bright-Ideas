@@ -1,3 +1,4 @@
+// Bright Ideas — Page React (NotificationsPage) représentant un écran principal de l'interface Web.
 import { useCallback, useEffect, useState } from 'react';
 import { Bell } from 'lucide-react';
 import { api } from '../api';
@@ -32,17 +33,20 @@ export default function NotificationsPage() {
     return () => window.removeEventListener('brightideas:notification', load);
   }, [load]);
 
+  // Gestionnaire readAll.
   const readAll = async () => {
     await api.markAllNotificationsRead();
     setItems((list) => list?.map((item) => ({ ...item, read: true })));
     refreshNotifications();
   };
+  // Gestionnaire readOne.
   const readOne = async (item) => {
     if (item.read) return;
     await api.markNotificationRead(item.notificationId);
     setItems((list) => list.map((entry) => (entry.notificationId === item.notificationId ? { ...entry, read: true } : entry)));
     refreshNotifications();
   };
+  // Gestionnaire openTeam.
   const openTeam = async (item) => {
     await readOne(item);
     navigate(`${TEAM_ROUTE}/${item.postId}`);

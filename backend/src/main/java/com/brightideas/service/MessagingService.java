@@ -1,5 +1,6 @@
 package com.brightideas.service;
 
+/* Bright Ideas — Service métier (MessagingService) implémentant les règles applicatives et validations. */
 import com.brightideas.dto.ConversationResponse;
 import com.brightideas.dto.GroupRequest;
 import com.brightideas.dto.MessageItem;
@@ -28,6 +29,7 @@ import java.util.regex.Pattern;
 
 /** Private one-to-one messages between members. The signed-in member always comes from the token. */
 @Service
+/** Définition de class MessagingService. */
 public class MessagingService {
     static final int DEFAULT_PAGE = 50, MAX_PAGE = 100, PREVIEW_LENGTH = 120;
     private final ConversationRepository conversations; private final MessageRepository messages;
@@ -106,6 +108,7 @@ public class MessagingService {
         return items;
     }
 
+    /** Méthode send : exécute cette opération métier. */
     public MessageItem send(String conversationId, String userId, String body) {
         userService.getActiveUser(userId);
         rateLimiter.check("message:" + userId, 300);
@@ -125,11 +128,13 @@ public class MessagingService {
         return item;
     }
 
+    /** Méthode markRead : exécute cette opération métier. */
     public void markRead(String conversationId, String userId) {
         requireMember(conversationId, userId);
         mongo.updateFirst(Query.query(Criteria.where("_id").is(conversationId)), new Update().set("unread." + userId, 0), Conversation.class);
     }
 
+    /** Méthode unreadTotal : exécute cette opération métier. */
     public int unreadTotal(String userId) {
         return conversations.findByParticipantIdsOrderByLastMessageAtDesc(userId).stream().mapToInt(c -> c.unreadFor(userId)).sum();
     }
@@ -146,15 +151,18 @@ public class MessagingService {
         return mongo.find(Query.query(criteria).limit(20), User.class).stream().map(UserSummary::from).toList();
     }
 
+    /** Méthode isMember : exécute cette opération métier. */
     public boolean isMember(String conversationId, String userId) {
         return conversations.findById(conversationId).filter(c -> c.includes(userId)).isPresent();
     }
 
+    /** Méthode requireMember : exécute cette opération métier. */
     private Conversation requireMember(String conversationId, String userId) {
         // The same answer for "does not exist" and "not yours", so ids cannot be probed.
         return conversations.findById(conversationId).filter(c -> c.includes(userId))
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Conversation not found."));
     }
+    /** Méthode preview : exécute cette opération métier. */
     private static String preview(String text) {
         String flat = text.replaceAll("\\s+", " ");
         return flat.length() <= PREVIEW_LENGTH ? flat : flat.substring(0, PREVIEW_LENGTH - 1) + "…";

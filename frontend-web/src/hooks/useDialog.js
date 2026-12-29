@@ -1,3 +1,4 @@
+// Bright Ideas — Hook React personnalisé (useDialog) mutualisant la logique d'état ou d'appel API.
 import { useEffect, useRef } from 'react';
 
 const FOCUSABLE = 'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
@@ -5,6 +6,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), textarea, input, select, [ta
 // Open dialogs, bottom to top: only the top one reacts to the keyboard.
 const stack = [];
 
+// Fonction / Composant lockScroll.
 function lockScroll() {
   const root = document.documentElement;
   const widthBefore = document.body.offsetWidth;
@@ -32,6 +34,7 @@ export function useDialog(ref, onClose, isOpen = true) {
     if (stack.length === 1) lockScroll();
     (node.querySelector('[data-autofocus]') ?? node).focus({ preventScroll: true });
 
+    // Gestionnaire onKeyDown.
     const onKeyDown = (event) => {
       if (stack[stack.length - 1] !== node) return;
       if (event.key === 'Escape') {

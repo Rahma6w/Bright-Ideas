@@ -1,5 +1,6 @@
 package com.brightideas.dto;
 
+/* Bright Ideas — DTO (TeamItemRequest) définissant le contrat d'échange JSON de l'API REST. */
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Pattern;

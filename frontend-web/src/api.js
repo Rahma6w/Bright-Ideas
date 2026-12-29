@@ -1,3 +1,4 @@
+// Bright Ideas — Module principal Web (api) de l'application Bright Ideas.
 /** The only door between the UI and the Spring Boot API. */
 export const API_URL = process.env.API_URL || 'http://localhost:8080/api';
 const API_ORIGIN = API_URL.replace(/\/api\/?$/, '');
@@ -8,6 +9,7 @@ export const SIGNED_OUT_EVENT = 'brightideas:signed-out';
 
 let memoryToken = null; // used when the browser blocks storage
 
+// Fonction / Composant getToken.
 export function getToken() {
   try {
     return localStorage.getItem(TOKEN_KEY);
@@ -16,6 +18,7 @@ export function getToken() {
   }
 }
 
+// Fonction / Composant setToken.
 export function setToken(token) {
   memoryToken = token;
   try {

@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (ProfileCard) du domaine profile.
 import MuralArt from '../common/MuralArt';
 import { Flag } from 'lucide-react';
 import { useState } from 'react';
@@ -9,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 
 const joined = (date) => new Date(date).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 
+// Fonction / Composant ProfileCard.
 export default function ProfileCard({ profile, onEdit }) {
   const { t } = useTranslation();
   const { currentUser, requireSignIn } = useApp();

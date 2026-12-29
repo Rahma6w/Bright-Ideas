@@ -1,5 +1,6 @@
 package com.brightideas.credits;
 
+/* Bright Ideas — Module Crédits Sparks & Cadeaux (CreditTransaction) (transactions et catalogue). */
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -7,6 +8,7 @@ import java.time.LocalDateTime;
 
 /** One line of the Sparks history: a (pretend) purchase or a gift. userId is the person who paid. */
 @Document("credit_transactions")
+/** Définition de class CreditTransaction. */
 public class CreditTransaction {
     @Id private String id;
     @Indexed private String userId;
@@ -23,6 +25,7 @@ public class CreditTransaction {
 
     protected CreditTransaction() {}
 
+    /** Méthode purchase : exécute cette opération métier. */
     public static CreditTransaction purchase(String userId, SparkPack pack) {
         CreditTransaction t = new CreditTransaction();
         t.userId = userId; t.type = TransactionType.PURCHASE; t.sparks = pack.sparks(); t.packId = pack.id();

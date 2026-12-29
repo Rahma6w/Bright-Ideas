@@ -1,3 +1,4 @@
+// Bright Ideas — Hook React personnalisé (useSubmit) mutualisant la logique d'état ou d'appel API.
 import { useState } from 'react';
 
 /**

@@ -1,5 +1,6 @@
 package com.brightideas.entity;
 
+/* Bright Ideas — Entité / Énumération MongoDB (Post) modélisant les données persistées. */
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -8,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Document("posts")
+/** Définition de class Post. */
 public class Post {
     @Id
     private String postId;
@@ -32,12 +34,14 @@ public class Post {
         this.createdAt = LocalDateTime.now(); this.updatedAt = this.createdAt;
         if (status == PostStatus.ACTIVE) this.publishedAt = this.createdAt;
     }
+    /** Méthode update : exécute cette opération métier. */
     public void update(String title, String description, Category category, Visibility visibility, PostStatus status, List<String> mediaUrls, boolean communityReactionEnabled) {
         this.title = title; this.description = description; this.category = category; this.visibility = visibility;
         this.status = status; this.mediaUrls = mediaUrls == null ? new ArrayList<>() : new ArrayList<>(mediaUrls);
         this.communityReactionEnabled = communityReactionEnabled; this.updatedAt = LocalDateTime.now();
         if (status == PostStatus.ACTIVE && publishedAt == null) this.publishedAt = this.updatedAt;
     }
+    /** Méthode publish : exécute cette opération métier. */
     public void publish() {
         if (status == PostStatus.DELETED) throw new IllegalStateException("Deleted ideas cannot be published.");
         this.status = PostStatus.ACTIVE; this.updatedAt = LocalDateTime.now();

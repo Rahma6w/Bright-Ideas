@@ -1,5 +1,6 @@
 package com.brightideas.controller;
 
+/* Bright Ideas — Contrôleur REST (FeedController) exposant les endpoints HTTP de ce module. */
 import com.brightideas.dto.*;
 import com.brightideas.entity.Category;
 import com.brightideas.service.*;
@@ -11,6 +12,7 @@ import java.util.List;
 import static com.brightideas.controller.CurrentUser.userId;
 
 @RestController @RequestMapping("/api")
+/** Définition de class FeedController. */
 public class FeedController {
     private static final List<TopicResponse> TOPICS = List.of(
         new TopicResponse("tech", "Tech & tomorrow", Category.TECH),
@@ -29,6 +31,7 @@ public class FeedController {
         return feedService.page(sort, timeRange, category, search, offset, limit, userId(jwt));
     }
 
+    /** Endpoint HTTP (@GetMapping) traitant cette requête REST. */
     @GetMapping("/topics")
     public List<TopicResponse> topics() { return TOPICS; }
 

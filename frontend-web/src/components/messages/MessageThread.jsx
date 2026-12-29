@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (MessageThread) du domaine messages.
 import { ArrowLeft, Send } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from '../../api';
@@ -19,6 +20,7 @@ const merge = (current, incoming) => {
 
 const timeOf = (iso) => new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
+// Fonction / Composant MessageThread.
 export default function MessageThread({ conversation, currentUser, onBack, onRead, onSent }) {
   const { t } = useTranslation();
   const { conversationId, other, group, title, members = [] } = conversation;
@@ -65,6 +67,7 @@ export default function MessageThread({ conversation, currentUser, onBack, onRea
 
   // Real time: MessagesPage receives the pushed messages and passes them on as a window event.
   useEffect(() => {
+    // Gestionnaire handle.
     const handle = (event) => {
       const message = event.detail;
       if (message.conversationId !== conversationId) return;
@@ -80,6 +83,7 @@ export default function MessageThread({ conversation, currentUser, onBack, onRea
     bottomRef.current?.scrollIntoView({ block: 'end' });
   }, [messages]);
 
+  // Gestionnaire send.
   const send = async (event) => {
     event.preventDefault();
     const body = draft.trim();
@@ -98,6 +102,7 @@ export default function MessageThread({ conversation, currentUser, onBack, onRea
     }
   };
 
+  // Gestionnaire handleKeyDown.
   const handleKeyDown = (event) => {
     if (event.key === 'Enter' && !event.shiftKey) send(event);
   };

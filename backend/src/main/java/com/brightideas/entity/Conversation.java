@@ -1,5 +1,6 @@
 package com.brightideas.entity;
 
+/* Bright Ideas — Entité / Énumération MongoDB (Conversation) modélisant les données persistées. */
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -11,6 +12,7 @@ import java.util.Map;
 
 /** A private conversation between exactly two members. One pair of members has one conversation. */
 @Document("conversations")
+/** Définition de class Conversation. */
 public class Conversation {
     @Id
     private String conversationId;
@@ -50,6 +52,7 @@ public class Conversation {
         this.lastMessageAt = this.createdAt;
     }
 
+    /** Méthode pairKey : exécute cette opération métier. */
     public static String pairKey(String firstUserId, String secondUserId) {
         return firstUserId.compareTo(secondUserId) <= 0 ? firstUserId + ":" + secondUserId : secondUserId + ":" + firstUserId;
     }

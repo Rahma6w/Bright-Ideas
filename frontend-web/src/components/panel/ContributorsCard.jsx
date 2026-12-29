@@ -1,9 +1,11 @@
+// Bright Ideas — Composant React (ContributorsCard) du domaine panel.
 import { useApp } from '../../context/AppContext';
 import { useAsync } from '../../hooks/useAsync';
 import { api } from '../../api';
 import { formatNumber } from '../../utils/format';
 import { useTranslation } from 'react-i18next';
 
+// Fonction / Composant ContributorsCard.
 export default function ContributorsCard() {
   const { t } = useTranslation();
   const { data: people } = useAsync(api.getContributors);

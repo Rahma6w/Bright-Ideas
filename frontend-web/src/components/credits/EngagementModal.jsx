@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (EngagementModal) du domaine credits.
 import { useEffect, useState } from 'react';
 import { api } from '../../api';
 import { GIFT_LABELS } from '../../config/gifts';

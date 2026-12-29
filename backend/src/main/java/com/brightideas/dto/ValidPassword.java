@@ -1,5 +1,6 @@
 package com.brightideas.dto;
 
+/* Bright Ideas — DTO (ValidPassword) définissant le contrat d'échange JSON de l'API REST. */
 import jakarta.validation.Constraint;
 import jakarta.validation.Payload;
 import java.lang.annotation.Documented;

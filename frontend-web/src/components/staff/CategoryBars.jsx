@@ -1,6 +1,8 @@
+// Bright Ideas — Composant React (CategoryBars) du domaine staff.
 import { categoryLabel } from '../../config/categories';
 import { formatNumber } from '../../utils/format';
 
+// Fonction / Composant CategoryBars.
 export default function CategoryBars({ categories }) {
   if (categories.length === 0) return <p className="staff-empty">No published ideas yet.</p>;
   const largest = Math.max(...categories.map((item) => item.count));

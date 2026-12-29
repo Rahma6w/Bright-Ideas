@@ -1,3 +1,4 @@
+// Bright Ideas — Module principal Web (App) de l'application Bright Ideas.
 import CommentsDrawer from './components/comments/CommentsDrawer';
 import EmptyState from './components/common/EmptyState';
 import LoadingSpinner from './components/common/LoadingSpinner';
@@ -23,6 +24,7 @@ import SharePostPage from './pages/SharePostPage';
 import StaffDashboardPage from './pages/StaffDashboardPage';
 import TeamSpacePage from './pages/TeamSpacePage';
 
+// Fonction / Composant CurrentPage.
 function CurrentPage() {
   const { route, param, currentUser, navigate } = useApp();
   // A member who goes "back" to a sign-in screen simply sees the feed.
@@ -50,6 +52,7 @@ function CurrentPage() {
   return <PlaceholderPage title={PLACEHOLDER_TITLES[route] ?? 'Page not found'} />;
 }
 
+// Fonction / Composant Screens.
 function Screens() {
   const { route, currentUser, isGuest, isStarting, startError, restoreSession, signOut } = useApp();
 
@@ -85,6 +88,7 @@ function Screens() {
   );
 }
 
+// Fonction / Composant App.
 export default function App() {
   return (
     <AppProvider>

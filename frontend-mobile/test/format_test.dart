@@ -1,3 +1,4 @@
+// Bright Ideas — Tests Flutter (format_test) vérifiant le comportement mobile.
 import 'package:bright_ideas_mobile/utils/format.dart';
 import 'package:flutter_test/flutter_test.dart';
 

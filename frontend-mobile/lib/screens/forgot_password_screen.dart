@@ -1,3 +1,4 @@
+// Bright Ideas — Écran Flutter (forgot_password_screen) de l'application mobile Android.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -15,6 +16,7 @@ class ForgotPasswordScreen extends StatefulWidget {
   State<ForgotPasswordScreen> createState() => _ForgotPasswordScreenState();
 }
 
+// Classe _ForgotPasswordScreenState : gère l'affichage ou la logique associée.
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   final _email = TextEditingController();
   final _token = TextEditingController();
@@ -26,6 +28,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   Map<String, String> _fieldErrors = const {};
 
   @override
+  // Méthode dispose : traite cette action ou construit l'interface.
   void dispose() {
     _email.dispose();
     _token.dispose();
@@ -33,6 +36,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     super.dispose();
   }
 
+  // Méthode _request : traite cette action ou construit l'interface.
   Future<void> _request() async {
     final api = context.read<BrightIdeasApi>();
     setState(() {
@@ -56,6 +60,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     }
   }
 
+  // Méthode _reset : traite cette action ou construit l'interface.
   Future<void> _reset() async {
     final api = context.read<BrightIdeasApi>();
     final navigator = Navigator.of(context);
@@ -79,6 +84,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   }
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppTheme.appBar(title: tr('Forgot password?')),

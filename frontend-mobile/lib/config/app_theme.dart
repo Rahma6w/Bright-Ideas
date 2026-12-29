@@ -1,3 +1,4 @@
+// Bright Ideas — Configuration mobile (app_theme) (thème, URL d'API, traductions).
 import 'package:flutter/material.dart';
 import '../widgets/dark_filter.dart';
 /// "Mural" palette (purple, pink, gold). Dark mode inverts it (see widgets/dark_filter.dart): the result is the purple-black "Neon Night".
@@ -26,6 +27,7 @@ class AppColors {
   static const dangerSoft = Color(0xFFFDECEA);
 }
 
+// Classe AppTheme : gère l'affichage ou la logique associée.
 class AppTheme {
   AppTheme._();
 

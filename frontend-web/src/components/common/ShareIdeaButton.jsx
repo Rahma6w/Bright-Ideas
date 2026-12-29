@@ -1,8 +1,10 @@
+// Bright Ideas — Composant React (ShareIdeaButton) du domaine common.
 import { Plus } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { SHARE_ROUTE } from '../../config/navigation';
 import { useTranslation } from 'react-i18next';
 
+// Fonction / Composant ShareIdeaButton.
 export default function ShareIdeaButton({ className = '' }) {
   const { t } = useTranslation();
   const { navigate, requireSignIn } = useApp();

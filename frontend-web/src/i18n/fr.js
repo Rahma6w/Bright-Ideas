@@ -1,3 +1,4 @@
+// Bright Ideas — Internationalisation (fr) pour la traduction FR/EN de l'interface Web.
 // French lines. The English text is the key, so anything missing simply stays in English.
 const fr = {
   // Navigation and layout
@@ -282,5 +283,6 @@ const fr = {
     'Reports could not be loaded.': 'Impossible de charger les signalements.',
     Back: 'Retour', 'This idea could not be loaded.': 'Impossible de charger cette idée.',
     'This idea is hidden or private, so only a preview is available.': 'Cette idée est masquée ou privée : seul un aperçu est disponible.',
+    '{{count}} new': '{{count}} nouveau(x)',
 };
 export default fr;

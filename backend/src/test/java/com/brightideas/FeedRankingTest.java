@@ -1,5 +1,6 @@
 package com.brightideas;
 
+/* Bright Ideas — Tests unitaires/intégration JUnit (FeedRankingTest). */
 import com.brightideas.service.FeedRanking;
 import com.brightideas.service.FeedRanking.Candidate;
 import com.brightideas.service.FeedSort;

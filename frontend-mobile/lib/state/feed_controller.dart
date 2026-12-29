@@ -1,3 +1,4 @@
+// Bright Ideas — Contrôleur d'état Provider (feed_controller) pour la session mobile.
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -102,18 +103,21 @@ class FeedController extends ChangeNotifier {
     notifyListeners();
   }
 
+  // Méthode setSort : traite cette action ou construit l'interface.
   void setSort(String value) {
     if (value == sort) return;
     sort = value;
     load();
   }
 
+  // Méthode setTimeRange : traite cette action ou construit l'interface.
   void setTimeRange(String value) {
     if (value == timeRange) return;
     timeRange = value;
     load();
   }
 
+  // Méthode setCategory : traite cette action ou construit l'interface.
   void setCategory(String value) {
     if (value == category) return;
     category = value;
@@ -129,6 +133,7 @@ class FeedController extends ChangeNotifier {
   }
 
   @override
+  // Méthode dispose : traite cette action ou construit l'interface.
   void dispose() {
     _debounce?.cancel();
     super.dispose();

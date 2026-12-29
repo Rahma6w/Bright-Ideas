@@ -1,4 +1,6 @@
+// Bright Ideas — Widget Flutter réutilisable (post_actions_bar) de l'interface mobile.
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../config/app_theme.dart';
@@ -28,10 +30,12 @@ class PostActionsBar extends StatefulWidget {
   State<PostActionsBar> createState() => _PostActionsBarState();
 }
 
+// Classe _PostActionsBarState : gère l'affichage ou la logique associée.
 class _PostActionsBarState extends State<PostActionsBar> {
   bool _reacting = false;
   bool _saving = false;
 
+  // Méthode _requireSignIn : traite cette action ou construit l'interface.
   Future<bool> _requireSignIn(String what) async {
     final session = context.read<SessionController>();
     final messenger = ScaffoldMessenger.of(context);
@@ -49,6 +53,7 @@ class _PostActionsBarState extends State<PostActionsBar> {
     return false;
   }
 
+  // Méthode _react : traite cette action ou construit l'interface.
   Future<void> _react(String type) async {
     if (_reacting) return;
     final post = widget.post;
@@ -56,6 +61,12 @@ class _PostActionsBarState extends State<PostActionsBar> {
     final api = context.read<BrightIdeasApi>();
     final messenger = ScaffoldMessenger.of(context);
     if (!await _requireSignIn('react to ideas')) return;
+    SystemSound.play(SystemSoundType.click);
+    if (post.viewerReaction == type) {
+      HapticFeedback.selectionClick();
+    } else {
+      HapticFeedback.lightImpact();
+    }
     if (mounted) setState(() => _reacting = true);
     try {
       final updated = post.viewerReaction == type
@@ -72,6 +83,7 @@ class _PostActionsBarState extends State<PostActionsBar> {
     if (mounted) setState(() => _reacting = false);
   }
 
+  // Méthode _edit : traite cette action ou construit l'interface.
   Future<void> _edit() async {
     final post = widget.post;
     final onChanged = widget.onChanged;
@@ -85,6 +97,7 @@ class _PostActionsBarState extends State<PostActionsBar> {
     }
   }
 
+  // Méthode _gift : traite cette action ou construit l'interface.
   Future<void> _gift() async {
     if (!await _requireSignIn('send gifts')) return;
     if (!mounted) return;
@@ -95,6 +108,7 @@ class _PostActionsBarState extends State<PostActionsBar> {
     if (result?.postGifts != null) onChanged(post.copyWith(gifts: result!.postGifts, boost: result.postBoost));
   }
 
+  // Méthode _toggleSave : traite cette action ou construit l'interface.
   Future<void> _toggleSave() async {
     if (_saving) return;
     final post = widget.post;
@@ -123,6 +137,7 @@ class _PostActionsBarState extends State<PostActionsBar> {
   }
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     final post = widget.post;
     final reactionsOn = post.communityReactionEnabled;
@@ -211,6 +226,7 @@ class _PostActionsBarState extends State<PostActionsBar> {
   }
 }
 
+// Classe _ActionChip : gère l'affichage ou la logique associée.
 class _ActionChip extends StatelessWidget {
   const _ActionChip({
     required this.label,
@@ -235,6 +251,7 @@ class _ActionChip extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     final foreground = active ? color : AppColors.muted;
     return Opacity(
@@ -281,6 +298,7 @@ class _GiftChip extends StatelessWidget {
   final int count;
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return Semantics(
       label: '$count ${giftLabels[giftId] ?? giftId}',

@@ -1,3 +1,4 @@
+// Bright Ideas — Widget Flutter réutilisable (edit_profile_sheet) de l'interface mobile.
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
@@ -23,6 +24,7 @@ Future<void> showEditProfileSheet(BuildContext context, AppUser user) {
   );
 }
 
+// Classe _EditProfile : gère l'affichage ou la logique associée.
 class _EditProfile extends StatefulWidget {
   const _EditProfile({required this.user});
   final AppUser user;
@@ -31,6 +33,7 @@ class _EditProfile extends StatefulWidget {
   State<_EditProfile> createState() => _EditProfileState();
 }
 
+// Classe _EditProfileState : gère l'affichage ou la logique associée.
 class _EditProfileState extends State<_EditProfile> {
   late final _name = TextEditingController(text: widget.user.name);
   late final _bio = TextEditingController(text: widget.user.bio);
@@ -42,6 +45,7 @@ class _EditProfileState extends State<_EditProfile> {
   bool _busy = false;
 
   @override
+  // Méthode dispose : traite cette action ou construit l'interface.
   void dispose() {
     _name.dispose();
     _bio.dispose();
@@ -49,6 +53,7 @@ class _EditProfileState extends State<_EditProfile> {
     super.dispose();
   }
 
+  // Méthode _photo : traite cette action ou construit l'interface.
   Future<void> _photo(ImageSource source) async {
     try {
       final file = await _picker.pickImage(source: source, maxWidth: 800, imageQuality: 85);
@@ -58,6 +63,7 @@ class _EditProfileState extends State<_EditProfile> {
     }
   }
 
+  // Méthode _save : traite cette action ou construit l'interface.
   Future<void> _save() async {
     final api = context.read<BrightIdeasApi>();
     final session = context.read<SessionController>();
@@ -82,6 +88,7 @@ class _EditProfileState extends State<_EditProfile> {
   }
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return SafeArea(
       child: SingleChildScrollView(

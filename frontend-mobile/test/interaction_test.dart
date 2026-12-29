@@ -1,3 +1,4 @@
+// Bright Ideas — Tests Flutter (interaction_test) vérifiant le comportement mobile.
 import 'dart:convert';
 
 import 'package:bright_ideas_mobile/models/post.dart';

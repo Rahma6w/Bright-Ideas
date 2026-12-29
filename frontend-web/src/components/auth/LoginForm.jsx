@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (LoginForm) du domaine auth.
 import { useState } from 'react';
 import { api } from '../../api';
 import { useApp } from '../../context/AppContext';
@@ -6,6 +7,7 @@ import { checkEmail } from '../../utils/validation';
 import Field from '../common/Field';
 import { useTranslation } from 'react-i18next';
 
+// Fonction / Composant LoginForm.
 export default function LoginForm({ notice }) {
   const { t } = useTranslation();
   const { signIn, enterAsGuest, navigate } = useApp();

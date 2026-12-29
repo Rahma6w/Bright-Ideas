@@ -16,6 +16,10 @@ const BADGE_GROUPS = [
 
 const MAX_SHOWN = 3;
 
+/**
+ * Sprint 2 - Page Réputation & Badges : affiche les 4 groupes de badges avec leur barre
+ * de progression et permet d'épingler jusqu'à 3 badges obtenus sur le profil public.
+ */
 function BadgeCard({ badge, onToggleShown }) {
   const { t } = useTranslation();
   const isEarned = badge.earned;
@@ -54,6 +58,7 @@ function BadgeCard({ badge, onToggleShown }) {
   );
 }
 
+// Fonction / Composant BadgeProgress.
 function BadgeProgress() {
   const { t } = useTranslation();
   const { showToast, refreshNotifications } = useApp();
@@ -105,6 +110,7 @@ function BadgeProgress() {
   );
 }
 
+// Fonction / Composant ReputationPage.
 export default function ReputationPage() {
   const { t } = useTranslation();
   const { currentUser, navigate } = useApp();

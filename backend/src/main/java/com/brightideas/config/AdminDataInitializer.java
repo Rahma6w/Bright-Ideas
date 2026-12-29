@@ -1,5 +1,6 @@
 package com.brightideas.config;
 
+/* Bright Ideas — Configuration Spring Boot (AdminDataInitializer) (sécurité, web ou initialisation). */
 import com.brightideas.dto.PasswordValidator;
 import com.brightideas.entity.*;
 import com.brightideas.repository.*;
@@ -21,6 +22,7 @@ import java.util.*;
  * Runs after the demo data (see DevDataInitializer). Samples are created only while their collection is empty.
  */
 @Configuration
+/** Définition de class AdminDataInitializer. */
 public class AdminDataInitializer {
     private static final Logger log = LoggerFactory.getLogger(AdminDataInitializer.class);
     private static final String[] BADGES = {"Community Builder", "Golden Supporter", "Thoughtful Voice"};
@@ -51,6 +53,7 @@ public class AdminDataInitializer {
         };
     }
 
+    /** Méthode createDevAdmin : exécute cette opération métier. */
     private void createDevAdmin(UserRepository users, PasswordEncoder passwordEncoder, String email, String password) {
         if (!new PasswordValidator().isValid(password, null)) {
             throw new IllegalStateException("DEV_ADMIN_PASSWORD needs at least 8 characters, with a letter and a number.");
@@ -95,6 +98,7 @@ public class AdminDataInitializer {
         if (created > 0) log.info("Staff dashboard: {} sample badge requests created.", created);
     }
 
+    /** Méthode seedReports : exécute cette opération métier. */
     private void seedReports(ReportRepository reports, PostRepository posts, CommentRepository comments, List<User> members, User reviewer) {
         List<Post> published = posts.findAll().stream().filter(post -> post.getStatus() == PostStatus.ACTIVE).toList();
         List<Comment> allComments = comments.findAll();

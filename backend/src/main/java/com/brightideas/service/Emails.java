@@ -1,5 +1,6 @@
 package com.brightideas.service;
 
+/* Bright Ideas — Service métier (Emails) implémentant les règles applicatives et validations. */
 import java.util.Locale;
 
 final class Emails {

@@ -1,3 +1,4 @@
+// Bright Ideas — Écran Flutter (idea_form_screen) de l'application mobile Android.
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
@@ -21,6 +22,7 @@ class IdeaFormScreen extends StatefulWidget {
   State<IdeaFormScreen> createState() => _IdeaFormScreenState();
 }
 
+// Classe _IdeaFormScreenState : gère l'affichage ou la logique associée.
 class _IdeaFormScreenState extends State<IdeaFormScreen> {
   final _title = TextEditingController();
   final _description = TextEditingController();
@@ -37,6 +39,7 @@ class _IdeaFormScreenState extends State<IdeaFormScreen> {
   bool get _editing => widget.post != null;
 
   @override
+  // Méthode initState : traite cette action ou construit l'interface.
   void initState() {
     super.initState();
     final post = widget.post;
@@ -51,12 +54,14 @@ class _IdeaFormScreenState extends State<IdeaFormScreen> {
   }
 
   @override
+  // Méthode dispose : traite cette action ou construit l'interface.
   void dispose() {
     _title.dispose();
     _description.dispose();
     super.dispose();
   }
 
+  // Méthode _pick : traite cette action ou construit l'interface.
   Future<void> _pick(Future<XFile?> Function() chooser) async {
     try {
       final file = await chooser();
@@ -66,6 +71,7 @@ class _IdeaFormScreenState extends State<IdeaFormScreen> {
     }
   }
 
+  // Méthode _save : traite cette action ou construit l'interface.
   Future<void> _save(String status) async {
     final session = context.read<SessionController>();
     final api = context.read<BrightIdeasApi>();
@@ -120,6 +126,7 @@ class _IdeaFormScreenState extends State<IdeaFormScreen> {
   }
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppTheme.appBar(title: _editing ? tr('Edit idea') : tr('New idea')),

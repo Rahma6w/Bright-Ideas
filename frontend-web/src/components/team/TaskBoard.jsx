@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (TaskBoard) du domaine team.
 import { ArrowLeft, ArrowRight, Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -17,6 +18,7 @@ export default function TaskBoard({ postId, items, setItems, members, showError 
   const tasks = items.filter((item) => item.kind === 'TASK');
   const nameOf = (userId) => members.find((member) => member.userId === userId)?.name ?? '';
 
+  // Gestionnaire add.
   const add = async (event) => {
     event.preventDefault();
     if (!text.trim()) return;
@@ -28,6 +30,7 @@ export default function TaskBoard({ postId, items, setItems, members, showError 
       showError(problem);
     }
   };
+  // Gestionnaire move.
   const move = async (task, column) => {
     if (task.column === column) return;
     setItems((list) => list.map((item) => (item.itemId === task.itemId ? { ...item, column } : item)));
@@ -38,6 +41,7 @@ export default function TaskBoard({ postId, items, setItems, members, showError 
       showError(problem);
     }
   };
+  // Gestionnaire remove.
   const remove = async (task) => {
     try {
       await api.deleteTeamItem(postId, task.itemId);

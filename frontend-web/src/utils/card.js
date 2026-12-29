@@ -1,5 +1,7 @@
+// Bright Ideas — Utilitaire front-end (card) (formatage, validation, helpers).
 export const digitsOnly = (value) => value.replace(/\D/g, '');
 
+// Fonction / Composant cardBrand.
 export function cardBrand(number) {
   const d = digitsOnly(number);
   if (d.startsWith('4')) return 'Visa';

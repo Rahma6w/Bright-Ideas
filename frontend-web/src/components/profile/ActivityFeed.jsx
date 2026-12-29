@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (ActivityFeed) du domaine profile.
 import { useCallback, useState } from 'react';
 import { api } from '../../api';
 import { useApp } from '../../context/AppContext';
@@ -13,6 +14,7 @@ const TABS = [
   { id: 'supporting', label: 'Supporting', count: 'supportingCount', load: 'getUserSupporting', empty: 'Not supporting any idea yet.' },
 ];
 
+// Fonction / Composant TabContent.
 function TabContent({ tab, userId }) {
   const { t } = useTranslation();
   const { openComments, showToast } = useApp();
@@ -42,6 +44,7 @@ function TabContent({ tab, userId }) {
   );
 }
 
+// Fonction / Composant ActivityFeed.
 export default function ActivityFeed({ profile }) {
   const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState(TABS[0]);

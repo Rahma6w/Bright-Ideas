@@ -1,7 +1,9 @@
+// Bright Ideas — Composant React (WelcomeBanner) du domaine feed.
 import MuralArt from '../common/MuralArt';
 import ShareIdeaButton from '../common/ShareIdeaButton';
 import { useTranslation } from 'react-i18next';
 
+// Fonction / Composant WelcomeBanner.
 export default function WelcomeBanner() {
   const { t } = useTranslation();
   return (

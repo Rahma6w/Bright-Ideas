@@ -1,8 +1,10 @@
+// Bright Ideas — Page React (PlaceholderPage) représentant un écran principal de l'interface Web.
 import EmptyState from '../components/common/EmptyState';
 import { HOME_ROUTE } from '../config/navigation';
 import { useApp } from '../context/AppContext';
 import { useTranslation } from 'react-i18next';
 
+// Fonction / Composant PlaceholderPage.
 export default function PlaceholderPage({ title }) {
   const { t } = useTranslation();
   const { navigate } = useApp();

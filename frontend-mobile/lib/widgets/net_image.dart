@@ -1,3 +1,4 @@
+// Bright Ideas — Widget Flutter réutilisable (net_image) de l'interface mobile.
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -13,6 +14,7 @@ class NetImage extends StatelessWidget {
   final BoxFit fit;
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     final resolved = AppConfig.mediaUrl(url);
     const placeholder = ColoredBox(color: AppColors.tint);

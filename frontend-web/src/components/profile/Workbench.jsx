@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (Workbench) du domaine profile.
 import { useCallback, useState } from 'react';
 import { api, mediaSrc } from '../../api';
 import { useApp } from '../../context/AppContext';
@@ -5,12 +6,14 @@ import { useAsync } from '../../hooks/useAsync';
 import AddProjectModal from './AddProjectModal';
 import { useTranslation } from 'react-i18next';
 
+// Fonction / Composant ProjectList.
 function ProjectList({ userId, isOwner, onChanged }) {
   const { t } = useTranslation();
   const { showToast } = useApp();
   const load = useCallback(() => api.getUserProjects(userId), [userId]);
   const { data: projects, error, isLoading } = useAsync(load);
 
+  // Gestionnaire remove.
   const remove = async (project) => {
     if (!window.confirm(`Remove “${project.title}” from the workbench?`)) return;
     try {
@@ -47,6 +50,7 @@ function ProjectList({ userId, isOwner, onChanged }) {
   );
 }
 
+// Fonction / Composant Workbench.
 export default function Workbench({ userId, isOwner }) {
   const { t } = useTranslation();
   const [isAdding, setIsAdding] = useState(false);

@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (LanguageToggle) du domaine common.
 import { useTranslation } from 'react-i18next';
 import { changeLanguage } from '../../i18n';
 

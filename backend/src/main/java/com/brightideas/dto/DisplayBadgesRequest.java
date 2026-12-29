@@ -1,5 +1,6 @@
 package com.brightideas.dto;
 
+/* Bright Ideas — DTO (DisplayBadgesRequest) définissant le contrat d'échange JSON de l'API REST. */
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import java.util.List;

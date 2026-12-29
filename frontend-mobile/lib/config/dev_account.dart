@@ -1,3 +1,4 @@
+// Bright Ideas — Configuration mobile (dev_account) (thème, URL d'API, traductions).
 /// DEVELOPMENT ONLY: a test member the app signs in as by itself, so you can react, reply and save
 /// without using the sign-in screens. If the account does not exist yet, the app creates it on the first run.
 ///

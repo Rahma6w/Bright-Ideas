@@ -1,3 +1,4 @@
+// Bright Ideas — Hook React personnalisé (useMessageStream) mutualisant la logique d'état ou d'appel API.
 import { useEffect, useRef } from 'react';
 import { openMessageStream } from '../api';
 
@@ -20,6 +21,7 @@ export function useMessageStream(onMessage, enabled = true, onNotification = nul
     const controller = new AbortController();
     let retryTimer;
 
+    // Gestionnaire connect.
     const connect = async () => {
       try {
         const response = await openMessageStream(controller.signal);

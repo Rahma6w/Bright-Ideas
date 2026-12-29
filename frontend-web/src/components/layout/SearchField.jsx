@@ -1,12 +1,15 @@
+// Bright Ideas — Composant React (SearchField) du domaine layout.
 import { X } from 'lucide-react';
 import { HOME_ROUTE } from '../../config/navigation';
 import { useApp } from '../../context/AppContext';
 import { useTranslation } from 'react-i18next';
 
+// Fonction / Composant SearchField.
 export default function SearchField() {
   const { t } = useTranslation();
   const { filters, updateFilters, route, navigate } = useApp();
 
+  // Gestionnaire handleChange.
   const handleChange = (search) => {
     updateFilters({ search });
     if (route !== HOME_ROUTE) navigate(HOME_ROUTE);

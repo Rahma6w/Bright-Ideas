@@ -1,5 +1,6 @@
 package com.brightideas.service;
 
+/* Bright Ideas — Service métier (FeedService) implémentant les règles applicatives et validations. */
 import com.brightideas.credits.GiftBoosts;
 import com.brightideas.dto.FeedPage;
 import com.brightideas.dto.UserSummary;
@@ -14,6 +15,7 @@ import java.util.*;
  * counters onto the post documents and rank inside MongoDB.
  */
 @Service
+/** Définition de class FeedService. */
 public class FeedService {
     private static final int MAX_LIMIT = 50;
     private final PostRepository postRepository;

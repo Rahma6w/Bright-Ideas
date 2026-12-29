@@ -1,5 +1,6 @@
 package com.brightideas.dto;
 
+/* Bright Ideas — DTO (PostResponse) définissant le contrat d'échange JSON de l'API REST. */
 import com.brightideas.entity.*;
 import java.time.Instant;
 import java.util.List;
@@ -11,6 +12,7 @@ public record PostResponse(String postId, String title, String description, Cate
     Instant createdAt, Instant updatedAt, Instant publishedAt, String userId, String authorName,
     UserSummary author, ReactionCounts reactions, long replyCount, ReactionType viewerReaction, boolean saved,
     Map<String, Integer> gifts, long boost) {
+    /** Méthode from : exécute cette opération métier. */
     public static PostResponse from(Post post, UserSummary author, ReactionCounts reactions, long replyCount, ReactionType viewerReaction, boolean saved, Map<String, Integer> gifts, long boost) {
         return new PostResponse(post.getPostId(), post.getTitle(), post.getDescription(), post.getCategory(),
             post.getVisibility(), post.getStatus(), List.copyOf(post.getMediaUrls()), post.isCommunityReactionEnabled(),

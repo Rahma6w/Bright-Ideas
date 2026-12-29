@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (ManageTable) du domaine staff.
 import { Search } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -36,6 +37,7 @@ export default function ManageTable({ title, searchLabel, filters, columns, rowK
 
   useEffect(() => { refresh(); }, [refresh]);
 
+  // Gestionnaire run.
   const run = async (row) => {
     const step = action(row);
     if (!step) return;

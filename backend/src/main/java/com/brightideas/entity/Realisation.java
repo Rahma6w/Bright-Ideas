@@ -1,5 +1,6 @@
 package com.brightideas.entity;
 
+/* Bright Ideas — Entité / Énumération MongoDB (Realisation) modélisant les données persistées. */
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -8,7 +9,9 @@ import java.time.temporal.ChronoUnit;
 
 /** An idea that its author is turning into reality with a team. The team talks in a group conversation. */
 @Document("realisations")
+/** Définition de class Realisation. */
 public class Realisation {
+    /** Définition de enum Status. */
     public enum Status { IN_PROGRESS, REALISED }
 
     @Id private String realisationId;

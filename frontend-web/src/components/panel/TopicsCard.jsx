@@ -1,14 +1,17 @@
+// Bright Ideas — Composant React (TopicsCard) du domaine panel.
 import { HOME_ROUTE } from '../../config/navigation';
 import { useApp } from '../../context/AppContext';
 import { useAsync } from '../../hooks/useAsync';
 import { api } from '../../api';
 import { useTranslation } from 'react-i18next';
 
+// Fonction / Composant TopicsCard.
 export default function TopicsCard() {
   const { t } = useTranslation();
   const { data: topics } = useAsync(api.getTopics);
   const { updateFilters, navigate } = useApp();
 
+  // Gestionnaire openTopic.
   const openTopic = (category) => {
     updateFilters({ category, search: '' });
     navigate(HOME_ROUTE);

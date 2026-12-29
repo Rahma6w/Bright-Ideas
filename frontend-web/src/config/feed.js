@@ -1,3 +1,4 @@
+// Bright Ideas — Configuration front-end (feed) (routes, catégories, constantes).
 export const PAGE_SIZE = 4;
 
 /** Ids match the backend enums FeedSort and TimeRange. Ranking happens on the server. */

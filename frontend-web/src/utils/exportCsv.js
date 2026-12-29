@@ -1,5 +1,7 @@
+// Bright Ideas — Utilitaire front-end (exportCsv) (formatage, validation, helpers).
 import { categoryLabel } from '../config/categories';
 
+// Gestionnaire cell.
 const cell = (value) => {
   let text = String(value ?? '');
   // A leading = + - @ would be run as a formula by spreadsheet programs.
@@ -34,6 +36,7 @@ export function overviewToCsv(overview, rangeLabel) {
   return rows.map((row) => row.map(cell).join(',')).join('\n');
 }
 
+// Fonction / Composant downloadCsv.
 export function downloadCsv(filename, text) {
   const url = URL.createObjectURL(new Blob([`\uFEFF${text}`], { type: 'text/csv;charset=utf-8' }));
   const link = document.createElement('a');

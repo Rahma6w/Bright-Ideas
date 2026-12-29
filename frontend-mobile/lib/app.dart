@@ -1,3 +1,4 @@
+// Bright Ideas — Fichier source (frontend-mobile/lib/app.dart) de l'application Bright Ideas.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -12,6 +13,7 @@ import 'state/session_controller.dart';
 import 'state/settings_controller.dart';
 import 'widgets/dark_filter.dart';
 
+// Classe BrightIdeasApp : gère l'affichage ou la logique associée.
 class BrightIdeasApp extends StatelessWidget {
   const BrightIdeasApp({super.key, required this.api, required this.session, required this.feed, required this.saved, required this.settings, required this.stream});
 
@@ -23,6 +25,7 @@ class BrightIdeasApp extends StatelessWidget {
   final MessageStream stream;
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [

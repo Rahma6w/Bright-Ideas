@@ -1,3 +1,4 @@
+// Bright Ideas — Écran Flutter (post_detail_screen) de l'application mobile Android.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -28,6 +29,7 @@ class PostDetailScreen extends StatefulWidget {
   State<PostDetailScreen> createState() => _PostDetailScreenState();
 }
 
+// Classe _PostDetailScreenState : gère l'affichage ou la logique associée.
 class _PostDetailScreenState extends State<PostDetailScreen> {
   late Post _post = widget.post;
   late final PostSync _sync;
@@ -39,6 +41,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
   String? _error;
 
   @override
+  // Méthode initState : traite cette action ou construit l'interface.
   void initState() {
     super.initState();
     _sync = context.read<PostSync>();
@@ -46,12 +49,14 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
   }
 
   @override
+  // Méthode dispose : traite cette action ou construit l'interface.
   void dispose() {
     _scroll.dispose();
     _reply.dispose();
     super.dispose();
   }
 
+  // Méthode _load : traite cette action ou construit l'interface.
   Future<void> _load() async {
     final api = context.read<BrightIdeasApi>();
     setState(() {
@@ -82,6 +87,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
     _sync.apply(updated);
   }
 
+  // Méthode _sendReply : traite cette action ou construit l'interface.
   Future<void> _sendReply() async {
     final text = _reply.text.trim();
     if (text.isEmpty || _sendingReply) return;
@@ -129,6 +135,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
   }
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     final post = _post;
     final cover = post.coverImage;
@@ -209,6 +216,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
   }
 }
 
+// Classe _ReplyBox : gère l'affichage ou la logique associée.
 class _ReplyBox extends StatelessWidget {
   const _ReplyBox({required this.controller, required this.sending, required this.onSend});
 
@@ -217,6 +225,7 @@ class _ReplyBox extends StatelessWidget {
   final VoidCallback onSend;
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return Container(
       decoration: const BoxDecoration(color: AppColors.surface, border: Border(top: BorderSide(color: AppColors.border))),
@@ -254,11 +263,13 @@ class _ReplyBox extends StatelessWidget {
   }
 }
 
+// Classe _CommentTile : gère l'affichage ou la logique associée.
 class _CommentTile extends StatelessWidget {
   const _CommentTile({required this.comment});
   final Comment comment;
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),

@@ -14,6 +14,10 @@ const REASONS = [
   ['OTHER', 'Something else'],
 ];
 
+/**
+ * Sprint 2 - Modale de signalement réutilisable pour les idées (POST) et les profils (PROFILE).
+ * Valide la longueur des détails (<= 1000 caractères) et affiche la confirmation ou l'erreur serveur.
+ */
 export default function ReportDialog({ targetType, targetId, targetLabel, onClose }) {
   const { t } = useTranslation();
   const { showToast } = useApp();

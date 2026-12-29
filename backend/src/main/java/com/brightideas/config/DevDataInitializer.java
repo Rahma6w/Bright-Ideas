@@ -1,5 +1,6 @@
 package com.brightideas.config;
 
+/* Bright Ideas — Configuration Spring Boot (DevDataInitializer) (sécurité, web ou initialisation). */
 import com.brightideas.dto.PasswordValidator;
 import com.brightideas.entity.*;
 import com.brightideas.repository.*;
@@ -16,6 +17,7 @@ import java.util.*;
 
 /** Demo content for local development. It only runs when the database has no users. */
 @Configuration
+/** Définition de class DevDataInitializer. */
 public class DevDataInitializer {
     private static final Logger log = LoggerFactory.getLogger(DevDataInitializer.class);
 
@@ -35,6 +37,7 @@ public class DevDataInitializer {
         {"jamiepark", "Jamie Park", "420", "jamie-park.svg", "New to the workshop and full of questions."},
     };
 
+    /** Définition de record Idea. */
     private record Idea(String key, int author, Category category, int ageHours, int fires, int ices, String media, String title, String description) { }
 
     private static final List<Idea> IDEAS = List.of(

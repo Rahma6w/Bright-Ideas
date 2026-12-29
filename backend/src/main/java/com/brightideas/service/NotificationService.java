@@ -1,5 +1,6 @@
 package com.brightideas.service;
 
+/* Bright Ideas — Service métier (NotificationService) implémentant les règles applicatives et validations. */
 import com.brightideas.dto.NotificationItem;
 import com.brightideas.entity.Notification;
 import com.brightideas.repository.NotificationRepository;
@@ -14,6 +15,7 @@ import java.util.List;
 
 /** Saves a notification and pushes it live to the member's open tabs. */
 @Service
+/** Définition de class NotificationService. */
 public class NotificationService {
     private final NotificationRepository notifications; private final UserRepository users; private final MessageStream stream; private final MongoTemplate mongo;
 
@@ -33,6 +35,7 @@ public class NotificationService {
         }
     }
 
+    /** Méthode list : exécute cette opération métier. */
     public List<NotificationItem> list(String userId) {
         return notifications.findByUserIdOrderByCreatedAtDesc(userId, PageRequest.of(0, 50)).stream().map(NotificationItem::from).toList();
     }
@@ -42,14 +45,17 @@ public class NotificationService {
     /** Unread notifications of one kind, e.g. BADGE (the counter next to "Reputation & badges"). */
     public long unreadOfType(String userId, String type) { return notifications.countByUserIdAndTypeAndReadFalse(userId, type); }
 
+    /** Méthode markTypeRead : exécute cette opération métier. */
     public void markTypeRead(String userId, String type) {
         mongo.updateMulti(Query.query(Criteria.where("userId").is(userId).and("type").is(type).and("read").is(false)), new Update().set("read", true), Notification.class);
     }
 
+    /** Méthode markAllRead : exécute cette opération métier. */
     public void markAllRead(String userId) {
         mongo.updateMulti(Query.query(Criteria.where("userId").is(userId).and("read").is(false)), new Update().set("read", true), Notification.class);
     }
 
+    /** Méthode markRead : exécute cette opération métier. */
     public void markRead(String userId, String notificationId) {
         mongo.updateFirst(Query.query(Criteria.where("_id").is(notificationId).and("userId").is(userId)), new Update().set("read", true), Notification.class);
     }

@@ -1,3 +1,4 @@
+// Bright Ideas — Configuration front-end (categories) (routes, catégories, constantes).
 import i18n from '../i18n';
 /** Values match the backend enum com.brightideas.entity.Category. */
 export const CATEGORIES = [

@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (PostContent) du domaine post.
 export default function PostContent({ titleId, title, description }) {
   return (
     <div className="idea-content">

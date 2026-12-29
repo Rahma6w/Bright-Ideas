@@ -1,10 +1,12 @@
 package com.brightideas.credits;
 
+/* Bright Ideas — Module Crédits Sparks & Cadeaux (CreditTransactionRepository) (transactions et catalogue). */
 import org.springframework.data.mongodb.repository.MongoRepository;
 import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
 
+/** Définition de interface CreditTransactionRepository. */
 public interface CreditTransactionRepository extends MongoRepository<CreditTransaction, String> {
     /** History of a member: what they bought, sent, and received. */
     List<CreditTransaction> findTop50ByUserIdOrRecipientIdOrderByCreatedAtDesc(String userId, String recipientId);

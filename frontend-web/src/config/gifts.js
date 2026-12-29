@@ -1,3 +1,4 @@
+// Bright Ideas — Configuration front-end (gifts) (routes, catégories, constantes).
 /** One picture per gift (flat artwork in public/assets/gifts). To change a picture, replace the file. */
 export const GIFT_IMAGES = {
   FLICKER: '/assets/gifts/flicker.png',

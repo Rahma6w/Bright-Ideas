@@ -1,3 +1,4 @@
+// Bright Ideas — Page React (AuthPage) représentant un écran principal de l'interface Web.
 import { useState } from 'react';
 import AuthCard from '../components/auth/AuthCard';
 import ForgotPasswordForm from '../components/auth/ForgotPasswordForm';
@@ -26,6 +27,7 @@ export default function AuthPage() {
     );
   }
 
+  // Gestionnaire finishReset.
   const finishReset = (message) => {
     setNotice(message);
     // Old tokens stop working after a password change. This also removes the link's token from the address bar.

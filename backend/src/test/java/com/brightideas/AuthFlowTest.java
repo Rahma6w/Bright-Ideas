@@ -1,5 +1,6 @@
 package com.brightideas;
 
+/* Bright Ideas — Tests unitaires/intégration JUnit (AuthFlowTest). */
 import com.brightideas.repository.PostRepository;
 import com.brightideas.repository.UserRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;

@@ -1,3 +1,4 @@
+// Bright Ideas — Écran Flutter (gift_shop_screen) de l'application mobile Android.
 import 'package:flutter/material.dart';
 import '../config/strings.dart';
 import 'package:provider/provider.dart';
@@ -19,17 +20,20 @@ class GiftShopScreen extends StatefulWidget {
   State<GiftShopScreen> createState() => _GiftShopScreenState();
 }
 
+// Classe _GiftShopScreenState : gère l'affichage ou la logique associée.
 class _GiftShopScreenState extends State<GiftShopScreen> {
   Catalog? _catalog;
   String? _error;
   String? _selected;
 
   @override
+  // Méthode initState : traite cette action ou construit l'interface.
   void initState() {
     super.initState();
     _load();
   }
 
+  // Méthode _load : traite cette action ou construit l'interface.
   Future<void> _load() async {
     final api = context.read<BrightIdeasApi>();
     setState(() => _error = null);
@@ -41,6 +45,7 @@ class _GiftShopScreenState extends State<GiftShopScreen> {
     }
   }
 
+  // Méthode _chooseRecipient : traite cette action ou construit l'interface.
   Future<void> _chooseRecipient(GiftInfo gift) async {
     final username = TextEditingController();
     final note = TextEditingController();
@@ -70,6 +75,7 @@ class _GiftShopScreenState extends State<GiftShopScreen> {
     await _send(gift, recipient, message);
   }
 
+  // Méthode _send : traite cette action ou construit l'interface.
   Future<void> _send(GiftInfo gift, String recipient, String note) async {
     final api = context.read<BrightIdeasApi>();
     final session = context.read<SessionController>();
@@ -90,6 +96,7 @@ class _GiftShopScreenState extends State<GiftShopScreen> {
   }
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     final balance = context.watch<SessionController>().user?.credits ?? 0;
     final catalog = _catalog;

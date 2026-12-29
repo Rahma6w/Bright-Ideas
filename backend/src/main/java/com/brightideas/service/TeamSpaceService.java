@@ -1,5 +1,6 @@
 package com.brightideas.service;
 
+/* Bright Ideas — Service métier (TeamSpaceService) implémentant les règles applicatives et validations. */
 import com.brightideas.dto.*;
 import com.brightideas.entity.Conversation;
 import com.brightideas.entity.Post;
@@ -21,6 +22,7 @@ import java.util.*;
  * Only the idea's author and the members of its team conversation may open it.
  */
 @Service
+/** Définition de class TeamSpaceService. */
 public class TeamSpaceService {
     private static final int MAX_ITEMS = 200;
     private final RealisationRepository realisations; private final ConversationRepository conversations; private final PostRepository posts;
@@ -51,6 +53,7 @@ public class TeamSpaceService {
         return result;
     }
 
+    /** Méthode space : exécute cette opération métier. */
     public TeamSpaceResponse space(String postId, String userId) {
         Realisation team = access(postId, userId);
         Conversation conversation = conversations.findById(team.getConversationId()).orElseThrow(this::notFound);
@@ -65,6 +68,7 @@ public class TeamSpaceService {
             note == null ? "" : note.getContent(), note == null ? null : Times.instant(note.getUpdatedAt()));
     }
 
+    /** Méthode add : exécute cette opération métier. */
     public TeamItemResponse add(String postId, String userId, TeamItemRequest request) {
         access(postId, userId);
         if (request.kind() == null || request.text() == null || request.text().isBlank())
@@ -76,6 +80,7 @@ public class TeamSpaceService {
         return TeamItemResponse.from(items.save(item));
     }
 
+    /** Méthode edit : exécute cette opération métier. */
     public TeamItemResponse edit(String postId, String itemId, String userId, TeamItemRequest request) {
         access(postId, userId);
         TeamItem item = items.findById(itemId).filter(i -> i.getPostId().equals(postId)).orElseThrow(this::notFound);
@@ -85,11 +90,13 @@ public class TeamSpaceService {
         return TeamItemResponse.from(items.save(item));
     }
 
+    /** Méthode delete : exécute cette opération métier. */
     public void delete(String postId, String itemId, String userId) {
         access(postId, userId);
         items.findById(itemId).filter(i -> i.getPostId().equals(postId)).ifPresent(items::delete);
     }
 
+    /** Méthode saveNote : exécute cette opération métier. */
     public void saveNote(String postId, String userId, String content) {
         access(postId, userId);
         TeamNote note = notes.findById(postId).orElseGet(() -> new TeamNote(postId));
@@ -112,6 +119,7 @@ public class TeamSpaceService {
         realisations.delete(team);
     }
 
+    /** Méthode leaderAccess : exécute cette opération métier. */
     private Realisation leaderAccess(String postId, String userId) {
         Realisation team = access(postId, userId);
         if (!team.getOwnerId().equals(userId)) throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Only the team leader can do this.");

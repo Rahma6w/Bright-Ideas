@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (TeamNotes) du domaine team.
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../api';
@@ -16,6 +17,7 @@ export default function TeamNotes({ postId, note, noteUpdatedAt, pause, showErro
   }, [note]);
   useEffect(() => () => clearTimeout(timer.current), []);
 
+  // Gestionnaire save.
   const save = async (text) => {
     setState('saving');
     try {
@@ -28,6 +30,7 @@ export default function TeamNotes({ postId, note, noteUpdatedAt, pause, showErro
       showError(problem);
     }
   };
+  // Gestionnaire change.
   const change = (event) => {
     setValue(event.target.value);
     dirty.current = true;

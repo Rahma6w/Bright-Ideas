@@ -1,3 +1,4 @@
+// Bright Ideas — Écran Flutter (new_chat_screen) de l'application mobile Android.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -19,6 +20,7 @@ class NewChatScreen extends StatefulWidget {
   State<NewChatScreen> createState() => _NewChatScreenState();
 }
 
+// Classe _NewChatScreenState : gère l'affichage ou la logique associée.
 class _NewChatScreenState extends State<NewChatScreen> {
   final _search = TextEditingController();
   final _title = TextEditingController();
@@ -28,18 +30,21 @@ class _NewChatScreenState extends State<NewChatScreen> {
   bool _busy = false;
 
   @override
+  // Méthode initState : traite cette action ou construit l'interface.
   void initState() {
     super.initState();
     _find('');
   }
 
   @override
+  // Méthode dispose : traite cette action ou construit l'interface.
   void dispose() {
     _search.dispose();
     _title.dispose();
     super.dispose();
   }
 
+  // Méthode _find : traite cette action ou construit l'interface.
   Future<void> _find(String text) async {
     try {
       final list = await context.read<BrightIdeasApi>().contacts(text);
@@ -49,6 +54,7 @@ class _NewChatScreenState extends State<NewChatScreen> {
     }
   }
 
+  // Méthode _open : traite cette action ou construit l'interface.
   Future<void> _open(String userId) async {
     final navigator = Navigator.of(context);
     try {
@@ -58,6 +64,7 @@ class _NewChatScreenState extends State<NewChatScreen> {
     }
   }
 
+  // Méthode _createGroup : traite cette action ou construit l'interface.
   Future<void> _createGroup() async {
     final navigator = Navigator.of(context);
     final api = context.read<BrightIdeasApi>();
@@ -79,6 +86,7 @@ class _NewChatScreenState extends State<NewChatScreen> {
   }
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppTheme.appBar(title: widget.teamPostId != null ? tr('Build with a team') : widget.group ? tr('New group') : tr('New message')),
@@ -126,6 +134,7 @@ class _NewChatScreenState extends State<NewChatScreen> {
     );
   }
 
+  // Méthode _toggle : traite cette action ou construit l'interface.
   void _toggle(Map<String, dynamic> person) {
     final id = '${person['userId']}';
     setState(() => _chosen.containsKey(id) ? _chosen.remove(id) : _chosen[id] = person);

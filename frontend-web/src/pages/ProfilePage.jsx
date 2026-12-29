@@ -11,6 +11,10 @@ import { useApp } from '../context/AppContext';
 import { useAsync } from '../hooks/useAsync';
 import { useTranslation } from 'react-i18next';
 
+/**
+ * Sprint 1 - Page Profil : affiche la carte d'identité (ProfileCard), le portfolio (Workbench)
+ * et le fil d'activité (ActivityFeed). Seul le propriétaire voit le bouton d'édition.
+ */
 function Profile({ userId, onChanged }) {
   const { t } = useTranslation();
   const { currentUser } = useApp();
@@ -40,6 +44,7 @@ function Profile({ userId, onChanged }) {
   );
 }
 
+// Fonction / Composant ProfilePage.
 export default function ProfilePage({ userId }) {
   const { t } = useTranslation();
   const { navigate } = useApp();

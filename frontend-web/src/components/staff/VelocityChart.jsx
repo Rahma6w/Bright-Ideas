@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (VelocityChart) du domaine staff.
 import { useLayoutEffect, useRef, useState } from 'react';
 
 const HEIGHT = 250;
@@ -26,6 +27,7 @@ function smoothPath(points) {
   }, '');
 }
 
+// Fonction / Composant VelocityChart.
 export default function VelocityChart({ velocity }) {
   const [active, setActive] = useState(null);
   const { labels } = velocity;

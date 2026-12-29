@@ -1,3 +1,4 @@
+// Bright Ideas — Hook React personnalisé (useFeed) mutualisant la logique d'état ou d'appel API.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from '../api';
 import { PAGE_SIZE } from '../config/feed';

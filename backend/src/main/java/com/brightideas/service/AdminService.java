@@ -1,5 +1,6 @@
 package com.brightideas.service;
 
+/* Bright Ideas — Service métier (AdminService) implémentant les règles applicatives et validations. */
 import com.brightideas.credits.CreditTransaction;
 import com.brightideas.credits.CreditTransactionRepository;
 import com.brightideas.credits.GiftType;
@@ -22,6 +23,7 @@ import java.util.stream.Collectors;
  * The data sets of a community project are small, so the figures are computed in memory from the collections.
  */
 @Service
+/** Définition de class AdminService. */
 public class AdminService {
     private static final int REPORT_SLA_HOURS = 24;
 
@@ -48,6 +50,7 @@ public class AdminService {
 
     // ---------- Overview ----------
 
+    /** Méthode overview : exécute cette opération métier. */
     public AdminOverview overview(String rangeId) {
         DashboardRange range = DashboardRange.parse(rangeId);
         LocalDateTime now = LocalDateTime.now();
@@ -98,14 +101,17 @@ public class AdminService {
         return new AdminOverview.GiftStats(gifts.size(), sparksSpent, byTier, byCategory);
     }
 
+    /** Méthode growth : exécute cette opération métier. */
     private static Integer growth(int now, int before) {
         return before == 0 ? null : (int) Math.round((now - before) * 100.0 / before);
     }
 
+    /** Méthode publishedTime : exécute cette opération métier. */
     private static LocalDateTime publishedTime(Post post) {
         return post.getPublishedAt() != null ? post.getPublishedAt() : post.getCreatedAt();
     }
 
+    /** Méthode inside : exécute cette opération métier. */
     private static boolean inside(LocalDateTime time, LocalDateTime[] window) {
         return time != null && !time.isBefore(window[0]) && time.isBefore(window[1]);
     }
@@ -161,6 +167,7 @@ public class AdminService {
 
     // ---------- Badge approval queue ----------
 
+    /** Méthode badgeQueue : exécute cette opération métier. */
     public BadgeQueue badgeQueue() {
         List<BadgeRequest> all = badgeRequests.findAll().stream()
             .sorted(Comparator.comparing(BadgeRequest::getSubmittedAt, Comparator.nullsLast(Comparator.reverseOrder()))).toList();
@@ -195,6 +202,7 @@ public class AdminService {
         return badgeResponses(List.of(request)).get(0);
     }
 
+    /** Méthode badgeResponses : exécute cette opération métier. */
     private List<BadgeRequestResponse> badgeResponses(List<BadgeRequest> requests) {
         Set<String> ids = new HashSet<>();
         requests.forEach(request -> {
@@ -227,6 +235,7 @@ public class AdminService {
         return new ReportPage(responses.subList(from, to), responses.size(), pageNumber, pageSize);
     }
 
+    /** Méthode decideReport : exécute cette opération métier. */
     public ReportResponse decideReport(String reportId, ReportStatus status, String adminId) {
         Report report = reports.findById(reportId).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Report not found."));
         report.update(status, adminId);
@@ -234,6 +243,7 @@ public class AdminService {
         return reportResponses(List.of(report)).get(0);
     }
 
+    /** Méthode parseStatus : exécute cette opération métier. */
     private static ReportStatus parseStatus(String value) {
         if (value == null || value.isBlank() || value.equalsIgnoreCase("all")) return null;
         try {
@@ -243,6 +253,7 @@ public class AdminService {
         }
     }
 
+    /** Méthode reportResponses : exécute cette opération métier. */
     private List<ReportResponse> reportResponses(List<Report> list) {
         Set<String> postIds = list.stream().filter(report -> report.getTargetType() == ReportTarget.POST).map(Report::getTargetId).collect(Collectors.toSet());
         Set<String> commentIds = list.stream().filter(report -> report.getTargetType() == ReportTarget.COMMENT).map(Report::getTargetId).collect(Collectors.toSet());
@@ -281,10 +292,12 @@ public class AdminService {
         }).toList();
     }
 
+    /** Méthode shortId : exécute cette opération métier. */
     private static String shortId(String id) {
         return id.length() <= 6 ? id : id.substring(id.length() - 6);
     }
 
+    /** Méthode excerpt : exécute cette opération métier. */
     private static String excerpt(String text) {
         return text.length() <= 60 ? text : text.substring(0, 57) + "...";
     }

@@ -1,5 +1,6 @@
 package com.brightideas.entity;
 
+/* Bright Ideas — Entité / Énumération MongoDB (TeamItem) modélisant les données persistées. */
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -9,6 +10,7 @@ import java.util.UUID;
 
 /** One thing on a team's shared space: a sticky note on the whiteboard (STICKY) or a card on the task board (TASK). */
 @Document("team_items")
+/** Définition de class TeamItem. */
 public class TeamItem {
     @Id private String itemId = UUID.randomUUID().toString();
     /** The idea the team is building: the team space is identified by its post. */
@@ -29,6 +31,7 @@ public class TeamItem {
         this.createdBy = createdBy;
     }
 
+    /** Méthode edit : exécute cette opération métier. */
     public void edit(String text, String color, Integer x, Integer y, String column) {
         if (text != null) this.text = text;
         if (color != null) this.color = color;

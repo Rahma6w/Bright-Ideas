@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (KpiCard) du domaine staff.
 import { ChevronRight, TrendingDown, TrendingUp } from 'lucide-react';
 import { formatNumber } from '../../utils/format';
 

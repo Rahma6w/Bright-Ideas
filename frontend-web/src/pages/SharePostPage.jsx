@@ -1,3 +1,4 @@
+// Bright Ideas — Page React (SharePostPage) représentant un écran principal de l'interface Web.
 import { useCallback, useEffect, useState } from 'react';
 import { ArrowUpRight, Paperclip, X } from 'lucide-react';
 import { api } from '../api';
@@ -24,6 +25,7 @@ const BLANK = {
 
 const toForm = (post) => Object.fromEntries(Object.keys(BLANK).map((key) => [key, post[key]]));
 
+// Fonction / Composant PostEditor.
 function PostEditor({ postId }) {
   const { t } = useTranslation();
   const { navigate, showToast, changePost } = useApp();
@@ -55,6 +57,7 @@ function PostEditor({ postId }) {
     );
   }, [postId, loadMine]);
 
+  // Gestionnaire addFiles.
   const addFiles = (event) => {
     const selected = [...event.target.files];
     const allowed = selected.filter((file) => file.size <= sizeLimitFor(file.name) && FILE_PATTERN.test(file.name));
@@ -96,6 +99,7 @@ function PostEditor({ postId }) {
       },
     );
 
+  // Gestionnaire remove.
   const remove = async () => {
     if (!window.confirm('Delete this idea? This cannot be undone.')) return;
     try {
@@ -111,6 +115,7 @@ function PostEditor({ postId }) {
     }
   };
 
+  // Gestionnaire startNew.
   const startNew = () => {
     setSavedPost(null);
     setForm(BLANK);
@@ -118,6 +123,7 @@ function PostEditor({ postId }) {
     navigate(SHARE_ROUTE);
   };
 
+  // Gestionnaire open.
   const open = (post) => {
     setSavedPost(post);
     setForm(toForm(post));
@@ -227,6 +233,7 @@ function PostEditor({ postId }) {
   );
 }
 
+// Fonction / Composant SharePostPage.
 export default function SharePostPage() {
   const { t } = useTranslation();
   const { currentUser, param, navigate } = useApp();

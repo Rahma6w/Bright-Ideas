@@ -1,3 +1,4 @@
+// Bright Ideas — Modèle Dart (user) reflétant les objets JSON de l'API.
 import 'json.dart';
 
 /// Mirrors the Java record UserSummary: what other people see next to an idea or a reply.

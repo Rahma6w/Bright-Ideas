@@ -1,3 +1,4 @@
+// Bright Ideas — Widget Flutter réutilisable (card_payment_dialog) de l'interface mobile.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -14,6 +15,7 @@ Future<bool> showCardPaymentDialog(BuildContext context, PackInfo pack) async {
   return paid ?? false;
 }
 
+// Classe _CardDialog : gère l'affichage ou la logique associée.
 class _CardDialog extends StatefulWidget {
   const _CardDialog({required this.pack});
   final PackInfo pack;
@@ -22,6 +24,7 @@ class _CardDialog extends StatefulWidget {
   State<_CardDialog> createState() => _CardDialogState();
 }
 
+// Classe _CardDialogState : gère l'affichage ou la logique associée.
 class _CardDialogState extends State<_CardDialog> {
   final _number = TextEditingController();
   final _expiry = TextEditingController();
@@ -30,6 +33,7 @@ class _CardDialogState extends State<_CardDialog> {
   Map<String, String> _errors = const {};
 
   @override
+  // Méthode dispose : traite cette action ou construit l'interface.
   void dispose() {
     _number.dispose();
     _expiry.dispose();
@@ -38,6 +42,7 @@ class _CardDialogState extends State<_CardDialog> {
     super.dispose();
   }
 
+  // Méthode _pay : traite cette action ou construit l'interface.
   void _pay() {
     final errors = validateCard(number: _number.text, expiry: _expiry.text, cvv: _cvv.text, name: _name.text);
     if (errors.isEmpty) {
@@ -71,6 +76,7 @@ class _CardDialogState extends State<_CardDialog> {
   }
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     final brand = cardBrand(_number.text);
     return AlertDialog(

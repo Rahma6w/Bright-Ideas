@@ -19,12 +19,20 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.*;
 
+/**
+ * Sprint 2 - Service de calcul et d'attribution des 13 badges répartis en 4 catégories.
+ * Évalue 9 métriques en temps réel et limite l'épinglage à 3 badges sur le profil public.
+ */
 @Service
+/** Définition de class BadgeService. */
 public class BadgeService {
+    /** Définition de enum Metric. */
     private enum Metric { PUBLIC_IDEAS, FIRES_RECEIVED, COMMENTS, WELCOME_COMMENTS, FIRE_REACTIONS, SUPPORTED_IDEAS, PROFILE_COMPLETE, GIFTS_SENT, GIFTS_RECEIVED }
+    /** Définition de enum Category. */
     private enum Category { IDEAS_SHARED, SUPPORT_GIVEN, GETTING_STARTED, GIFTS }
     private static final List<TransactionType> GIFT_TYPES = List.of(TransactionType.GIFT_POST, TransactionType.GIFT_MEMBER);
     private static final int MAX_DISPLAYED = 3;
+    /** Définition de record Definition. */
     private record Definition(String id, String name, String description, Category category, Metric metric, int target) {}
 
     private static final List<Definition> BADGES = List.of(
@@ -70,6 +78,7 @@ public class BadgeService {
         this.transactions = transactions;
     }
 
+    /** Retourne la progression actuelle de chaque badge pour l'utilisateur connecté. */
     public List<BadgeProgressResponse> getProgress(String userId) {
         return calculateProgress(userId, userService.getActiveUser(userId));
     }
@@ -89,12 +98,14 @@ public class BadgeService {
         return calculateProgress(userId, user);
     }
 
+    /** Méthode refresh : exécute cette opération métier. */
     public void refresh(String userId) {
         userRepository.findById(userId)
             .filter(user -> user.getStatus() == AccountStatus.ACTIVE)
             .ifPresent(user -> calculateProgress(userId, user));
     }
 
+    /** Méthode calculateProgress : exécute cette opération métier. */
     private List<BadgeProgressResponse> calculateProgress(String userId, User user) {
         Map<Metric, Long> progress = progressFor(userId, user);
         Set<String> earnedNames = new HashSet<>(user.getBadges());
@@ -129,6 +140,7 @@ public class BadgeService {
         }).toList();
     }
 
+    /** Méthode progressFor : exécute cette opération métier. */
     private Map<Metric, Long> progressFor(String userId, User user) {
         long publicIdeas = postRepository.countByUserIdAndStatusAndVisibility(userId, PostStatus.ACTIVE, Visibility.PUBLIC);
         long comments = commentRepository.countByUserId(userId);

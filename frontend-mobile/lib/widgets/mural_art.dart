@@ -1,3 +1,4 @@
+// Bright Ideas — Widget Flutter réutilisable (mural_art) de l'interface mobile.
 import 'package:flutter/material.dart';
 import 'dark_filter.dart';
 // Decorative blob, squiggle and sparkles (same drawing as the web version, 350 x 245 units).
@@ -20,6 +21,7 @@ class MuralArt extends StatelessWidget {
   final double opacity;
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return IgnorePointer(
       child: Opacity(
@@ -42,6 +44,7 @@ class MuralHeader extends StatelessWidget {
   final double artWidth;
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(18),
@@ -72,6 +75,7 @@ class MuralHeader extends StatelessWidget {
   }
 }
 
+// Classe _MuralPainter : gère l'affichage ou la logique associée.
 class _MuralPainter extends CustomPainter {
   _MuralPainter(this.pink, this.lavender, this.gold, this.line, this.spark);
 
@@ -82,6 +86,7 @@ class _MuralPainter extends CustomPainter {
   final Color spark;
 
   @override
+  // Méthode paint : traite cette action ou construit l'interface.
   void paint(Canvas canvas, Size size) {
     canvas.scale(size.width / 350, size.height / 245);
     final fill = Paint()..style = PaintingStyle.fill;

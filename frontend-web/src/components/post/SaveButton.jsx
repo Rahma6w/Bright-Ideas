@@ -1,7 +1,9 @@
+// Bright Ideas — Composant React (SaveButton) du domaine post.
 import { Star } from 'lucide-react';
 import { useSavePost } from '../../hooks/usePost';
 import { useTranslation } from 'react-i18next';
 
+// Fonction / Composant SaveButton.
 export default function SaveButton({ post }) {
   const { t } = useTranslation();
   const { isSaved, toggleSave } = useSavePost(post);

@@ -1,3 +1,4 @@
+// Bright Ideas — Widget Flutter réutilisable (my_ideas_section) de l'interface mobile.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -19,16 +20,19 @@ class MyIdeasSection extends StatefulWidget {
   State<MyIdeasSection> createState() => _MyIdeasSectionState();
 }
 
+// Classe _MyIdeasSectionState : gère l'affichage ou la logique associée.
 class _MyIdeasSectionState extends State<MyIdeasSection> {
   List<Post>? _posts;
   String? _error;
 
   @override
+  // Méthode initState : traite cette action ou construit l'interface.
   void initState() {
     super.initState();
     _load();
   }
 
+  // Méthode _load : traite cette action ou construit l'interface.
   Future<void> _load() async {
     try {
       final list = await context.read<BrightIdeasApi>().myPosts();
@@ -41,6 +45,7 @@ class _MyIdeasSectionState extends State<MyIdeasSection> {
     }
   }
 
+  // Méthode _edit : traite cette action ou construit l'interface.
   Future<void> _edit(Post post) async {
     final changed = await Navigator.of(context).push<bool>(MaterialPageRoute<bool>(builder: (_) => IdeaFormScreen(post: post)));
     if (changed == true) _load();
@@ -87,6 +92,7 @@ class _MyIdeasSectionState extends State<MyIdeasSection> {
     }
   }
 
+  // Méthode _delete : traite cette action ou construit l'interface.
   Future<void> _delete(Post post) async {
     final api = context.read<BrightIdeasApi>();
     final sure = await showDialog<bool>(
@@ -109,6 +115,7 @@ class _MyIdeasSectionState extends State<MyIdeasSection> {
     }
   }
 
+  // Méthode _status : traite cette action ou construit l'interface.
   String _status(Post post) {
     if (post.status == 'DRAFT') return tr('Draft');
     if (post.status == 'HIDDEN') return tr('Hidden by staff');
@@ -116,6 +123,7 @@ class _MyIdeasSectionState extends State<MyIdeasSection> {
   }
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     final posts = _posts;
     return Column(

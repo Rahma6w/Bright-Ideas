@@ -1,9 +1,11 @@
+// Bright Ideas — Composant React (PostMenu) du domaine post.
 import { useTranslation } from 'react-i18next';
 import { useRef, useState } from 'react';
 import { Flag, MoreVertical } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import ReportDialog from './ReportDialog';
 
+// Fonction / Composant PostMenu.
 export default function PostMenu({ post }) {
   const { t } = useTranslation();
   const { currentUser, requireSignIn } = useApp();
@@ -12,6 +14,7 @@ export default function PostMenu({ post }) {
 
   if (currentUser?.userId === post.userId) return null;
 
+  // Gestionnaire reportPost.
   const reportPost = () => {
     if (!requireSignIn('report an idea')) return;
     if (menuRef.current) menuRef.current.open = false;

@@ -1,13 +1,16 @@
+// Bright Ideas — Widget Flutter réutilisable (category_badge) de l'interface mobile.
 import 'package:flutter/material.dart';
 
 import '../config/app_theme.dart';
 import '../config/categories.dart';
 
+// Classe CategoryBadge : gère l'affichage ou la logique associée.
 class CategoryBadge extends StatelessWidget {
   const CategoryBadge(this.category, {super.key});
   final String category;
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),

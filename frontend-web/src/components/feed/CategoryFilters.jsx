@@ -1,6 +1,8 @@
+// Bright Ideas — Composant React (CategoryFilters) du domaine feed.
 import { CATEGORY_FILTERS } from '../../config/categories';
 import { useTranslation } from 'react-i18next';
 
+// Fonction / Composant CategoryFilters.
 export default function CategoryFilters({ selected, onSelect }) {
   const { t } = useTranslation();
   return (

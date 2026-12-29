@@ -1,9 +1,11 @@
+// Bright Ideas — Widget Flutter réutilisable (avatar) de l'interface mobile.
 import 'package:flutter/material.dart';
 
 import '../config/app_theme.dart';
 import '../utils/format.dart';
 import 'net_image.dart';
 
+// Classe Avatar : gère l'affichage ou la logique associée.
 class Avatar extends StatelessWidget {
   const Avatar({super.key, required this.name, this.url, this.size = 32});
 
@@ -12,6 +14,7 @@ class Avatar extends StatelessWidget {
   final double size;
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     final address = url;
     return ClipOval(

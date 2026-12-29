@@ -1,3 +1,4 @@
+// Bright Ideas — Widget Flutter réutilisable (notification_bell) de l'interface mobile.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -17,12 +18,14 @@ class NotificationBell extends StatefulWidget {
   State<NotificationBell> createState() => _NotificationBellState();
 }
 
+// Classe _NotificationBellState : gère l'affichage ou la logique associée.
 class _NotificationBellState extends State<NotificationBell> {
   int _unread = 0;
   StreamSubscription<Map<String, dynamic>>? _subscription;
   Timer? _timer;
 
   @override
+  // Méthode initState : traite cette action ou construit l'interface.
   void initState() {
     super.initState();
     _refresh();
@@ -35,6 +38,7 @@ class _NotificationBellState extends State<NotificationBell> {
     });
   }
 
+  // Méthode _refresh : traite cette action ou construit l'interface.
   Future<void> _refresh() async {
     if (context.read<SessionController>().user == null) return;
     try {
@@ -44,6 +48,7 @@ class _NotificationBellState extends State<NotificationBell> {
   }
 
   @override
+  // Méthode dispose : traite cette action ou construit l'interface.
   void dispose() {
     _subscription?.cancel();
     _timer?.cancel();
@@ -51,6 +56,7 @@ class _NotificationBellState extends State<NotificationBell> {
   }
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return IconButton(
       tooltip: 'Notifications',

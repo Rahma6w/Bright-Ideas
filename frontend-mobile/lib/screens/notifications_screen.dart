@@ -1,3 +1,4 @@
+// Bright Ideas — Écran Flutter (notifications_screen) de l'application mobile Android.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -20,6 +21,7 @@ class NotificationsScreen extends StatefulWidget {
   State<NotificationsScreen> createState() => _NotificationsScreenState();
 }
 
+// Classe _NotificationsScreenState : gère l'affichage ou la logique associée.
 class _NotificationsScreenState extends State<NotificationsScreen> {
   List<Map<String, dynamic>>? _items;
   String? _error;
@@ -28,6 +30,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   static const _icons = {'LIKE': '🔥', 'COMMENT': '💬', 'GIFT': '🎁', 'TEAM': '🤝', 'BADGE': '🏅', 'MODERATION': '🛡️'};
 
   @override
+  // Méthode initState : traite cette action ou construit l'interface.
   void initState() {
     super.initState();
     _load();
@@ -37,11 +40,13 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   }
 
   @override
+  // Méthode dispose : traite cette action ou construit l'interface.
   void dispose() {
     _subscription?.cancel();
     super.dispose();
   }
 
+  // Méthode _load : traite cette action ou construit l'interface.
   Future<void> _load() async {
     final api = context.read<BrightIdeasApi>();
     if (!await context.read<SessionController>().ensureSignedIn()) {
@@ -59,11 +64,13 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     }
   }
 
+  // Méthode _readAll : traite cette action ou construit l'interface.
   Future<void> _readAll() async {
     await context.read<BrightIdeasApi>().markAllNotificationsRead();
     _load();
   }
 
+  // Méthode _readOne : traite cette action ou construit l'interface.
   Future<void> _readOne(Map<String, dynamic> item) async {
     if (item['read'] == true) return;
     await context.read<BrightIdeasApi>().markNotificationRead('${item['notificationId']}');
@@ -71,6 +78,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   }
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     final items = _items;
     return Scaffold(

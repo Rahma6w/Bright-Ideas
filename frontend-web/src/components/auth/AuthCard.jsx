@@ -1,6 +1,8 @@
+// Bright Ideas — Composant React (AuthCard) du domaine auth.
 import { useApp } from '../../context/AppContext';
 import { useTranslation } from 'react-i18next';
 
+// Fonction / Composant AuthCard.
 export default function AuthCard({ children }) {
   const { t } = useTranslation();
   const { route, navigate } = useApp();

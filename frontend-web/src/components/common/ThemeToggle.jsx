@@ -1,9 +1,11 @@
+// Bright Ideas — Composant React (ThemeToggle) du domaine common.
 import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
 
 const KEY = 'theme';
 
+// Fonction / Composant initialTheme.
 function initialTheme() {
   try {
     const saved = localStorage.getItem(KEY);
@@ -12,6 +14,7 @@ function initialTheme() {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
+// Fonction / Composant ThemeToggle.
 export default function ThemeToggle() {
   const { t } = useTranslation();
   const [theme, setTheme] = useState(initialTheme);

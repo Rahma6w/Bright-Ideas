@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (FeedPagination) du domaine feed.
 import LoadingSpinner from '../common/LoadingSpinner';
 import { useTranslation } from 'react-i18next';
 

@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (AnimatedCount) du domaine common.
 import { formatNumber } from '../../utils/format';
 
 /** The changing key restarts the CSS animation whenever the number changes. */

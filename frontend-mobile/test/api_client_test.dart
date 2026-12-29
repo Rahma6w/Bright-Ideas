@@ -1,3 +1,4 @@
+// Bright Ideas — Tests Flutter (api_client_test) vérifiant le comportement mobile.
 import 'dart:convert';
 
 import 'package:bright_ideas_mobile/services/api_client.dart';

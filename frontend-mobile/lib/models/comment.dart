@@ -1,3 +1,4 @@
+// Bright Ideas — Modèle Dart (comment) reflétant les objets JSON de l'API.
 import 'json.dart';
 import 'user.dart';
 

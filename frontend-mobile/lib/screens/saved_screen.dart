@@ -1,3 +1,4 @@
+// Bright Ideas — Écran Flutter (saved_screen) de l'application mobile Android.
 import 'package:flutter/material.dart';
 import '../config/strings.dart';
 import 'package:provider/provider.dart';
@@ -15,6 +16,7 @@ class SavedScreen extends StatelessWidget {
   const SavedScreen({super.key});
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     final saved = context.watch<SavedController>();
     final session = context.watch<SessionController>();

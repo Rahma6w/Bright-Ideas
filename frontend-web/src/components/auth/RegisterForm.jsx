@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (RegisterForm) du domaine auth.
 import { useState } from 'react';
 import { api } from '../../api';
 import { useApp } from '../../context/AppContext';
@@ -6,6 +7,7 @@ import { checkEmail, checkName, checkPassword, checkUsername } from '../../utils
 import Field from '../common/Field';
 import { useTranslation } from 'react-i18next';
 
+// Fonction / Composant RegisterForm.
 export default function RegisterForm() {
   const { t } = useTranslation();
   const { signIn, showToast } = useApp();

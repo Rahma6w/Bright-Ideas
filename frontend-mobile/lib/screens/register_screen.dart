@@ -1,3 +1,4 @@
+// Bright Ideas — Écran Flutter (register_screen) de l'application mobile Android.
 import 'package:flutter/material.dart';
 import '../config/strings.dart';
 import 'package:provider/provider.dart';
@@ -8,6 +9,7 @@ import '../state/session_controller.dart';
 import '../widgets/auth_form_bits.dart';
 import 'login_screen.dart';
 
+// Classe RegisterScreen : gère l'affichage ou la logique associée.
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
 
@@ -15,6 +17,7 @@ class RegisterScreen extends StatefulWidget {
   State<RegisterScreen> createState() => _RegisterScreenState();
 }
 
+// Classe _RegisterScreenState : gère l'affichage ou la logique associée.
 class _RegisterScreenState extends State<RegisterScreen> {
   final _name = TextEditingController();
   final _username = TextEditingController();
@@ -26,6 +29,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   Map<String, String> _errors = const {};
 
   @override
+  // Méthode dispose : traite cette action ou construit l'interface.
   void dispose() {
     _name.dispose();
     _username.dispose();
@@ -34,6 +38,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     super.dispose();
   }
 
+  // Méthode _submit : traite cette action ou construit l'interface.
   Future<void> _submit() async {
     if (_sending) return;
     final session = context.read<SessionController>();
@@ -63,6 +68,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppTheme.appBar(),

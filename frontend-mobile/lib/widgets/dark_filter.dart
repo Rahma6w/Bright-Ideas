@@ -1,3 +1,4 @@
+// Bright Ideas — Widget Flutter réutilisable (dark_filter) de l'interface mobile.
 import 'package:flutter/material.dart';
 
 /// Dark mode without touching every colour in the app: the whole screen is inverted, then the hues are turned
@@ -31,6 +32,7 @@ class DarkFilter extends StatelessWidget {
   final Widget child;
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return ColorFiltered(colorFilter: ColorFilter.matrix(enabled ? _darkMatrix : _identity), child: child);
   }
@@ -43,6 +45,7 @@ class ReInvert extends StatelessWidget {
   final Widget child;
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     if (!DarkMode.on) return child;
     return ColorFiltered(colorFilter: const ColorFilter.matrix(_darkMatrix), child: child);

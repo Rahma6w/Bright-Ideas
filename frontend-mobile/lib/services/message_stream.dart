@@ -1,3 +1,4 @@
+// Bright Ideas — Service réseau Flutter (message_stream) communiquant avec l'API REST.
 import 'dart:async';
 import 'dart:convert';
 
@@ -29,6 +30,7 @@ class MessageStream {
   /// Call after signing out.
   void stop() => _running = false;
 
+  // Méthode _loop : traite cette action ou construit l'interface.
   Future<void> _loop() async {
     while (_running) {
       try {

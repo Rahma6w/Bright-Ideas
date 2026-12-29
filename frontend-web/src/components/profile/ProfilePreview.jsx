@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (ProfilePreview) du domaine profile.
 import { useCallback, useRef } from 'react';
 import { Flag, X } from 'lucide-react';
 import { useState } from 'react';
@@ -13,6 +14,7 @@ import Avatar from '../common/Avatar';
 import LoadingSpinner from '../common/LoadingSpinner';
 import { useTranslation } from 'react-i18next';
 
+// Fonction / Composant ProfileDialog.
 function ProfileDialog({ userId, onClose }) {
   const { t } = useTranslation();
   const { currentUser, updateFilters, navigate, closeComments, requireSignIn } = useApp();
@@ -22,6 +24,7 @@ function ProfileDialog({ userId, onClose }) {
   const load = useCallback(() => api.getProfile(userId), [userId]);
   const { data: user, error } = useAsync(load);
 
+  // Gestionnaire leaveTo.
   const leaveTo = (route) => {
     closeComments();
     onClose();
@@ -29,6 +32,7 @@ function ProfileDialog({ userId, onClose }) {
     window.scrollTo(0, 0);
   };
 
+  // Gestionnaire showIdeas.
   const showIdeas = () => {
     updateFilters({ search: user.name, category: ALL_CATEGORIES, timeRange: 'ALL' });
     leaveTo(HOME_ROUTE);
@@ -84,6 +88,7 @@ function ProfileDialog({ userId, onClose }) {
   );
 }
 
+// Fonction / Composant ProfilePreview.
 export default function ProfilePreview() {
   const { profileUserId, closeProfile } = useApp();
   if (!profileUserId) return null;

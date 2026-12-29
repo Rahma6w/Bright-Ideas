@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (PostMedia) du domaine post.
 import { Paperclip } from 'lucide-react';
 import { mediaSrc } from '../../api';
 import { useTranslation } from 'react-i18next';

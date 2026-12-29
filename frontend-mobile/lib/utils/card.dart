@@ -1,3 +1,4 @@
+// Bright Ideas — Utilitaire Dart (card) pour le formatage et les validations.
 import 'package:flutter/services.dart';
 
 String digitsOnly(String value) => value.replaceAll(RegExp(r'\D'), '');

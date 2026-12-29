@@ -1,5 +1,6 @@
 package com.brightideas.service;
 
+/* Bright Ideas — Service métier (PostAssembler) implémentant les règles applicatives et validations. */
 import com.brightideas.credits.GiftBoosts;
 import com.brightideas.dto.PostResponse;
 import com.brightideas.dto.ReactionCounts;
@@ -12,6 +13,7 @@ import java.util.*;
 
 /** Turns posts into API responses with a fixed number of database queries per page. */
 @Component
+/** Définition de class PostAssembler. */
 public class PostAssembler {
     private final UserService userService;
     private final PostStats postStats;
@@ -23,6 +25,7 @@ public class PostAssembler {
 
     public PostResponse toResponse(Post post, String viewerId) { return toResponses(List.of(post), viewerId).get(0); }
 
+    /** Méthode toResponses : exécute cette opération métier. */
     public List<PostResponse> toResponses(List<Post> posts, String viewerId) {
         if (posts.isEmpty()) return List.of();
         List<String> postIds = posts.stream().map(Post::getPostId).toList();

@@ -1,5 +1,6 @@
 package com.brightideas.service;
 
+/* Bright Ideas — Service métier (AdminActionLog) implémentant les règles applicatives et validations. */
 import com.brightideas.dto.AdminActionRow;
 import com.brightideas.dto.AdminPage;
 import com.brightideas.entity.AdminAction;
@@ -18,6 +19,7 @@ import java.util.Map;
 
 /** The staff history: every moderation action is written here, and the dashboard reads it back. */
 @Service
+/** Définition de class AdminActionLog. */
 public class AdminActionLog {
     private final AdminActionRepository actions; private final UserRepository users; private final MongoTemplate mongo;
 
@@ -25,6 +27,7 @@ public class AdminActionLog {
         this.actions = actions; this.users = users; this.mongo = mongo;
     }
 
+    /** Méthode record : exécute cette opération métier. */
     public void record(String adminId, AdminAction.Type type, String targetType, String targetId, String summary) {
         actions.save(new AdminAction(adminId, type, targetType, targetId, summary));
     }

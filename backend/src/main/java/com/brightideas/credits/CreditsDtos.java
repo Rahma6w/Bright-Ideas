@@ -1,5 +1,6 @@
 package com.brightideas.credits;
 
+/* Bright Ideas — Module Crédits Sparks & Cadeaux (CreditsDtos) (transactions et catalogue). */
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -20,7 +21,9 @@ public final class CreditsDtos {
 
     // ----- responses -----
     public record PackInfo(String id, int sparks, int priceMillimes, String tagline) { }
+    /** Définition de record GiftInfo. */
     public record GiftInfo(String id, String name, int price, int boostPoints) { }
+    /** Définition de record CatalogResponse. */
     public record CatalogResponse(List<PackInfo> packs, List<GiftInfo> gifts) { }
 
     /**
@@ -28,6 +31,7 @@ public final class CreditsDtos {
      * target: "POST" for a gift to an idea, "MEMBER" for a gift to a profile, null for purchases.
      */
     public record TransactionResponse(String id, String kind, int amount, String description, String gift, String target, String postId, Instant createdAt) { }
+    /** Définition de record SummaryResponse. */
     public record SummaryResponse(int balance, int freeGiftsLeftToday, List<TransactionResponse> history) { }
     /** postGifts / postBoost: the idea's new totals (null for a gift sent to a member). */
     public record GiftResponse(int balance, int boostPoints, TransactionResponse transaction, Map<String, Integer> postGifts, Long postBoost) { }

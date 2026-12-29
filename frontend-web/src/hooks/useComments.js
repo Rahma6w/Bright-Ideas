@@ -1,3 +1,4 @@
+// Bright Ideas — Hook React personnalisé (useComments) mutualisant la logique d'état ou d'appel API.
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '../api';
 import { useApp } from '../context/AppContext';

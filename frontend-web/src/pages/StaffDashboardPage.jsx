@@ -1,3 +1,4 @@
+// Bright Ideas — Page React (StaffDashboardPage) représentant un écran principal de l'interface Web.
 import { ArrowLeft, Download, History } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '../api';
@@ -29,6 +30,7 @@ const SECTIONS = {
   history: { title: 'Staff history', Content: HistoryTable },
 };
 
+// Fonction / Composant StaffSection.
 function StaffSection({ title, Content }) {
   const { t } = useTranslation();
   const [problem, setProblem] = useState('');
@@ -50,6 +52,7 @@ function StaffSection({ title, Content }) {
   );
 }
 
+// Fonction / Composant StaffOverview.
 function StaffOverview() {
   const { t } = useTranslation();
   const [range, setRange] = useState('30d');
@@ -65,6 +68,7 @@ function StaffOverview() {
   ), [range]);
   useEffect(() => { loadOverview(); }, [loadOverview]);
 
+  // Gestionnaire exportCsv.
   const exportCsv = () => {
     if (!overview) return;
     const label = RANGES.find(({ id }) => id === range).label;
@@ -144,6 +148,7 @@ function StaffOverview() {
   );
 }
 
+// Fonction / Composant StaffDashboardPage.
 export default function StaffDashboardPage() {
   const { t } = useTranslation();
   const { currentUser, navigate, param, query } = useApp();

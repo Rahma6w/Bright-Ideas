@@ -1,3 +1,4 @@
+// Bright Ideas — Configuration front-end (navigation) (routes, catégories, constantes).
 import {
   Award,
   Bell,

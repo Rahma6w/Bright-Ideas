@@ -1,8 +1,10 @@
+// Bright Ideas — Composant React (Modal) du domaine common.
 import { useRef } from 'react';
 import { X } from 'lucide-react';
 import { useDialog } from '../../hooks/useDialog';
 import { useTranslation } from 'react-i18next';
 
+// Fonction / Composant Modal.
 export default function Modal({ title, onClose, children }) {
   const { t } = useTranslation();
   const ref = useRef(null);

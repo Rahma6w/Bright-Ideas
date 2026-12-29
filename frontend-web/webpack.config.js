@@ -1,3 +1,4 @@
+// Bright Ideas — Configuration Webpack 5 (compilation React/Babel, CSS, assets et injection d'API_URL).
 const path = require('path');
 const webpack = require('webpack');
 const HtmlWebpackPlugin = require('html-webpack-plugin');

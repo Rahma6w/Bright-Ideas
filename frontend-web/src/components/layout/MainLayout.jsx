@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (MainLayout) du domaine layout.
 import { useCallback, useEffect, useState } from 'react';
 import { STAFF_ROUTE } from '../../config/navigation';
 import { useApp } from '../../context/AppContext';
@@ -9,6 +10,7 @@ import Sidebar from './Sidebar';
 // Keep in sync with the sidebar breakpoint in styles/layout.css.
 const COMPACT_QUERY = '(max-width: 1023px)';
 
+// Fonction / Composant MainLayout.
 export default function MainLayout({ children }) {
   const { route } = useApp();
   const isStaffPage = route === STAFF_ROUTE;

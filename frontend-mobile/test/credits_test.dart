@@ -1,3 +1,4 @@
+// Bright Ideas — Tests Flutter (credits_test) vérifiant le comportement mobile.
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:bright_ideas_mobile/models/credits.dart';

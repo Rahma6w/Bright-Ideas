@@ -1,5 +1,6 @@
 package com.brightideas.entity;
 
+/* Bright Ideas — Entité / Énumération MongoDB (Reaction) modélisant les données persistées. */
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -7,6 +8,7 @@ import java.time.LocalDateTime;
 
 /** At most one reaction per user and idea: the id is built from both. */
 @Document("reactions")
+/** Définition de class Reaction. */
 public class Reaction {
     @Id
     private String reactionId;

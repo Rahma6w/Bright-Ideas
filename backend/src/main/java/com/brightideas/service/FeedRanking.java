@@ -1,5 +1,6 @@
 package com.brightideas.service;
 
+/* Bright Ideas — Service métier (FeedRanking) implémentant les règles applicatives et validations. */
 import java.text.Normalizer;
 import java.time.Duration;
 import java.time.LocalDateTime;
@@ -16,6 +17,7 @@ import java.util.*;
 public final class FeedRanking {
     private FeedRanking() {}
 
+    /** Définition de record Candidate. */
     public record Candidate(String postId, LocalDateTime publishedAt, String searchText, long fire, long ice, long replies, long boost) {
         /** Without gifts. */
         public Candidate(String postId, LocalDateTime publishedAt, String searchText, long fire, long ice, long replies) {
@@ -29,6 +31,7 @@ public final class FeedRanking {
         return c.engagement() / Math.pow(ageHours + 2, 1.5);
     }
 
+    /** Méthode rank : exécute cette opération métier. */
     public static List<Candidate> rank(List<Candidate> candidates, FeedSort sort, TimeRange timeRange, String search, LocalDateTime now) {
         List<String> words = Arrays.stream(normalize(search == null ? "" : search).split("\\s+")).filter(word -> !word.isEmpty()).toList();
         Comparator<Candidate> newest = Comparator.comparing(Candidate::publishedAt).reversed();

@@ -1,5 +1,6 @@
 package com.brightideas.service;
 
+/* Bright Ideas — Service métier (MessageStream) implémentant les règles applicatives et validations. */
 import com.brightideas.dto.MessageItem;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
@@ -15,6 +16,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
  * message is pushed to the members of its conversation straight away (no waiting for the next refresh).
  */
 @Component
+/** Définition de class MessageStream. */
 public class MessageStream {
     private final Map<String, List<SseEmitter>> connections = new ConcurrentHashMap<>();
 
@@ -61,6 +63,7 @@ public class MessageStream {
 
     /** Keeps idle connections from being closed by proxies. */
     @org.springframework.scheduling.annotation.Scheduled(fixedRate = 25000)
+    /** Méthode heartbeat : exécute cette opération métier. */
     public void heartbeat() {
         connections.forEach((memberId, emitters) -> emitters.forEach(emitter -> {
             try {

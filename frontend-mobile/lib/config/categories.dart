@@ -1,3 +1,4 @@
+// Bright Ideas — Configuration mobile (categories) (thème, URL d'API, traductions).
 /// A filter or sort option. The ids are the values the Spring Boot API expects.
 class Choice {
   const Choice(this.id, this.label);
@@ -21,6 +22,7 @@ const List<Choice> categories = [
 const String allCategories = 'ALL';
 const List<Choice> categoryFilters = [Choice(allCategories, 'All'), ...categories];
 
+// Méthode categoryLabel : traite cette action ou construit l'interface.
 String categoryLabel(String id) {
   for (final category in categories) {
     if (category.id == id) return category.label;

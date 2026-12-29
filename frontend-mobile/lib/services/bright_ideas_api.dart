@@ -1,3 +1,4 @@
+// Bright Ideas — Service réseau Flutter (bright_ideas_api) communiquant avec l'API REST.
 import '../config/app_config.dart';
 import '../config/categories.dart';
 import '../models/comment.dart';
@@ -34,6 +35,7 @@ class BrightIdeasApi {
     return AuthResponse.fromJson(json as Map<String, dynamic>);
   }
 
+  // Méthode me : traite cette action ou construit l'interface.
   Future<AppUser> me() async {
     final json = await _client.get('/auth/me');
     return AppUser.fromJson(json as Map<String, dynamic>);
@@ -45,6 +47,7 @@ class BrightIdeasApi {
     return Catalog.fromJson(json as Map<String, dynamic>);
   }
 
+  // Méthode creditsSummary : traite cette action ou construit l'interface.
   Future<CreditSummary> creditsSummary() async {
     final json = await _client.get('/credits/summary');
     return CreditSummary.fromJson(json as Map<String, dynamic>);
@@ -67,6 +70,7 @@ class BrightIdeasApi {
     return GiftResult.fromJson(json as Map<String, dynamic>);
   }
 
+  // Méthode postGifts : traite cette action ou construit l'interface.
   Future<PostGifts> postGifts(String postId) async {
     final json = await _client.get('/credits/posts/${_id(postId)}/gifts');
     return PostGifts.fromJson(json as Map<String, dynamic>);
@@ -93,6 +97,7 @@ class BrightIdeasApi {
     return FeedPage.fromJson(json as Map<String, dynamic>);
   }
 
+  // Méthode post : traite cette action ou construit l'interface.
   Future<Post> post(String postId) async {
     final json = await _client.get('/posts/${_id(postId)}');
     return Post.fromJson(json as Map<String, dynamic>);
@@ -104,6 +109,7 @@ class BrightIdeasApi {
     return Post.fromJson(json as Map<String, dynamic>);
   }
 
+  // Méthode removeReaction : traite cette action ou construit l'interface.
   Future<Post> removeReaction(String postId) async {
     final json = await _client.delete('/posts/${_id(postId)}/reaction');
     return Post.fromJson(json as Map<String, dynamic>);

@@ -1,3 +1,4 @@
+// Bright Ideas — Configuration mobile (strings) (thème, URL d'API, traductions).
 /// English / French. The English text is the key (like the web app): anything missing stays in English.
 class Strings {
   Strings._();
@@ -179,4 +180,26 @@ const Map<String, String> _fr = {
     'Enter all the digits of your card.': 'Saisissez tous les chiffres de votre carte.', 'This card number is not valid.': 'Ce numéro de carte n’est pas valide.',
     'Use the format MM/YY.': 'Utilisez le format MM/AA.', 'This card has expired.': 'Cette carte est expirée.', 'Enter the security code.': 'Saisissez le code de sécurité.',
     'Enter the name on the card.': 'Saisissez le nom sur la carte.',
+  'Already a member? Sign in': 'Déjà membre ? Se connecter',
+  'Create your account': 'Créer votre compte',
+  'Demo only · No payment collected': 'Démo uniquement · Aucun paiement prélevé',
+  'Get more Sparks': 'Obtenir plus de Sparks',
+  'Get Sparks': 'Obtenir des Sparks',
+  'Gifts sent & received': 'Cadeaux envoyés et reçus',
+  'Ideas you want to come back to.': 'Les idées sur lesquelles vous voulez revenir.',
+  'Likes received': 'J’aime reçus',
+  'No account yet? Create one': 'Pas encore de compte ? Créez-en un',
+  'No gifts yet. Press “Gift” under an idea to send your first one.': 'Aucun cadeau pour le moment. Appuyez sur « Cadeau » sous une idée pour envoyer le premier.',
+  'No top-ups yet.': 'Aucun rechargement pour le moment.',
+  'Recent purchases': 'Achats récents',
+  'Saved ideas': 'Idées enregistrées',
+  'Send a gift': 'Envoyer un cadeau',
+  'Send selected gift': 'Envoyer le cadeau sélectionné',
+  'Share ideas and help others build theirs.': 'Partagez des idées et aidez les autres à réaliser les leurs.',
+  'Sign in to react, reply and save ideas.': 'Connectez-vous pour réagir, répondre et enregistrer des idées.',
+  'Sign in to see your notifications.': 'Connectez-vous pour voir vos notifications.',
+  'Sparks are simulated, non-transferable and have no cash value.': 'Les Sparks sont simulés, non transférables et n’ont aucune valeur monétaire.',
+  'Supporting': 'Soutiens',
+  'You have': 'Vous avez',
+  'Your balance': 'Votre solde',
 };

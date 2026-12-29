@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (SendToMemberModal) du domaine credits.
 import { useState } from 'react';
 import { useSendGift } from '../../hooks/useCredits';
 import Field from '../common/Field';
@@ -11,6 +12,7 @@ export default function SendToMemberModal({ gift, onClose }) {
   const [username, setUsername] = useState('');
   const [note, setNote] = useState('');
 
+  // Gestionnaire submit.
   const submit = (event) => {
     event.preventDefault();
     sendGift({ gift: gift.id, recipientUsername: username, note }, onClose);

@@ -1,3 +1,4 @@
+// Bright Ideas — Écran Flutter (chat_screen) de l'application mobile Android.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -20,6 +21,7 @@ class ChatScreen extends StatefulWidget {
   State<ChatScreen> createState() => _ChatScreenState();
 }
 
+// Classe _ChatScreenState : gère l'affichage ou la logique associée.
 class _ChatScreenState extends State<ChatScreen> {
   final _input = TextEditingController();
   final _scroll = ScrollController();
@@ -34,6 +36,7 @@ class _ChatScreenState extends State<ChatScreen> {
   Map<String, dynamic> get _other => (widget.conversation['other'] as Map<String, dynamic>?) ?? const <String, dynamic>{};
   String get _title => _isGroup ? '${widget.conversation['title']}' : '${_other['name'] ?? ''}';
 
+  // Méthode _nameOf : traite cette action ou construit l'interface.
   String _nameOf(String? userId) {
     final members = (widget.conversation['members'] as List<dynamic>?) ?? const [];
     for (final member in members) {
@@ -43,6 +46,7 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   @override
+  // Méthode initState : traite cette action ou construit l'interface.
   void initState() {
     super.initState();
     _load();
@@ -55,6 +59,7 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   @override
+  // Méthode dispose : traite cette action ou construit l'interface.
   void dispose() {
     _live?.cancel();
     _safetyNet?.cancel();
@@ -63,6 +68,7 @@ class _ChatScreenState extends State<ChatScreen> {
     super.dispose();
   }
 
+  // Méthode _load : traite cette action ou construit l'interface.
   Future<void> _load() async {
     final api = context.read<BrightIdeasApi>();
     try {
@@ -79,6 +85,7 @@ class _ChatScreenState extends State<ChatScreen> {
     }
   }
 
+  // Méthode _markRead : traite cette action ou construit l'interface.
   void _markRead() {
     context.read<BrightIdeasApi>().markConversationRead(_id).catchError((Object _) {});
   }
@@ -91,12 +98,14 @@ class _ChatScreenState extends State<ChatScreen> {
     _toBottom();
   }
 
+  // Méthode _toBottom : traite cette action ou construit l'interface.
   void _toBottom() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_scroll.hasClients) _scroll.jumpTo(_scroll.position.maxScrollExtent);
     });
   }
 
+  // Méthode _send : traite cette action ou construit l'interface.
   Future<void> _send() async {
     final text = _input.text.trim();
     if (text.isEmpty || _sending) return;
@@ -113,6 +122,7 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     final me = context.read<SessionController>().user?.userId;
     final members = (widget.conversation['members'] as List<dynamic>?)?.length ?? 0;

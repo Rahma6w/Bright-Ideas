@@ -1,5 +1,6 @@
 package com.brightideas.entity;
 
+/* Bright Ideas — Entité / Énumération MongoDB (AdminAction) modélisant les données persistées. */
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -7,6 +8,7 @@ import java.time.LocalDateTime;
 
 /** One line of the staff history: who did what to which member, idea, report or badge request, and when. */
 @Document("admin_actions")
+/** Définition de class AdminAction. */
 public class AdminAction {
     /** What the staff member did. */
     public enum Type { SUSPEND_MEMBER, REACTIVATE_MEMBER, HIDE_IDEA, RESTORE_IDEA, REPORT_DECISION, BADGE_DECISION }

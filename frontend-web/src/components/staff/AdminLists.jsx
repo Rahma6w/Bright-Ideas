@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (AdminLists) du domaine staff.
 import { api } from '../../api';
 import ManageTable, { when } from './ManageTable';
 import { IdeaLink, MemberLink } from './StaffLinks';
@@ -45,6 +46,7 @@ export function MembersTable({ onError }) {
   );
 }
 
+// Fonction / Composant IdeasTable.
 export function IdeasTable({ onError }) {
   return (
     <ManageTable

@@ -1,3 +1,4 @@
+// Bright Ideas — Widget Flutter réutilisable (pill) de l'interface mobile.
 import 'package:flutter/material.dart';
 
 import '../config/app_theme.dart';
@@ -11,6 +12,7 @@ class Pill extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return Semantics(
       button: true,

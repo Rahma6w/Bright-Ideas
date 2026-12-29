@@ -1,5 +1,6 @@
 package com.brightideas.service;
 
+/* Bright Ideas — Service métier (CommentService) implémentant les règles applicatives et validations. */
 import com.brightideas.dto.CommentResponse;
 import com.brightideas.dto.UserSummary;
 import com.brightideas.entity.Comment;
@@ -16,6 +17,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @Service
+/** Définition de class CommentService. */
 public class CommentService {
     private final CommentRepository commentRepository;
     private final PostService postService;
@@ -34,6 +36,7 @@ public class CommentService {
         return comments.stream().map(c -> CommentResponse.from(c, post.getTitle(), authors.get(c.getUserId()))).toList();
     }
 
+    /** Méthode add : exécute cette opération métier. */
     public CommentResponse add(String postId, String body, String userId) {
         UserSummary author = UserSummary.from(userService.getActiveUser(userId));
         Post post = postService.visiblePost(postId, userId);
@@ -46,6 +49,7 @@ public class CommentService {
         return CommentResponse.from(comment, post.getTitle(), author);
     }
 
+    /** Méthode isWarmWelcome : exécute cette opération métier. */
     private boolean isWarmWelcome(Post post, String commenterId) {
         if (post.getUserId().equals(commenterId)) return false;
         User ideaAuthor = userService.getUser(post.getUserId());

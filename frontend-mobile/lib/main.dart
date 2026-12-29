@@ -1,3 +1,4 @@
+// Bright Ideas — Fichier source (frontend-mobile/lib/main.dart) de l'application Bright Ideas.
 import 'package:flutter/material.dart';
 
 import 'app.dart';
@@ -11,6 +12,7 @@ import 'state/saved_controller.dart';
 import 'state/session_controller.dart';
 import 'state/settings_controller.dart';
 
+// Méthode main : traite cette action ou construit l'interface.
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
 

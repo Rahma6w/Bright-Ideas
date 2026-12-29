@@ -1,3 +1,4 @@
+// Bright Ideas — Page React (SavedPostsPage) représentant un écran principal de l'interface Web.
 import PostList from '../components/feed/PostList';
 import EmptyState from '../components/common/EmptyState';
 import LoadingSpinner from '../components/common/LoadingSpinner';
@@ -7,6 +8,7 @@ import { useApp } from '../context/AppContext';
 import { useAsync } from '../hooks/useAsync';
 import { useTranslation } from 'react-i18next';
 
+// Fonction / Composant SavedContent.
 function SavedContent() {
   const { t } = useTranslation();
   const { navigate, postChanges } = useApp();
@@ -29,6 +31,7 @@ function SavedContent() {
   return <PostList posts={posts} />;
 }
 
+// Fonction / Composant SavedPostsPage.
 export default function SavedPostsPage() {
   const { t } = useTranslation();
   const { currentUser, navigate } = useApp();

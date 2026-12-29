@@ -1,3 +1,4 @@
+// Bright Ideas — Hook React personnalisé (usePost) mutualisant la logique d'état ou d'appel API.
 import i18n from '../i18n';
 import { useState } from 'react';
 import { api } from '../api';
@@ -9,6 +10,7 @@ export function usePost(post) {
   return { ...post, ...postChanges[post.postId] };
 }
 
+// Fonction / Composant useReactions.
 export function useReactions(post) {
   const { changePost, requireSignIn, showToast } = useApp();
   const current = usePost(post);
@@ -38,11 +40,13 @@ export function useReactions(post) {
   };
 }
 
+// Fonction / Composant useSavePost.
 export function useSavePost(post) {
   const { markSaved, requireSignIn, showToast } = useApp();
   const isSaved = Boolean(usePost(post).saved);
   const [isSending, setIsSending] = useState(false);
 
+  // Gestionnaire toggleSave.
   const toggleSave = async () => {
     if (isSending || !requireSignIn('save ideas')) return;
     setIsSending(true);

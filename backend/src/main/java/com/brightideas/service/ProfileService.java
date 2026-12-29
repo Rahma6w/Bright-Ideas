@@ -9,7 +9,11 @@ import com.brightideas.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
+/**
+ * Sprint 1 - Logique métier du profil utilisateur et calcul dynamique des compteurs réels depuis MongoDB.
+ */
 @Service
+/** Définition de class ProfileService. */
 public class ProfileService {
     private final UserRepository userRepository;
     private final UserService userService;
@@ -27,6 +31,7 @@ public class ProfileService {
 
     public UserResponse me(String userId) { return UserResponse.from(userService.getActiveUser(userId)); }
 
+    /** Met à jour les informations du profil puis réévalue les badges du membre. */
     public UserResponse update(String userId, ProfileRequest request) {
         User user = userService.getActiveUser(userId);
         user.updateProfile(request.name().trim(), trimmed(request.bio()), trimmed(request.location()), MediaUrls.optionalImage(request.avatarUrl()));
@@ -36,6 +41,7 @@ public class ProfileService {
         return UserResponse.from(userRepository.findById(userId).orElse(saved));
     }
 
+    /** Construit la fiche profil complète avec le nombre réel d'idées, commentaires, soutiens et réactions reçues. */
     public ProfileResponse profile(String userId, String viewerId) {
         User user = userService.getUser(userId);
         return ProfileResponse.from(user, postService.postsOnProfile(userId, viewerId).size(), commentService.byUser(userId, viewerId).size(), supportedIds(userId, viewerId).size(), likesReceived(userId));
@@ -46,10 +52,12 @@ public class ProfileService {
         if (ids.isEmpty()) return 0;
         return reactionRepository.findByPostIdIn(ids).stream().filter(r -> r.getType() == ReactionType.FIRE && !r.getUserId().equals(userId)).count();
     }
+    /** Méthode posts : exécute cette opération métier. */
     public List<PostResponse> posts(String userId, String viewerId) {
         userService.getUser(userId);
         return postAssembler.toResponses(postService.postsOnProfile(userId, viewerId), viewerId);
     }
+    /** Méthode comments : exécute cette opération métier. */
     public List<CommentResponse> comments(String userId, String viewerId) {
         userService.getUser(userId);
         return commentService.byUser(userId, viewerId);
@@ -59,6 +67,7 @@ public class ProfileService {
         userService.getUser(userId);
         return postAssembler.toResponses(postService.visiblePosts(supportedIds(userId, viewerId), viewerId), viewerId);
     }
+    /** Méthode supportedIds : exécute cette opération métier. */
     private List<String> supportedIds(String userId, String viewerId) {
         List<String> ids = reactionRepository.findByUserIdAndTypeOrderByCreatedAtDesc(userId, ReactionType.FIRE).stream().map(Reaction::getPostId).toList();
         return postService.visiblePosts(ids, viewerId).stream().map(post -> post.getPostId()).toList();

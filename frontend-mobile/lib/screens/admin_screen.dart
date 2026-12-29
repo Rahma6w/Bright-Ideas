@@ -1,3 +1,4 @@
+// Bright Ideas — Écran Flutter (admin_screen) de l'application mobile Android.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -12,6 +13,7 @@ class AdminScreen extends StatelessWidget {
   const AdminScreen({super.key});
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return DefaultTabController(
       length: 3,
@@ -41,23 +43,27 @@ class _AdminList extends StatefulWidget {
   State<_AdminList> createState() => _AdminListState();
 }
 
+// Classe _AdminListState : gère l'affichage ou la logique associée.
 class _AdminListState extends State<_AdminList> {
   final _search = TextEditingController();
   List<Map<String, dynamic>>? _items;
   String? _error;
 
   @override
+  // Méthode initState : traite cette action ou construit l'interface.
   void initState() {
     super.initState();
     _reload();
   }
 
   @override
+  // Méthode dispose : traite cette action ou construit l'interface.
   void dispose() {
     _search.dispose();
     super.dispose();
   }
 
+  // Méthode _reload : traite cette action ou construit l'interface.
   Future<void> _reload() async {
     try {
       final page = await widget.load(context, _search.text);
@@ -71,6 +77,7 @@ class _AdminListState extends State<_AdminList> {
   }
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     final items = _items;
     return Column(
@@ -103,6 +110,7 @@ class _AdminListState extends State<_AdminList> {
   }
 }
 
+// Méthode _run : traite cette action ou construit l'interface.
 Future<void> _run(BuildContext context, Future<void> Function() action, VoidCallback reload) async {
   final messenger = ScaffoldMessenger.of(context);
   try {
@@ -113,10 +121,12 @@ Future<void> _run(BuildContext context, Future<void> Function() action, VoidCall
   }
 }
 
+// Classe _MembersTab : gère l'affichage ou la logique associée.
 class _MembersTab extends StatelessWidget {
   const _MembersTab();
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return _AdminList(
       load: (context, query) => context.read<BrightIdeasApi>().adminUsers(query),
@@ -139,10 +149,12 @@ class _MembersTab extends StatelessWidget {
   }
 }
 
+// Classe _IdeasTab : gère l'affichage ou la logique associée.
 class _IdeasTab extends StatelessWidget {
   const _IdeasTab();
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return _AdminList(
       load: (context, query) => context.read<BrightIdeasApi>().adminPosts(query),
@@ -162,10 +174,12 @@ class _IdeasTab extends StatelessWidget {
   }
 }
 
+// Classe _HistoryTab : gère l'affichage ou la logique associée.
 class _HistoryTab extends StatelessWidget {
   const _HistoryTab();
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return _AdminList(
       searchable: false,

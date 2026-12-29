@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (ResetPasswordForm) du domaine auth.
 import { useState } from 'react';
 import { api } from '../../api';
 import { useApp } from '../../context/AppContext';
@@ -6,6 +7,7 @@ import { checkPassword } from '../../utils/validation';
 import Field from '../common/Field';
 import { useTranslation } from 'react-i18next';
 
+// Fonction / Composant ResetPasswordForm.
 export default function ResetPasswordForm({ token, onDone }) {
   const { t } = useTranslation();
   const { navigate } = useApp();

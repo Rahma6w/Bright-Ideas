@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (PostActions) du domaine post.
 import { Gift, Pencil } from 'lucide-react';
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -12,6 +13,7 @@ import SaveButton from './SaveButton';
 import TeamButton from './TeamButton';
 import { useTranslation } from 'react-i18next';
 
+// Fonction / Composant PostActions.
 export default function PostActions({ post }) {
   const { t } = useTranslation();
   const { openComments, currentUser, requireSignIn, navigate } = useApp();

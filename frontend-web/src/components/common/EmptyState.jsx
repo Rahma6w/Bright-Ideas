@@ -1,4 +1,6 @@
+// Bright Ideas — Composant React (EmptyState) du domaine common.
 import { useTranslation } from 'react-i18next';
+// Fonction / Composant EmptyState.
 export default function EmptyState({ title, message, actionLabel, onAction }) {
   const { t } = useTranslation();
   return (

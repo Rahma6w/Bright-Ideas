@@ -1,3 +1,4 @@
+// Bright Ideas — Écran Flutter (team_space_screen) de l'application mobile Android.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -19,16 +20,19 @@ class TeamSpaceScreen extends StatefulWidget {
   State<TeamSpaceScreen> createState() => _TeamSpaceScreenState();
 }
 
+// Classe _TeamSpaceScreenState : gère l'affichage ou la logique associée.
 class _TeamSpaceScreenState extends State<TeamSpaceScreen> {
   List<Map<String, dynamic>>? _teams;
   String? _error;
 
   @override
+  // Méthode initState : traite cette action ou construit l'interface.
   void initState() {
     super.initState();
     _load();
   }
 
+  // Méthode _load : traite cette action ou construit l'interface.
   Future<void> _load() async {
     final api = context.read<BrightIdeasApi>();
     if (!await context.read<SessionController>().ensureSignedIn()) {
@@ -47,6 +51,7 @@ class _TeamSpaceScreenState extends State<TeamSpaceScreen> {
   }
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     final teams = _teams;
     return Scaffold(
@@ -103,6 +108,7 @@ class TeamDetailScreen extends StatefulWidget {
   State<TeamDetailScreen> createState() => _TeamDetailScreenState();
 }
 
+// Classe _TeamDetailScreenState : gère l'affichage ou la logique associée.
 class _TeamDetailScreenState extends State<TeamDetailScreen> {
   Map<String, dynamic>? _space;
   String? _error;
@@ -113,6 +119,7 @@ class _TeamDetailScreenState extends State<TeamDetailScreen> {
   String _taskColumn = 'TODO';
 
   @override
+  // Méthode initState : traite cette action ou construit l'interface.
   void initState() {
     super.initState();
     _load();
@@ -122,6 +129,7 @@ class _TeamDetailScreenState extends State<TeamDetailScreen> {
   }
 
   @override
+  // Méthode dispose : traite cette action ou construit l'interface.
   void dispose() {
     _timer?.cancel();
     _saveTimer?.cancel();
@@ -131,6 +139,7 @@ class _TeamDetailScreenState extends State<TeamDetailScreen> {
 
   List<Map<String, dynamic>> get _items => ((_space?['items'] as List<dynamic>?) ?? const []).cast<Map<String, dynamic>>();
 
+  // Méthode _load : traite cette action ou construit l'interface.
   Future<void> _load() async {
     try {
       final space = await context.read<BrightIdeasApi>().teamSpace(widget.postId);
@@ -145,11 +154,13 @@ class _TeamDetailScreenState extends State<TeamDetailScreen> {
     }
   }
 
+  // Méthode _tell : traite cette action ou construit l'interface.
   void _tell(Object problem) {
     final message = problem is ApiException ? problem.message : '$problem';
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
   }
 
+  // Méthode _addSticky : traite cette action ou construit l'interface.
   Future<void> _addSticky() async {
     final result = await _askText(title: tr('New sticky note'), withColors: true);
     if (result == null) return;
@@ -164,6 +175,7 @@ class _TeamDetailScreenState extends State<TeamDetailScreen> {
     }
   }
 
+  // Méthode _addTask : traite cette action ou construit l'interface.
   Future<void> _addTask() async {
     final result = await _askText(title: tr('New task'));
     if (result == null) return;
@@ -175,6 +187,7 @@ class _TeamDetailScreenState extends State<TeamDetailScreen> {
     }
   }
 
+  // Méthode _edit : traite cette action ou construit l'interface.
   Future<void> _edit(Map<String, dynamic> item) async {
     final result = await _askText(title: tr('Edit'), initial: '${item['text']}');
     if (result == null) return;
@@ -186,6 +199,7 @@ class _TeamDetailScreenState extends State<TeamDetailScreen> {
     }
   }
 
+  // Méthode _move : traite cette action ou construit l'interface.
   Future<void> _move(Map<String, dynamic> item, String column) async {
     try {
       await context.read<BrightIdeasApi>().editTeamItem(widget.postId, '${item['itemId']}', {'column': column});
@@ -195,6 +209,7 @@ class _TeamDetailScreenState extends State<TeamDetailScreen> {
     }
   }
 
+  // Méthode _delete : traite cette action ou construit l'interface.
   Future<void> _delete(Map<String, dynamic> item) async {
     try {
       await context.read<BrightIdeasApi>().deleteTeamItem(widget.postId, '${item['itemId']}');
@@ -204,6 +219,7 @@ class _TeamDetailScreenState extends State<TeamDetailScreen> {
     }
   }
 
+  // Méthode _notesChanged : traite cette action ou construit l'interface.
   void _notesChanged(String text) {
     _typingNotes = true;
     _saveTimer?.cancel();
@@ -218,6 +234,7 @@ class _TeamDetailScreenState extends State<TeamDetailScreen> {
     });
   }
 
+  // Méthode _markRealised : traite cette action ou construit l'interface.
   Future<void> _markRealised() async {
     try {
       await context.read<BrightIdeasApi>().completeRealisation(widget.postId);
@@ -227,6 +244,7 @@ class _TeamDetailScreenState extends State<TeamDetailScreen> {
     }
   }
 
+  // Méthode _reopen : traite cette action ou construit l'interface.
   Future<void> _reopen() async {
     try {
       await context.read<BrightIdeasApi>().reopenTeam(widget.postId);
@@ -236,6 +254,7 @@ class _TeamDetailScreenState extends State<TeamDetailScreen> {
     }
   }
 
+  // Méthode _deleteSpace : traite cette action ou construit l'interface.
   Future<void> _deleteSpace() async {
     final api = context.read<BrightIdeasApi>();
     final navigator = Navigator.of(context);
@@ -259,6 +278,7 @@ class _TeamDetailScreenState extends State<TeamDetailScreen> {
     }
   }
 
+  // Méthode _askText : traite cette action ou construit l'interface.
   Future<(String, String)?> _askText({required String title, String initial = '', bool withColors = false}) {
     final controller = TextEditingController(text: initial);
     var color = _stickyColors.first;
@@ -308,6 +328,7 @@ class _TeamDetailScreenState extends State<TeamDetailScreen> {
   }
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     final space = _space;
     if (_error != null) {
@@ -369,6 +390,7 @@ class _TeamDetailScreenState extends State<TeamDetailScreen> {
     );
   }
 
+  // Méthode _openChat : traite cette action ou construit l'interface.
   Future<void> _openChat(String conversationId) async {
     final navigator = Navigator.of(context);
     try {
@@ -380,6 +402,7 @@ class _TeamDetailScreenState extends State<TeamDetailScreen> {
     }
   }
 
+  // Méthode _whiteboard : traite cette action ou construit l'interface.
   Widget _whiteboard() {
     final notes = _items.where((i) => i['kind'] == 'STICKY').toList();
     return Stack(
@@ -421,6 +444,7 @@ class _TeamDetailScreenState extends State<TeamDetailScreen> {
     );
   }
 
+  // Méthode _tasks : traite cette action ou construit l'interface.
   Widget _tasks() {
     const columns = [('TODO', 'To do'), ('DOING', 'Doing'), ('DONE', 'Done')];
     final tasks = _items.where((i) => i['kind'] == 'TASK' && i['column'] == _taskColumn).toList();
@@ -468,6 +492,7 @@ class _TeamDetailScreenState extends State<TeamDetailScreen> {
     );
   }
 
+  // Méthode _notesTab : traite cette action ou construit l'interface.
   Widget _notesTab() {
     return Padding(
       padding: const EdgeInsets.all(16),

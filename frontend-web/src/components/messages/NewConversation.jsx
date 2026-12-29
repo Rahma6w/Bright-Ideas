@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (NewConversation) du domaine messages.
 import { useEffect, useState } from 'react';
 import { api } from '../../api';
 import { useDebouncedValue } from '../../hooks/useDebouncedValue';
@@ -27,6 +28,7 @@ export default function NewConversation({ mode = 'direct', onClose, onOpened, on
     };
   }, [text, onError]);
 
+  // Gestionnaire choose.
   const choose = async (userId) => {
     try {
       onOpened(await api.openConversation(userId));
@@ -38,6 +40,7 @@ export default function NewConversation({ mode = 'direct', onClose, onOpened, on
   const toggle = (person) => setChosen((list) => (list.some((p) => p.userId === person.userId)
     ? list.filter((p) => p.userId !== person.userId) : [...list, person]));
 
+  // Gestionnaire createGroup.
   const createGroup = async () => {
     setIsCreating(true);
     try {

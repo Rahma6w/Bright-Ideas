@@ -1,3 +1,4 @@
+// Bright Ideas — Écran Flutter (member_profile_screen) de l'application mobile Android.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -25,17 +26,20 @@ class MemberProfileScreen extends StatefulWidget {
   State<MemberProfileScreen> createState() => _MemberProfileScreenState();
 }
 
+// Classe _MemberProfileScreenState : gère l'affichage ou la logique associée.
 class _MemberProfileScreenState extends State<MemberProfileScreen> {
   Map<String, dynamic>? _profile;
   List<Post> _posts = const [];
   String? _error;
 
   @override
+  // Méthode initState : traite cette action ou construit l'interface.
   void initState() {
     super.initState();
     _load();
   }
 
+  // Méthode _load : traite cette action ou construit l'interface.
   Future<void> _load() async {
     final api = context.read<BrightIdeasApi>();
     try {
@@ -51,6 +55,7 @@ class _MemberProfileScreenState extends State<MemberProfileScreen> {
     }
   }
 
+  // Méthode _write : traite cette action ou construit l'interface.
   Future<void> _write() async {
     final session = context.read<SessionController>();
     final api = context.read<BrightIdeasApi>();
@@ -64,6 +69,7 @@ class _MemberProfileScreenState extends State<MemberProfileScreen> {
     }
   }
 
+  // Méthode _report : traite cette action ou construit l'interface.
   Future<void> _report() async {
     if (await context.read<SessionController>().ensureSignedIn() && mounted) {
       showReportSheet(context, isProfile: true, targetId: widget.userId);
@@ -71,6 +77,7 @@ class _MemberProfileScreenState extends State<MemberProfileScreen> {
   }
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     final profile = _profile;
     final me = context.watch<SessionController>().user?.userId;

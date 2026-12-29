@@ -1,3 +1,4 @@
+// Bright Ideas — Widget Flutter réutilisable (gift_sheet) de l'interface mobile.
 import 'package:flutter/material.dart';
 import '../config/strings.dart';
 import 'package:provider/provider.dart';
@@ -24,6 +25,7 @@ Future<GiftResult?> showGiftSheet(BuildContext context, Post post) {
   );
 }
 
+// Classe _GiftSheet : gère l'affichage ou la logique associée.
 class _GiftSheet extends StatefulWidget {
   const _GiftSheet({required this.post});
   final Post post;
@@ -32,6 +34,7 @@ class _GiftSheet extends StatefulWidget {
   State<_GiftSheet> createState() => _GiftSheetState();
 }
 
+// Classe _GiftSheetState : gère l'affichage ou la logique associée.
 class _GiftSheetState extends State<_GiftSheet> {
   Catalog? _catalog;
   PostGifts? _state;
@@ -40,11 +43,13 @@ class _GiftSheetState extends State<_GiftSheet> {
   bool _sending = false;
 
   @override
+  // Méthode initState : traite cette action ou construit l'interface.
   void initState() {
     super.initState();
     _load();
   }
 
+  // Méthode _load : traite cette action ou construit l'interface.
   Future<void> _load() async {
     final api = context.read<BrightIdeasApi>();
     try {
@@ -60,6 +65,7 @@ class _GiftSheetState extends State<_GiftSheet> {
     }
   }
 
+  // Méthode _send : traite cette action ou construit l'interface.
   Future<void> _send(GiftInfo gift) async {
     if (_sending) return;
     final api = context.read<BrightIdeasApi>();
@@ -86,6 +92,7 @@ class _GiftSheetState extends State<_GiftSheet> {
   }
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     final balance = context.watch<SessionController>().user?.credits ?? 0;
     final catalog = _catalog;

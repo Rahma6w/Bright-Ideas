@@ -1,5 +1,6 @@
 package com.brightideas.entity;
 
+/* Bright Ideas — Entité / Énumération MongoDB (PasswordResetToken) modélisant les données persistées. */
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -7,6 +8,7 @@ import java.time.Instant;
 
 /** One token per user (the id is the user id). Only the SHA-256 hash is stored. */
 @Document("password_reset_tokens")
+/** Définition de class PasswordResetToken. */
 public class PasswordResetToken {
     @Id
     private String userId;

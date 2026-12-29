@@ -1,5 +1,6 @@
 package com.brightideas.service;
 
+/* Bright Ideas — Service métier (AuthService) implémentant les règles applicatives et validations. */
 import com.brightideas.dto.*;
 import com.brightideas.entity.*;
 import com.brightideas.repository.UserRepository;
@@ -13,6 +14,7 @@ import java.util.Locale;
 import java.util.UUID;
 
 @Service
+/** Définition de class AuthService. */
 public class AuthService {
     private static final String INVALID_CREDENTIALS = "Incorrect email or password.";
     private final UserRepository userRepository;
@@ -26,6 +28,7 @@ public class AuthService {
         this.unknownUserHash = passwordEncoder.encode(UUID.randomUUID().toString());
     }
 
+    /** Méthode register : exécute cette opération métier. */
     public AuthResponse register(RegisterRequest request) {
         String email = Emails.normalize(request.email());
         String username = request.username().toLowerCase(Locale.ROOT);
@@ -40,6 +43,7 @@ public class AuthService {
         return signedIn(user);
     }
 
+    /** Méthode login : exécute cette opération métier. */
     public AuthResponse login(LoginRequest request) {
         if (request.password().getBytes(StandardCharsets.UTF_8).length > 72) throw invalidCredentials();
         User user = userRepository.findByEmail(Emails.normalize(request.email())).orElse(null);
@@ -50,6 +54,7 @@ public class AuthService {
     }
 
     private AuthResponse signedIn(User user) { return new AuthResponse(tokenService.createToken(user), UserResponse.from(user)); }
+    /** Méthode checkAvailable : exécute cette opération métier. */
     private void checkAvailable(String email, String username) {
         if (userRepository.existsByEmail(email)) throw new ConflictException("email", "An account with this email already exists.");
         if (userRepository.existsByUsername(username)) throw new ConflictException("username", "This username is already taken.");

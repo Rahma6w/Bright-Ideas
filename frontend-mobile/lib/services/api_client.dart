@@ -1,3 +1,4 @@
+// Bright Ideas — Service réseau Flutter (api_client) communiquant avec l'API REST.
 import 'dart:async';
 import 'dart:convert';
 
@@ -67,6 +68,7 @@ class ApiClient {
     yield* response.stream.transform(utf8.decoder).transform(const LineSplitter());
   }
 
+  // Méthode _send : traite cette action ou construit l'interface.
   Future<dynamic> _send(String method, String path, {Map<String, String>? query, Object? body}) async {
     final token = await tokens.read();
     final uri = Uri.parse('$baseUrl$path').replace(queryParameters: query);

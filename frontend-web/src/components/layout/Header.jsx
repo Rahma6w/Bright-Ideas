@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (Header) du domaine layout.
 import { Bell, Menu, User } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { formatNumber } from '../../utils/format';
@@ -7,6 +8,7 @@ import { PROFILE_ROUTE } from '../../config/navigation';
 import LanguageToggle from '../common/LanguageToggle';
 import { useTranslation } from 'react-i18next';
 
+// Fonction / Composant Header.
 export default function Header({ isMenuOpen, onOpenMenu, showMenu, className = '' }) {
   const { t } = useTranslation();
   const { currentUser, navigate, unreadNotifications } = useApp();

@@ -1,3 +1,4 @@
+// Bright Ideas — Contrôleur d'état Provider (saved_controller) pour la session mobile.
 import 'package:flutter/foundation.dart';
 
 import '../models/post.dart';
@@ -16,6 +17,7 @@ class SavedController extends ChangeNotifier {
   String? error;
   int _requestId = 0;
 
+  // Méthode load : traite cette action ou construit l'interface.
   Future<void> load() async {
     final id = ++_requestId;
     isLoading = true;

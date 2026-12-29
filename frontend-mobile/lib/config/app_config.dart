@@ -1,3 +1,4 @@
+// Bright Ideas — Configuration mobile (app_config) (thème, URL d'API, traductions).
 import 'package:flutter/foundation.dart';
 
 /// Where the Spring Boot API lives. Override it with:

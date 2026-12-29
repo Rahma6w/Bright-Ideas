@@ -1,3 +1,4 @@
+// Bright Ideas — Utilitaire Dart (format) pour le formatage et les validations.
 /// "just now", "5m ago", "2h ago", "3d ago", "2w ago", "4mo ago", "1y ago" (same as the web app).
 String formatRelativeTime(DateTime date, {DateTime? now}) {
   final minutes = (now ?? DateTime.now()).difference(date).inMinutes;
@@ -17,6 +18,7 @@ String formatRelativeTime(DateTime date, {DateTime? now}) {
 String pluralise(int count, String singular, [String? plural]) =>
     '$count ${count == 1 ? singular : (plural ?? '${singular}s')}';
 
+// Méthode initialsOf : traite cette action ou construit l'interface.
 String initialsOf(String name) {
   final parts = name.trim().split(RegExp(r'\s+')).where((part) => part.isNotEmpty).toList();
   if (parts.isEmpty) return '?';

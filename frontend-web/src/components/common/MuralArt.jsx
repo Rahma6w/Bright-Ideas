@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (MuralArt) du domaine common.
 // Decorative blob, squiggle and sparkles (colours come from CSS variables in mural.css).
 export default function MuralArt() {
   return (

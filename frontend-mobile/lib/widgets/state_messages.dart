@@ -1,3 +1,4 @@
+// Bright Ideas — Widget Flutter réutilisable (state_messages) de l'interface mobile.
 import 'package:flutter/material.dart';
 import '../config/strings.dart';
 
@@ -11,6 +12,7 @@ class ErrorMessage extends StatelessWidget {
   final VoidCallback onRetry;
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(16),
@@ -30,6 +32,7 @@ class ErrorMessage extends StatelessWidget {
   }
 }
 
+// Classe EmptyMessage : gère l'affichage ou la logique associée.
 class EmptyMessage extends StatelessWidget {
   const EmptyMessage({super.key, required this.title, required this.text});
 
@@ -37,6 +40,7 @@ class EmptyMessage extends StatelessWidget {
   final String text;
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 16),
@@ -51,10 +55,12 @@ class EmptyMessage extends StatelessWidget {
   }
 }
 
+// Classe Loading : gère l'affichage ou la logique associée.
 class Loading extends StatelessWidget {
   const Loading({super.key});
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return const Padding(
       padding: EdgeInsets.all(24),

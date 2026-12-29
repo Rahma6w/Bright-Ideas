@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (PostGifts) du domaine credits.
 import { Flame } from 'lucide-react';
 import { GIFT_LABELS, GIFT_ORDER, TRENDING_BOOST } from '../../config/gifts';
 import { usePost } from '../../hooks/usePost';

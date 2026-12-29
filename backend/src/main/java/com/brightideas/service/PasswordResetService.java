@@ -1,5 +1,6 @@
 package com.brightideas.service;
 
+/* Bright Ideas — Service métier (PasswordResetService) implémentant les règles applicatives et validations. */
 import com.brightideas.entity.PasswordResetToken;
 import com.brightideas.entity.User;
 import com.brightideas.repository.UserRepository;
@@ -22,6 +23,7 @@ import java.util.Base64;
 import java.util.HexFormat;
 
 @Service
+/** Définition de class PasswordResetService. */
 public class PasswordResetService {
     private static final SecureRandom RANDOM = new SecureRandom();
     private final UserRepository userRepository;
@@ -42,6 +44,7 @@ public class PasswordResetService {
         userRepository.findByEmail(Emails.normalize(email)).ifPresent(this::issueToken);
     }
 
+    /** Méthode resetPassword : exécute cette opération métier. */
     public void resetPassword(String token, String newPassword) {
         // Find and delete in one atomic step, so a link works only once.
         Query validToken = Query.query(Criteria.where("tokenHash").is(hash(token)).and("expiresAt").gt(Instant.now()));
@@ -52,6 +55,7 @@ public class PasswordResetService {
         userRepository.save(user);
     }
 
+    /** Méthode issueToken : exécute cette opération métier. */
     private void issueToken(User user) {
         byte[] bytes = new byte[32];
         RANDOM.nextBytes(bytes);
@@ -60,6 +64,7 @@ public class PasswordResetService {
         // Everything after "#" stays in the browser: the token never reaches server logs.
         events.publishEvent(new ResetRequested(user.getEmail(), frontendUrl + "/#/reset-password?token=" + token));
     }
+    /** Méthode hash : exécute cette opération métier. */
     private static String hash(String token) {
         try { return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(token.getBytes(StandardCharsets.UTF_8))); }
         catch (NoSuchAlgorithmException ex) { throw new IllegalStateException("SHA-256 is not available", ex); }

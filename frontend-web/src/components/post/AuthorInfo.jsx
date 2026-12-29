@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (AuthorInfo) du domaine post.
 import { useApp } from '../../context/AppContext';
 import { formatRelativeTime } from '../../utils/format';
 import Avatar from '../common/Avatar';

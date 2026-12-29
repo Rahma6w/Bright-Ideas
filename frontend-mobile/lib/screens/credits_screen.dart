@@ -1,3 +1,4 @@
+// Bright Ideas — Écran Flutter (credits_screen) de l'application mobile Android.
 import 'package:flutter/material.dart';
 import '../config/strings.dart';
 import 'package:provider/provider.dart';
@@ -19,6 +20,7 @@ class CreditsScreen extends StatefulWidget {
   State<CreditsScreen> createState() => _CreditsScreenState();
 }
 
+// Classe _CreditsScreenState : gère l'affichage ou la logique associée.
 class _CreditsScreenState extends State<CreditsScreen> {
   Catalog? _catalog;
   CreditSummary? _summary;
@@ -26,11 +28,13 @@ class _CreditsScreenState extends State<CreditsScreen> {
   String? _buying;
 
   @override
+  // Méthode initState : traite cette action ou construit l'interface.
   void initState() {
     super.initState();
     _load();
   }
 
+  // Méthode _load : traite cette action ou construit l'interface.
   Future<void> _load() async {
     final api = context.read<BrightIdeasApi>();
     final session = context.read<SessionController>();
@@ -49,6 +53,7 @@ class _CreditsScreenState extends State<CreditsScreen> {
     }
   }
 
+  // Méthode _buy : traite cette action ou construit l'interface.
   Future<void> _buy(PackInfo pack) async {
     if (_buying != null) return;
     if (!await showCardPaymentDialog(context, pack)) return;
@@ -69,6 +74,7 @@ class _CreditsScreenState extends State<CreditsScreen> {
   }
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     final catalog = _catalog;
     final summary = _summary;
@@ -124,6 +130,7 @@ class _CreditsScreenState extends State<CreditsScreen> {
   }
 }
 
+// Classe _PackCard : gère l'affichage ou la logique associée.
 class _PackCard extends StatelessWidget {
   const _PackCard({required this.pack, required this.busy, required this.disabled, required this.onBuy});
   final PackInfo pack;
@@ -132,6 +139,7 @@ class _PackCard extends StatelessWidget {
   final VoidCallback onBuy;
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(16),
@@ -163,11 +171,13 @@ class _PackCard extends StatelessWidget {
   }
 }
 
+// Classe _HistoryRow : gère l'affichage ou la logique associée.
 class _HistoryRow extends StatelessWidget {
   const _HistoryRow({required this.entry});
   final CreditEntry entry;
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     final sign = entry.amount > 0 ? '+' : (entry.amount < 0 ? '−' : '');
     final amount = entry.amount == 0 ? '' : '$sign${formatSparks(entry.amount.abs())}';

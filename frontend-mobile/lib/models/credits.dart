@@ -1,3 +1,4 @@
+// Bright Ideas — Modèle Dart (credits) reflétant les objets JSON de l'API.
 import 'json.dart';
 
 /// Mirrors the records in backend/.../credits/CreditsDtos.java.
@@ -18,6 +19,7 @@ class GiftInfo {
       );
 }
 
+// Classe PackInfo : gère l'affichage ou la logique associée.
 class PackInfo {
   const PackInfo({required this.id, required this.sparks, required this.priceMillimes, required this.tagline});
   final String id;
@@ -33,6 +35,7 @@ class PackInfo {
       );
 }
 
+// Classe Catalog : gère l'affichage ou la logique associée.
 class Catalog {
   const Catalog({required this.packs, required this.gifts});
   final List<PackInfo> packs;
@@ -66,6 +69,7 @@ class CreditEntry {
       );
 }
 
+// Classe CreditSummary : gère l'affichage ou la logique associée.
 class CreditSummary {
   const CreditSummary({required this.balance, required this.freeGiftsLeftToday, required this.history});
   final int balance;
@@ -79,6 +83,7 @@ class CreditSummary {
       );
 }
 
+// Classe GiftResult : gère l'affichage ou la logique associée.
 class GiftResult {
   const GiftResult({required this.balance, required this.message, this.postGifts, this.postBoost});
   final int balance;

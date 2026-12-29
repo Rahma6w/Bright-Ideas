@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (TeamButton) du domaine post.
 import { Hammer } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -55,6 +56,7 @@ export default function TeamButton({ post }) {
   );
 }
 
+// Fonction / Composant TeamPicker.
 function TeamPicker({ post, onClose, onStarted }) {
   const { t } = useTranslation();
   const { showToast } = useApp();
@@ -75,6 +77,7 @@ function TeamPicker({ post, onClose, onStarted }) {
   const toggle = (person) => setChosen((list) => (list.some((p) => p.userId === person.userId)
     ? list.filter((p) => p.userId !== person.userId) : [...list, person]));
 
+  // Gestionnaire start.
   const start = async () => {
     setIsSending(true);
     try {

@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (Avatar) du domaine common.
 import { mediaSrc } from '../../api';
 
 /** Decorative: the person's name is always written next to it. */

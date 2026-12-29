@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (EditProfileModal) du domaine profile.
 import { useState } from 'react';
 import { api } from '../../api';
 import { useApp } from '../../context/AppContext';
@@ -7,6 +8,7 @@ import Field from '../common/Field';
 import Modal from '../common/Modal';
 import { useTranslation } from 'react-i18next';
 
+// Fonction / Composant EditProfileModal.
 export default function EditProfileModal({ onSaved, onClose }) {
   const { t } = useTranslation();
   const { currentUser, setCurrentUser, showToast } = useApp();

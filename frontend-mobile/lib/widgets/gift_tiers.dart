@@ -1,3 +1,4 @@
+// Bright Ideas — Widget Flutter réutilisable (gift_tiers) de l'interface mobile.
 import 'package:flutter/material.dart';
 import 'dark_filter.dart';
 import '../config/app_theme.dart';
@@ -34,6 +35,7 @@ class GiftImage extends StatelessWidget {
   final double size;
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     final path = giftImages[giftId];
     if (path == null) return SizedBox(width: size, height: size);
@@ -73,6 +75,7 @@ class GiftTiers extends StatelessWidget {
   final String? Function(GiftInfo gift)? hintFor;
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return Wrap(
       spacing: 8,
@@ -91,6 +94,7 @@ class GiftTiers extends StatelessWidget {
   }
 }
 
+// Classe _Tier : gère l'affichage ou la logique associée.
 class _Tier extends StatelessWidget {
   const _Tier({required this.gift, required this.selected, required this.disabled, required this.hint, required this.onTap});
 
@@ -101,6 +105,7 @@ class _Tier extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return Opacity(
       opacity: disabled ? 0.45 : 1,

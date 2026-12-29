@@ -1,8 +1,10 @@
+// Bright Ideas — Hook React personnalisé (useToasts) mutualisant la logique d'état ou d'appel API.
 import { useCallback, useRef, useState } from 'react';
 import i18n from '../i18n';
 
 const MAX_VISIBLE = 3;
 
+// Fonction / Composant useToasts.
 export function useToasts() {
   const [toasts, setToasts] = useState([]);
   const nextId = useRef(0);

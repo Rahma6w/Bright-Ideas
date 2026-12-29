@@ -1,3 +1,4 @@
+// Bright Ideas — Écran Flutter (settings_screen) de l'application mobile Android.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -17,6 +18,7 @@ class SettingsScreen extends StatefulWidget {
   State<SettingsScreen> createState() => _SettingsScreenState();
 }
 
+// Classe _SettingsScreenState : gère l'affichage ou la logique associée.
 class _SettingsScreenState extends State<SettingsScreen> {
   final _password = TextEditingController();
   final _confirmation = TextEditingController();
@@ -29,6 +31,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _busy = false;
 
   @override
+  // Méthode dispose : traite cette action ou construit l'interface.
   void dispose() {
     _password.dispose();
     _confirmation.dispose();
@@ -38,6 +41,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     super.dispose();
   }
 
+  // Méthode _changePassword : traite cette action ou construit l'interface.
   Future<void> _changePassword() async {
     final api = context.read<BrightIdeasApi>();
     final session = context.read<SessionController>();
@@ -71,6 +75,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
   }
 
+  // Méthode _delete : traite cette action ou construit l'interface.
   Future<void> _delete() async {
     final api = context.read<BrightIdeasApi>();
     final session = context.read<SessionController>();
@@ -96,6 +101,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsController>();
     final user = context.watch<SessionController>().user;

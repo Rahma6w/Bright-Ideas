@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (Sidebar) du domaine layout.
 import { X } from 'lucide-react';
 import { useRef } from 'react';
 import { NAV_ITEMS, STAFF_ROUTE } from '../../config/navigation';
@@ -13,6 +14,7 @@ export default function Sidebar({ isOverlay, isOpen, onClose }) {
   const ref = useRef(null);
   useDialog(ref, onClose, isOpen);
 
+  // Gestionnaire handleSelect.
   const handleSelect = (id) => {
     navigate(id);
     onClose();

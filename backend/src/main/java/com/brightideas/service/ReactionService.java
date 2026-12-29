@@ -1,5 +1,6 @@
 package com.brightideas.service;
 
+/* Bright Ideas — Service métier (ReactionService) implémentant les règles applicatives et validations. */
 import com.brightideas.dto.PostResponse;
 import com.brightideas.entity.*;
 import org.springframework.data.mongodb.core.FindAndModifyOptions;
@@ -13,6 +14,7 @@ import org.springframework.web.server.ResponseStatusException;
 import java.time.LocalDateTime;
 
 @Service
+/** Définition de class ReactionService. */
 public class ReactionService {
     private final MongoTemplate mongoTemplate;
     private final PostService postService;
@@ -42,6 +44,7 @@ public class ReactionService {
         return postAssembler.toResponse(post, userId);
     }
 
+    /** Méthode remove : exécute cette opération métier. */
     public PostResponse remove(String postId, String userId) {
         Post post = reactablePost(postId, userId);
         Reaction removed = mongoTemplate.findAndRemove(byId(postId, userId), Reaction.class);
@@ -53,6 +56,7 @@ public class ReactionService {
         return postAssembler.toResponse(post, userId);
     }
 
+    /** Méthode reactablePost : exécute cette opération métier. */
     private Post reactablePost(String postId, String userId) {
         userService.getActiveUser(userId);
         Post post = postService.visiblePost(postId, userId);
@@ -61,6 +65,7 @@ public class ReactionService {
         return post;
     }
     private Query byId(String postId, String userId) { return Query.query(Criteria.where("_id").is(Reaction.idOf(postId, userId))); }
+    /** Méthode changeReputation : exécute cette opération métier. */
     private void changeReputation(Post post, String reactorId, int change) {
         if (post.getUserId().equals(reactorId)) return;
         mongoTemplate.updateFirst(Query.query(Criteria.where("_id").is(post.getUserId())), new Update().inc("reputation", change), User.class);

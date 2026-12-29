@@ -1,3 +1,4 @@
+// Bright Ideas — Widget Flutter réutilisable (post_card) de l'interface mobile.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -19,6 +20,7 @@ class PostCard extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     final cover = post.coverImage;
     final sync = context.read<PostSync>();
@@ -99,6 +101,7 @@ class _TrendingBadge extends StatelessWidget {
   const _TrendingBadge();
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),

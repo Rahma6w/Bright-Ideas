@@ -1,3 +1,4 @@
+// Bright Ideas — Widget Flutter réutilisable (profile_stats) de l'interface mobile.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -20,6 +21,7 @@ class ProfileStats extends StatelessWidget {
       );
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return Row(
       children: [
@@ -41,10 +43,12 @@ class ProfileStatsLoader extends StatefulWidget {
   State<ProfileStatsLoader> createState() => _ProfileStatsLoaderState();
 }
 
+// Classe _ProfileStatsLoaderState : gère l'affichage ou la logique associée.
 class _ProfileStatsLoaderState extends State<ProfileStatsLoader> {
   Map<String, dynamic>? _profile;
 
   @override
+  // Méthode initState : traite cette action ou construit l'interface.
   void initState() {
     super.initState();
     context.read<BrightIdeasApi>().profile(widget.userId).then((value) {

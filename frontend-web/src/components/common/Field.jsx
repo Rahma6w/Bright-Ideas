@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (Field) du domaine common.
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

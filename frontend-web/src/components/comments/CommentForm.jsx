@@ -1,15 +1,18 @@
+// Bright Ideas — Composant React (CommentForm) du domaine comments.
 import { Send } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 const MAX_LENGTH = 1000;
 
+// Fonction / Composant CommentForm.
 export default function CommentForm({ onSend, disabled = false }) {
   const { t } = useTranslation();
   const [text, setText] = useState('');
   const [isSending, setIsSending] = useState(false);
   const canSend = text.trim().length > 0 && !disabled && !isSending;
 
+  // Gestionnaire submit.
   const submit = async (event) => {
     event.preventDefault();
     if (!canSend) return;

@@ -1,9 +1,11 @@
+// Bright Ideas — Internationalisation (index) pour la traduction FR/EN de l'interface Web.
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import fr from './fr';
 
 const STORAGE_KEY = 'bright-ideas-language';
 
+// Fonction / Composant savedLanguage.
 function savedLanguage() {
   try {
     return localStorage.getItem(STORAGE_KEY) === 'fr' ? 'fr' : 'en';
@@ -28,6 +30,7 @@ i18n.use(initReactI18next).init({
 
 document.documentElement.lang = i18n.language;
 
+// Fonction / Composant changeLanguage.
 export function changeLanguage(language) {
   i18n.changeLanguage(language);
   document.documentElement.lang = language;

@@ -1,3 +1,4 @@
+// Bright Ideas — Écran Flutter (profile_tab) de l'application mobile Android.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -22,6 +23,7 @@ class ProfileTab extends StatelessWidget {
   const ProfileTab({super.key});
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     final session = context.watch<SessionController>();
     final user = session.user;

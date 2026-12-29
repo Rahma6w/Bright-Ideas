@@ -1,7 +1,9 @@
+// Bright Ideas — Composant React (FeedFilters) du domaine feed.
 import { ChevronDown } from 'lucide-react';
 import { SORT_OPTIONS, TIME_RANGES } from '../../config/feed';
 import { useTranslation } from 'react-i18next';
 
+// Fonction / Composant FeedFilters.
 export default function FeedFilters({ sort, timeRange, onChange }) {
   const { t } = useTranslation();
   return (

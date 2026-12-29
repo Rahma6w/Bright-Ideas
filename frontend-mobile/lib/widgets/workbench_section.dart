@@ -1,3 +1,4 @@
+// Bright Ideas — Widget Flutter réutilisable (workbench_section) de l'interface mobile.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -17,16 +18,19 @@ class WorkbenchSection extends StatefulWidget {
   State<WorkbenchSection> createState() => _WorkbenchSectionState();
 }
 
+// Classe _WorkbenchSectionState : gère l'affichage ou la logique associée.
 class _WorkbenchSectionState extends State<WorkbenchSection> {
   List<Map<String, dynamic>>? _projects;
   String? _error;
 
   @override
+  // Méthode initState : traite cette action ou construit l'interface.
   void initState() {
     super.initState();
     _load();
   }
 
+  // Méthode _load : traite cette action ou construit l'interface.
   Future<void> _load() async {
     try {
       final list = await context.read<BrightIdeasApi>().userProjects(widget.userId);
@@ -39,6 +43,7 @@ class _WorkbenchSectionState extends State<WorkbenchSection> {
     }
   }
 
+  // Méthode _add : traite cette action ou construit l'interface.
   Future<void> _add() async {
     final api = context.read<BrightIdeasApi>();
     final title = TextEditingController();
@@ -93,6 +98,7 @@ class _WorkbenchSectionState extends State<WorkbenchSection> {
     if (saved == true) _load();
   }
 
+  // Méthode _remove : traite cette action ou construit l'interface.
   Future<void> _remove(String projectId) async {
     try {
       await context.read<BrightIdeasApi>().deleteProject(projectId);
@@ -103,6 +109,7 @@ class _WorkbenchSectionState extends State<WorkbenchSection> {
   }
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     final projects = _projects;
     return Column(

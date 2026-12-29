@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (GiftTiers) du domaine credits.
 import GiftIcon from './GiftIcon';
 import { formatNumber } from '../../utils/format';
 import { useTranslation } from 'react-i18next';

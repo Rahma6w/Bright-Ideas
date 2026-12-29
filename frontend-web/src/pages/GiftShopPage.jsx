@@ -1,3 +1,4 @@
+// Bright Ideas — Page React (GiftShopPage) représentant un écran principal de l'interface Web.
 import { useState } from 'react';
 import EmptyState from '../components/common/EmptyState';
 import LoadingSpinner from '../components/common/LoadingSpinner';
@@ -8,6 +9,7 @@ import { useCatalog } from '../hooks/useCredits';
 import { formatNumber } from '../utils/format';
 import { useTranslation } from 'react-i18next';
 
+// Fonction / Composant ShopContent.
 function ShopContent() {
   const { t } = useTranslation();
   const { currentUser, navigate } = useApp();
@@ -44,6 +46,7 @@ function ShopContent() {
   );
 }
 
+// Fonction / Composant GiftShopPage.
 export default function GiftShopPage() {
   const { t } = useTranslation();
   const { currentUser, navigate } = useApp();

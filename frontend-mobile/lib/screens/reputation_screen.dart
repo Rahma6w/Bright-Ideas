@@ -1,3 +1,4 @@
+// Bright Ideas — Écran Flutter (reputation_screen) de l'application mobile Android.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -16,17 +17,20 @@ class ReputationScreen extends StatefulWidget {
   State<ReputationScreen> createState() => _ReputationScreenState();
 }
 
+// Classe _ReputationScreenState : gère l'affichage ou la logique associée.
 class _ReputationScreenState extends State<ReputationScreen> {
   static const int _maxShown = 3;
   List<Map<String, dynamic>>? _badges;
   String? _error;
 
   @override
+  // Méthode initState : traite cette action ou construit l'interface.
   void initState() {
     super.initState();
     _load();
   }
 
+  // Méthode _load : traite cette action ou construit l'interface.
   Future<void> _load() async {
     try {
       final list = await context.read<BrightIdeasApi>().myBadges();
@@ -38,6 +42,7 @@ class _ReputationScreenState extends State<ReputationScreen> {
     }
   }
 
+  // Méthode _toggle : traite cette action ou construit l'interface.
   Future<void> _toggle(Map<String, dynamic> badge) async {
     final badges = _badges!;
     final shown = [for (final b in badges) if (b['displayed'] == true) '${b['name']}'];
@@ -63,6 +68,7 @@ class _ReputationScreenState extends State<ReputationScreen> {
   }
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     final badges = _badges;
     return Scaffold(
@@ -78,6 +84,7 @@ class _ReputationScreenState extends State<ReputationScreen> {
     );
   }
 
+  // Méthode _card : traite cette action ou construit l'interface.
   Widget _card(Map<String, dynamic> badge) {
     final earned = badge['earned'] == true;
     final progress = (badge['progress'] as num?)?.toInt() ?? 0;

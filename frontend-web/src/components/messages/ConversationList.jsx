@@ -1,7 +1,9 @@
+// Bright Ideas — Composant React (ConversationList) du domaine messages.
 import Avatar from '../common/Avatar';
 import { formatRelativeTime } from '../../utils/format';
 import { useTranslation } from 'react-i18next';
 
+// Fonction / Composant ConversationList.
 export default function ConversationList({ conversations, activeId, onSelect }) {
   const { t } = useTranslation();
   if (conversations.length === 0) {

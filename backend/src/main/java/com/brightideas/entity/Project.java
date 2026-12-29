@@ -1,5 +1,6 @@
 package com.brightideas.entity;
 
+/* Bright Ideas — Entité / Énumération MongoDB (Project) modélisant les données persistées. */
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -7,6 +8,7 @@ import java.time.LocalDateTime;
 
 /** An item "on the workbench" of a profile. */
 @Document("projects")
+/** Définition de class Project. */
 public class Project {
     @Id
     private String projectId;

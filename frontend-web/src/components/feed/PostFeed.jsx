@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (PostFeed) du domaine feed.
 import { useApp } from '../../context/AppContext';
 import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import { useFeed } from '../../hooks/useFeed';
@@ -8,6 +9,7 @@ import FeedPagination from './FeedPagination';
 import PostList from './PostList';
 import { useTranslation } from 'react-i18next';
 
+// Fonction / Composant PostFeed.
 export default function PostFeed({ filters, onReset }) {
   const { t } = useTranslation();
   const { currentUser } = useApp();

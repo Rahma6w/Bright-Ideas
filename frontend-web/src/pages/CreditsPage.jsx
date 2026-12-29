@@ -1,3 +1,4 @@
+// Bright Ideas — Page React (CreditsPage) représentant un écran principal de l'interface Web.
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '../api';
 import EmptyState from '../components/common/EmptyState';
@@ -11,6 +12,7 @@ import { useCatalog } from '../hooks/useCredits';
 import { formatNumber, formatRelativeTime } from '../utils/format';
 import { useTranslation } from 'react-i18next';
 
+// Fonction / Composant HistoryRow.
 function HistoryRow({ item }) {
   return (
     <li className="history__row">
@@ -28,6 +30,7 @@ function HistoryRow({ item }) {
   );
 }
 
+// Fonction / Composant CreditsContent.
 function CreditsContent() {
   const { t } = useTranslation();
   const { setCurrentUser, showToast } = useApp();
@@ -42,6 +45,7 @@ function CreditsContent() {
     if (data) setSummary(data);
   }, [data]);
 
+  // Gestionnaire buy.
   const buy = async (pack) => {
     setBuying(pack.id);
         try {
@@ -118,13 +122,19 @@ function CreditsContent() {
         )}
         <p className="credits-note">{t('Sparks are simulated, non-transferable and have no cash value.')}</p>
       </section>
-            {paying && (
-              <CardPaymentModal pack={paying} isPaying={buying !== null} onPay={() => buy(paying)} onClose={() => setPaying(null)} />
-            )}
+      {paying && (
+        <CardPaymentModal
+          pack={paying}
+          isPaying={buying !== null}
+          onPay={() => buy(paying)}
+          onClose={() => setPaying(null)}
+        />
+      )}
     </>
   );
 }
 
+// Fonction / Composant CreditsPage.
 export default function CreditsPage() {
   const { t } = useTranslation();
   const { currentUser, navigate } = useApp();

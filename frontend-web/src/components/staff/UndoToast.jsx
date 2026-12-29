@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (UndoToast) du domaine staff.
 import { useEffect } from 'react';
 
 /** Small confirmation with an Undo button; closes itself after a few seconds. */

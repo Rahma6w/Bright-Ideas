@@ -1,3 +1,4 @@
+// Bright Ideas — Hook React personnalisé (useHashRoute) mutualisant la logique d'état ou d'appel API.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
 const readHash = () => window.location.hash.replace(/^#\/?/, '');
@@ -10,6 +11,7 @@ export function useHashRoute(fallback) {
   const [hash, setHash] = useState(readHash);
 
   useEffect(() => {
+    // Gestionnaire onChange.
     const onChange = () => {
       setHash(readHash());
       window.scrollTo(0, 0);

@@ -1,3 +1,4 @@
+// Bright Ideas — Écran Flutter (login_screen) de l'application mobile Android.
 import 'package:flutter/material.dart';
 import '../config/strings.dart';
 import 'package:provider/provider.dart';
@@ -9,6 +10,7 @@ import '../widgets/auth_form_bits.dart';
 import 'forgot_password_screen.dart';
 import 'register_screen.dart';
 
+// Classe LoginScreen : gère l'affichage ou la logique associée.
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -16,6 +18,7 @@ class LoginScreen extends StatefulWidget {
   State<LoginScreen> createState() => _LoginScreenState();
 }
 
+// Classe _LoginScreenState : gère l'affichage ou la logique associée.
 class _LoginScreenState extends State<LoginScreen> {
   final _email = TextEditingController();
   final _password = TextEditingController();
@@ -25,12 +28,14 @@ class _LoginScreenState extends State<LoginScreen> {
   Map<String, String> _errors = const {};
 
   @override
+  // Méthode dispose : traite cette action ou construit l'interface.
   void dispose() {
     _email.dispose();
     _password.dispose();
     super.dispose();
   }
 
+  // Méthode _submit : traite cette action ou construit l'interface.
   Future<void> _submit() async {
     if (_sending) return;
     final email = _email.text.trim();
@@ -67,6 +72,7 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppTheme.appBar(),

@@ -1,3 +1,4 @@
+// Bright Ideas — Utilitaire front-end (fetchAll) (formatage, validation, helpers).
 /** Reads every page of a server list, so reports can be split by type and matched with their idea or member. */
 export async function fetchAll(getPage) {
   const items = [];

@@ -10,8 +10,13 @@ import org.springframework.web.bind.annotation.*;
 
 import static com.brightideas.controller.CurrentUser.userId;
 
+/**
+ * Sprint 2 - Contrôleur REST de soumission des signalements par les membres
+ * (signalement d'une idée ou d'un profil utilisateur).
+ */
 @RestController
 @RequestMapping("/api")
+/** Définition de class ReportSubmissionController. */
 public class ReportSubmissionController {
     private final ReportSubmissionService reportSubmissionService;
 
@@ -19,6 +24,7 @@ public class ReportSubmissionController {
         this.reportSubmissionService = reportSubmissionService;
     }
 
+    /** Enregistre un signalement sur une idée publiée (HTTP 201). */
     @PostMapping("/posts/{postId}/reports")
     @ResponseStatus(HttpStatus.CREATED)
     public void reportPost(
@@ -29,6 +35,7 @@ public class ReportSubmissionController {
         reportSubmissionService.reportPost(postId, request, userId(jwt));
     }
 
+    /** Enregistre un signalement sur le profil d'un autre membre (HTTP 201). */
     @PostMapping("/users/{profileId}/reports")
     @ResponseStatus(HttpStatus.CREATED)
     public void reportProfile(

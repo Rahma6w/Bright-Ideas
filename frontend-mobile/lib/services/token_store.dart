@@ -1,3 +1,4 @@
+// Bright Ideas — Service réseau Flutter (token_store) communiquant avec l'API REST.
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Keeps the JWT between launches. Same key name as the web app.
@@ -7,11 +8,13 @@ abstract class TokenStore {
   Future<void> clear();
 }
 
+// Classe PreferencesTokenStore : gère l'affichage ou la logique associée.
 class PreferencesTokenStore implements TokenStore {
   static const String _key = 'brightIdeasToken';
   String? _memory; // used if the device blocks storage
 
   @override
+  // Méthode read : traite cette action ou construit l'interface.
   Future<String?> read() async {
     try {
       final preferences = await SharedPreferences.getInstance();
@@ -22,6 +25,7 @@ class PreferencesTokenStore implements TokenStore {
   }
 
   @override
+  // Méthode save : traite cette action ou construit l'interface.
   Future<void> save(String token) async {
     _memory = token;
     try {
@@ -33,6 +37,7 @@ class PreferencesTokenStore implements TokenStore {
   }
 
   @override
+  // Méthode clear : traite cette action ou construit l'interface.
   Future<void> clear() async {
     _memory = null;
     try {

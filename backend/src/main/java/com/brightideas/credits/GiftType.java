@@ -1,5 +1,6 @@
 package com.brightideas.credits;
 
+/* Bright Ideas — Module Crédits Sparks & Cadeaux (GiftType) (transactions et catalogue). */
 /**
  * The seven gifts, from a free spark to a whole galaxy. Prices are in Sparks.
  * boostPoints is how much the gift counts in the feed ranking (and how much reputation the receiver gets).

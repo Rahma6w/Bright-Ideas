@@ -1,5 +1,7 @@
+// Bright Ideas — Composant React (SparkCard) du domaine panel.
 import { useTranslation } from 'react-i18next';
 
+// Fonction / Composant SparkCard.
 export default function SparkCard() {
   const { t } = useTranslation();
   return (

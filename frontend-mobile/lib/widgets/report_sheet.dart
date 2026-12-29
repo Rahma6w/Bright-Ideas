@@ -6,6 +6,7 @@ import '../config/strings.dart';
 import '../services/api_client.dart';
 import '../services/bright_ideas_api.dart';
 
+// Sprint 2 - Feuille modale Flutter pour signaler une idée ou un profil membre.
 const List<List<String>> _reasons = [
   ['SPAM', 'Spam or misleading promotion'],
   ['HARASSMENT', 'Harassment or hate'],
@@ -27,6 +28,7 @@ Future<void> showReportSheet(BuildContext context, {required bool isProfile, req
   );
 }
 
+// Classe _ReportForm : gère l'affichage ou la logique associée.
 class _ReportForm extends StatefulWidget {
   const _ReportForm({required this.isProfile, required this.targetId});
   final bool isProfile;
@@ -36,6 +38,7 @@ class _ReportForm extends StatefulWidget {
   State<_ReportForm> createState() => _ReportFormState();
 }
 
+// Classe _ReportFormState : gère l'affichage ou la logique associée.
 class _ReportFormState extends State<_ReportForm> {
   String _reason = 'SPAM';
   final _details = TextEditingController();
@@ -43,11 +46,13 @@ class _ReportFormState extends State<_ReportForm> {
   bool _busy = false;
 
   @override
+  // Méthode dispose : traite cette action ou construit l'interface.
   void dispose() {
     _details.dispose();
     super.dispose();
   }
 
+  // Méthode _send : traite cette action ou construit l'interface.
   Future<void> _send() async {
     final api = context.read<BrightIdeasApi>();
     final navigator = Navigator.of(context);
@@ -73,6 +78,7 @@ class _ReportFormState extends State<_ReportForm> {
   }
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return SafeArea(
       child: SingleChildScrollView(

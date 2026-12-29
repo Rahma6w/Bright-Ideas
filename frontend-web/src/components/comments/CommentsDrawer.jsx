@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (CommentsDrawer) du domaine comments.
 import { X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../../context/AppContext';
@@ -11,6 +12,7 @@ import CommentItem from './CommentItem';
 import { categoryLabel } from '../../config/categories';
 import { useTranslation } from 'react-i18next';
 
+// Fonction / Composant DrawerPanel.
 function DrawerPanel({ post, onClosed }) {
   const { t } = useTranslation();
   const [isClosing, setIsClosing] = useState(false);
@@ -28,6 +30,7 @@ function DrawerPanel({ post, onClosed }) {
     bodyRef.current.scrollTo({ top: bodyRef.current.scrollHeight, behavior: 'smooth' });
   }, [comments.length]);
 
+  // Gestionnaire handleSend.
   const handleSend = async (text) => {
     sentRef.current = await addComment(text);
     return sentRef.current;
@@ -86,6 +89,7 @@ function DrawerPanel({ post, onClosed }) {
   );
 }
 
+// Fonction / Composant CommentsDrawer.
 export default function CommentsDrawer() {
   const { commentsPost, closeComments } = useApp();
   if (!commentsPost) return null;

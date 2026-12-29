@@ -1,3 +1,4 @@
+// Bright Ideas — Page React (SettingsPage) représentant un écran principal de l'interface Web.
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api } from '../api';
@@ -20,6 +21,7 @@ export default function SettingsPage() {
     );
   }
 
+  // Gestionnaire exportData.
   const exportData = async () => {
     try {
       const ideas = await api.getMyPosts();
@@ -72,6 +74,7 @@ export default function SettingsPage() {
   );
 }
 
+// Fonction / Composant PasswordForm.
 function PasswordForm({ onChanged }) {
   const { t } = useTranslation();
   const [current, setCurrent] = useState('');
@@ -80,6 +83,7 @@ function PasswordForm({ onChanged }) {
   const [errors, setErrors] = useState({});
   const [isSending, setIsSending] = useState(false);
 
+  // Gestionnaire submit.
   const submit = async (event) => {
     event.preventDefault();
     const found = {};
@@ -112,6 +116,7 @@ function PasswordForm({ onChanged }) {
   );
 }
 
+// Fonction / Composant DeleteForm.
 function DeleteForm({ onDeleted }) {
   const { t } = useTranslation();
   const [password, setPassword] = useState('');
@@ -119,6 +124,7 @@ function DeleteForm({ onDeleted }) {
   const [errors, setErrors] = useState({});
   const [isSending, setIsSending] = useState(false);
 
+  // Gestionnaire submit.
   const submit = async (event) => {
     event.preventDefault();
     const next = {};

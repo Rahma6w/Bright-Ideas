@@ -1,3 +1,4 @@
+// Bright Ideas — Widget Flutter réutilisable (auth_form_bits) de l'interface mobile.
 import 'package:flutter/material.dart';
 
 import '../config/app_theme.dart';
@@ -8,6 +9,7 @@ class FormAlert extends StatelessWidget {
   final String message;
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
@@ -45,6 +47,7 @@ class LabeledField extends StatelessWidget {
   final VoidCallback? onSubmitted;
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),

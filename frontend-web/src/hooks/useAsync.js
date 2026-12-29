@@ -1,3 +1,4 @@
+// Bright Ideas — Hook React personnalisé (useAsync) mutualisant la logique d'état ou d'appel API.
 import { useEffect, useState } from 'react';
 
 /**

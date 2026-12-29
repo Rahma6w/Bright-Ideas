@@ -13,7 +13,12 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 
+/**
+ * Sprint 2 - Service métier des signalements utilisateur (idées et profils).
+ * Empêche l'auto-signalement et les doublons grâce à la vérification avant insertion.
+ */
 @Service
+/** Définition de class ReportSubmissionService. */
 public class ReportSubmissionService {
     private final ReportRepository reportRepository;
     private final PostService postService;
@@ -25,6 +30,7 @@ public class ReportSubmissionService {
         this.userService = userService;
     }
 
+    /** Vérifie que l'idée est visible et n'appartient pas au signaleur avant d'enregistrer le signalement. */
     public void reportPost(String postId, ReportSubmissionRequest request, String reporterId) {
         userService.getActiveUser(reporterId);
         Post post = postService.visiblePost(postId, reporterId);
@@ -34,6 +40,7 @@ public class ReportSubmissionService {
         save(ReportTarget.POST, postId, request, reporterId);
     }
 
+    /** Vérifie que le profil cible est actif et distinct du signaleur avant d'enregistrer le signalement. */
     public void reportProfile(String profileId, ReportSubmissionRequest request, String reporterId) {
         userService.getActiveUser(reporterId);
         if (profileId.equals(reporterId)) {
@@ -46,6 +53,7 @@ public class ReportSubmissionService {
         save(ReportTarget.PROFILE, profileId, request, reporterId);
     }
 
+    /** Méthode save : exécute cette opération métier. */
     private void save(ReportTarget targetType, String targetId, ReportSubmissionRequest request, String reporterId) {
         if (reportRepository.existsByReporterIdAndTargetTypeAndTargetId(reporterId, targetType, targetId)) {
             throw new ConflictException("report", "You have already reported this item.");

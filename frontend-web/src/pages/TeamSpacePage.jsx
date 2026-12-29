@@ -1,3 +1,4 @@
+// Bright Ideas — Page React (TeamSpacePage) représentant un écran principal de l'interface Web.
 import MuralArt from '../components/common/MuralArt';
 import { ArrowLeft, Hammer, MessageSquare } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -33,6 +34,7 @@ export default function TeamSpacePage({ postId }) {
   return postId ? <TeamSpace postId={postId} /> : <TeamList />;
 }
 
+// Fonction / Composant TeamList.
 function TeamList() {
   const { t } = useTranslation();
   const { navigate } = useApp();
@@ -69,6 +71,7 @@ function TeamList() {
   );
 }
 
+// Fonction / Composant TeamSpace.
 function TeamSpace({ postId }) {
   const { t } = useTranslation();
   const { currentUser, navigate, showToast } = useApp();
@@ -105,6 +108,7 @@ function TeamSpace({ postId }) {
   if (!space) return <div className="page"><LoadingSpinner /></div>;
 
   const done = space.status === 'REALISED';
+  // Gestionnaire markRealised.
   const markRealised = async () => {
     try {
       await api.completeRealisation(postId);
@@ -116,6 +120,7 @@ function TeamSpace({ postId }) {
   };
 
   const isLeader = space.ownerId === currentUser.userId;
+  // Gestionnaire reopen.
   const reopen = async () => {
     try {
       await api.reopenTeam(postId);
@@ -125,6 +130,7 @@ function TeamSpace({ postId }) {
       showError(problem);
     }
   };
+  // Gestionnaire deleteSpace.
   const deleteSpace = async () => {
     if (!window.confirm(t('Delete this team space? The whiteboard, tasks and notes are lost. The idea and the team chat stay.'))) return;
     try {

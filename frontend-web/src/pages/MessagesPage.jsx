@@ -1,3 +1,4 @@
+// Bright Ideas — Page React (MessagesPage) représentant un écran principal de l'interface Web.
 import { PenSquare, Users } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '../api';
@@ -75,6 +76,7 @@ export default function MessagesPage() {
 
   const selected = conversations?.find((item) => item.conversationId === param) ?? null;
 
+  // Gestionnaire handleOpened.
   const handleOpened = (conversation) => {
     setIsComposing(false);
     setConversations((list) => (list?.some((item) => item.conversationId === conversation.conversationId)
@@ -82,11 +84,13 @@ export default function MessagesPage() {
     navigate(`messages/${conversation.conversationId}`);
   };
 
+  // Gestionnaire handleRead.
   const handleRead = (conversationId) => {
     setConversations((list) => list?.map((item) => (item.conversationId === conversationId ? { ...item, unreadCount: 0 } : item)));
     refreshUnread();
   };
 
+  // Gestionnaire handleSent.
   const handleSent = (message) => {
     setConversations((list) => {
       if (!list) return list;

@@ -1,5 +1,6 @@
 package com.brightideas.credits;
 
+/* Bright Ideas — Module Crédits Sparks & Cadeaux (SparkPack) (transactions et catalogue). */
 import java.util.List;
 import java.util.Optional;
 
@@ -14,6 +15,7 @@ public record SparkPack(String id, int sparks, int priceMillimes, String tagline
         new SparkPack("large", 20_000, 19_990, "Spread the warmth"),
         new SparkPack("huge", 50_000, 49_990, "Light up the sky"));
 
+    /** Méthode find : exécute cette opération métier. */
     public static Optional<SparkPack> find(String id) {
         return ALL.stream().filter(pack -> pack.id().equals(id)).findFirst();
     }

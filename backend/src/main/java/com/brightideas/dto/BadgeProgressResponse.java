@@ -1,5 +1,6 @@
 package com.brightideas.dto;
 
+/* Bright Ideas — DTO (BadgeProgressResponse) définissant le contrat d'échange JSON de l'API REST. */
 public record BadgeProgressResponse(
     String id,
     String name,

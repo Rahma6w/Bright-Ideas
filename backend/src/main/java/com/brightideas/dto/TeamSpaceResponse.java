@@ -1,5 +1,6 @@
 package com.brightideas.dto;
 
+/* Bright Ideas — DTO (TeamSpaceResponse) définissant le contrat d'échange JSON de l'API REST. */
 import java.time.Instant;
 import java.util.List;
 

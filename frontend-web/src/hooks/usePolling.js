@@ -1,3 +1,4 @@
+// Bright Ideas — Hook React personnalisé (usePolling) mutualisant la logique d'état ou d'appel API.
 import { useEffect, useRef } from 'react';
 
 /** Calls `callback` every `delay` ms while the tab is visible. The newest callback is always used. */

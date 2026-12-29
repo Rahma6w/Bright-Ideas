@@ -1,5 +1,6 @@
 package com.brightideas.service;
 
+/* Bright Ideas — Service métier (RealisationService) implémentant les règles applicatives et validations. */
 import com.brightideas.dto.GroupRequest;
 import com.brightideas.dto.RealisationResponse;
 import com.brightideas.entity.Post;
@@ -15,6 +16,7 @@ import java.util.List;
 
 /** "Realise an idea": the author of a published idea gathers a team, which gets its own group conversation. */
 @Service
+/** Définition de class RealisationService. */
 public class RealisationService {
     private final RealisationRepository realisations; private final PostRepository posts; private final MessagingService messaging;
 
@@ -23,6 +25,7 @@ public class RealisationService {
         this.realisations = realisations; this.posts = posts; this.messaging = messaging;
     }
 
+    /** Méthode start : exécute cette opération métier. */
     public RealisationResponse start(String postId, String userId, List<String> memberIds) {
         Post post = ownPost(postId, userId);
         if (post.getStatus() != PostStatus.ACTIVE)
@@ -50,6 +53,7 @@ public class RealisationService {
         return RealisationResponse.from(realisation);
     }
 
+    /** Méthode complete : exécute cette opération métier. */
     public RealisationResponse complete(String postId, String userId) {
         ownPost(postId, userId);
         Realisation realisation = realisations.findByPostId(postId).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No team yet."));
@@ -57,6 +61,7 @@ public class RealisationService {
         return RealisationResponse.from(realisations.save(realisation));
     }
 
+    /** Méthode ownPost : exécute cette opération métier. */
     private Post ownPost(String postId, String userId) {
         return posts.findById(postId).filter(p -> p.getUserId().equals(userId))
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Idea not found."));

@@ -1,3 +1,4 @@
+// Bright Ideas — Widget Flutter réutilisable (engagement_sheet) de l'interface mobile.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -23,6 +24,7 @@ Future<void> showEngagementSheet(BuildContext context, String postId) {
   );
 }
 
+// Classe _EngagementBody : gère l'affichage ou la logique associée.
 class _EngagementBody extends StatefulWidget {
   const _EngagementBody({required this.postId, required this.scroll});
   final String postId;
@@ -32,6 +34,7 @@ class _EngagementBody extends StatefulWidget {
   State<_EngagementBody> createState() => _EngagementBodyState();
 }
 
+// Classe _EngagementBodyState : gère l'affichage ou la logique associée.
 class _EngagementBodyState extends State<_EngagementBody> {
   List<Map<String, dynamic>>? _reactors;
   List<Map<String, dynamic>>? _givers;
@@ -39,11 +42,13 @@ class _EngagementBodyState extends State<_EngagementBody> {
   bool _showGifts = false;
 
   @override
+  // Méthode initState : traite cette action ou construit l'interface.
   void initState() {
     super.initState();
     _load();
   }
 
+  // Méthode _load : traite cette action ou construit l'interface.
   Future<void> _load() async {
     final api = context.read<BrightIdeasApi>();
     try {
@@ -58,6 +63,7 @@ class _EngagementBodyState extends State<_EngagementBody> {
     }
   }
 
+  // Méthode _label : traite cette action ou construit l'interface.
   String _label(Map<String, dynamic> row) {
     final label = '${row['label']}';
     if (_showGifts) return label[0] + label.substring(1).toLowerCase();
@@ -65,6 +71,7 @@ class _EngagementBodyState extends State<_EngagementBody> {
   }
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     final rows = _showGifts ? _givers : _reactors;
     return Column(

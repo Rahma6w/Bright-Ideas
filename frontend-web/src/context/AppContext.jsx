@@ -1,3 +1,4 @@
+// Bright Ideas — Contexte React (AppContext) gérant l'état global de session et de navigation.
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { api, getToken, setToken, SIGNED_OUT_EVENT } from '../api';
 import { DEFAULT_FILTERS } from '../config/feed';
@@ -10,6 +11,7 @@ import { useToasts } from '../hooks/useToasts';
 const AppContext = createContext(null);
 const GUEST_KEY = 'brightIdeasGuest';
 
+// Gestionnaire readGuest.
 const readGuest = () => {
   try {
     return sessionStorage.getItem(GUEST_KEY) === 'yes';
@@ -18,6 +20,7 @@ const readGuest = () => {
   }
 };
 
+// Gestionnaire writeGuest.
 const writeGuest = (isGuest) => {
   try {
     if (isGuest) sessionStorage.setItem(GUEST_KEY, 'yes');
@@ -27,6 +30,7 @@ const writeGuest = (isGuest) => {
   }
 };
 
+// Fonction / Composant AppProvider.
 export function AppProvider({ children }) {
   const [currentUser, setCurrentUser] = useState(null);
   const [isGuest, setIsGuest] = useState(readGuest);
@@ -68,6 +72,7 @@ export function AppProvider({ children }) {
   useEffect(restoreSession, [restoreSession]);
 
   useEffect(() => {
+    // Gestionnaire onSignedOut.
     const onSignedOut = () => {
       setCurrentUser(null);
       setSavedIds([]);
@@ -205,6 +210,7 @@ export function AppProvider({ children }) {
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }
 
+// Fonction / Composant useApp.
 export function useApp() {
   const context = useContext(AppContext);
   if (!context) throw new Error('useApp must be used inside <AppProvider>');

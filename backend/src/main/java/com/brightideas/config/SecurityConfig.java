@@ -1,5 +1,6 @@
 package com.brightideas.config;
 
+/* Bright Ideas — Configuration Spring Boot (SecurityConfig) (sécurité, web ou initialisation). */
 import com.brightideas.dto.ApiError;
 import com.brightideas.entity.AccountStatus;
 import com.brightideas.repository.UserRepository;
@@ -43,6 +44,7 @@ import java.util.List;
 import java.util.Map;
 
 @Configuration
+/** Définition de class SecurityConfig. */
 public class SecurityConfig {
     private static final Logger log = LoggerFactory.getLogger(SecurityConfig.class);
 

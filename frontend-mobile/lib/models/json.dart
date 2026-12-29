@@ -1,3 +1,4 @@
+// Bright Ideas — Modèle Dart (json) reflétant les objets JSON de l'API.
 /// The API sends dates as ISO-8601 text, for example "2026-12-17T08:30:00Z".
 DateTime parseDate(Object? value) {
   if (value is String) {

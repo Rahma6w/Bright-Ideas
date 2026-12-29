@@ -1,5 +1,6 @@
 package com.brightideas;
 
+/* Bright Ideas — Tests unitaires/intégration JUnit (BadgeServiceTest). */
 import com.brightideas.dto.BadgeProgressResponse;
 import com.brightideas.entity.*;
 import com.brightideas.repository.CommentRepository;
@@ -19,6 +20,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
+import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -45,7 +47,7 @@ class BadgeServiceTest {
     void setUp() {
         badgeService = new BadgeService(postRepository, commentRepository, reactionRepository, userRepository, userService, mongoTemplate, transactions);
         user = new User("Test Member", "tester", "tester@example.test", "hash", Role.USER);
-        when(userService.getActiveUser("member-1")).thenReturn(user);
+        lenient().when(userService.getActiveUser("member-1")).thenReturn(user);
     }
 
     @Test
@@ -60,12 +62,12 @@ class BadgeServiceTest {
             givenFires.add(new Reaction("supported-" + (i % 7), "member-1", ReactionType.FIRE));
         }
         when(reactionRepository.findByUserIdAndTypeOrderByCreatedAtDesc("member-1", ReactionType.FIRE)).thenReturn(givenFires);
-        when(postRepository.findAllById(anyIterable())).thenReturn(
-            List.of(idea("supported-0", "creator-0"), idea("supported-1", "creator-1"),
-                idea("supported-2", "creator-2"), idea("supported-3", "creator-3"),
-                idea("supported-4", "creator-4"), idea("supported-5", "creator-5"),
-                idea("supported-6", "creator-6"))
-        );
+        List<Post> supportedPosts = List.of(
+            idea("supported-0", "creator-0"), idea("supported-1", "creator-1"),
+            idea("supported-2", "creator-2"), idea("supported-3", "creator-3"),
+            idea("supported-4", "creator-4"), idea("supported-5", "creator-5"),
+            idea("supported-6", "creator-6"));
+        when(postRepository.findAllById(anyIterable())).thenReturn(supportedPosts);
         when(reactionRepository.findByPostIdIn(anySet())).thenReturn(List.of(
             new Reaction("own-idea", "supporter-1", ReactionType.FIRE),
             new Reaction("own-idea", "supporter-2", ReactionType.FIRE),
@@ -172,11 +174,17 @@ class BadgeServiceTest {
     }
 
     private static Post idea(String id, String authorId) {
-        Post post = mock(Post.class);
-        when(post.getPostId()).thenReturn(id);
-        when(post.getUserId()).thenReturn(authorId);
-        when(post.getStatus()).thenReturn(PostStatus.ACTIVE);
-        when(post.getVisibility()).thenReturn(Visibility.PUBLIC);
+        Post post = new Post(
+            "Idea " + id,
+            "Test description",
+            Category.TECH,
+            Visibility.PUBLIC,
+            PostStatus.ACTIVE,
+            List.of(),
+            true,
+            authorId
+        );
+        ReflectionTestUtils.setField(post, "postId", id);
         return post;
     }
 

@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (Whiteboard) du domaine team.
 import { Plus, Trash2 } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -22,6 +23,7 @@ export default function Whiteboard({ postId, items, setItems, pause, showError }
 
   const replace = (updated) => setItems((list) => list.map((item) => (item.itemId === updated.itemId ? updated : item)));
 
+  // Gestionnaire add.
   const add = async (event) => {
     event.preventDefault();
     if (!text.trim()) return;
@@ -36,12 +38,14 @@ export default function Whiteboard({ postId, items, setItems, pause, showError }
     }
   };
 
+  // Gestionnaire startDrag.
   const startDrag = (event, note) => {
     if (editingId === note.itemId || event.target.closest('button, textarea')) return;
     event.currentTarget.setPointerCapture(event.pointerId);
     drag.current = { id: note.itemId, dx: event.clientX - note.x, dy: event.clientY - note.y };
     pause.current = true;
   };
+  // Gestionnaire moveDrag.
   const moveDrag = (event) => {
     const current = drag.current;
     if (!current) return;
@@ -49,6 +53,7 @@ export default function Whiteboard({ postId, items, setItems, pause, showError }
     const y = Math.max(0, Math.min(BOARD_HEIGHT - 90, event.clientY - current.dy));
     setItems((list) => list.map((item) => (item.itemId === current.id ? { ...item, x: Math.round(x), y: Math.round(y) } : item)));
   };
+  // Gestionnaire endDrag.
   const endDrag = async () => {
     const current = drag.current;
     drag.current = null;
@@ -63,6 +68,7 @@ export default function Whiteboard({ postId, items, setItems, pause, showError }
     }
   };
 
+  // Gestionnaire saveText.
   const saveText = async (note, value) => {
     setEditingId(null);
     pause.current = false;
@@ -74,6 +80,7 @@ export default function Whiteboard({ postId, items, setItems, pause, showError }
       showError(problem);
     }
   };
+  // Gestionnaire remove.
   const remove = async (note) => {
     try {
       await api.deleteTeamItem(postId, note.itemId);

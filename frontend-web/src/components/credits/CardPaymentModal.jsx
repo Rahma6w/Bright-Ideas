@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (CardPaymentModal) du domaine credits.
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatDinars } from '../../config/gifts';
@@ -16,6 +17,7 @@ export default function CardPaymentModal({ pack, isPaying, onPay, onClose }) {
   const [errors, setErrors] = useState({});
   const brand = cardBrand(number);
 
+  // Gestionnaire submit.
   const submit = (event) => {
     event.preventDefault();
     const found = validateCard({ number, expiry, cvv, name });

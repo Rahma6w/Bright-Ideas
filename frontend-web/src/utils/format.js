@@ -1,3 +1,4 @@
+// Bright Ideas — Utilitaire front-end (format) (formatage, validation, helpers).
 import i18n from '../i18n';
 const numberFormatter = new Intl.NumberFormat('en-US');
 

@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (GiftStats) du domaine staff.
 import { categoryLabel } from '../../config/categories';
 import { formatNumber } from '../../utils/format';
 import CategoryBars from './CategoryBars';

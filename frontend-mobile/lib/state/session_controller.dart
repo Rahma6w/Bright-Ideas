@@ -1,3 +1,4 @@
+// Bright Ideas — Contrôleur d'état Provider (session_controller) pour la session mobile.
 import 'package:flutter/foundation.dart';
 
 import '../config/dev_account.dart';
@@ -62,6 +63,7 @@ class SessionController extends ChangeNotifier {
     return user != null;
   }
 
+  // Méthode signIn : traite cette action ou construit l'interface.
   Future<void> signIn({required String email, required String password}) async {
     final auth = await _api.login(email: email, password: password);
     await _startSession(auth);
@@ -77,6 +79,7 @@ class SessionController extends ChangeNotifier {
     await _startSession(auth);
   }
 
+  // Méthode signOut : traite cette action ou construit l'interface.
   Future<void> signOut() async {
     _signedOutByChoice = true;
     await _tokens.clear();
@@ -114,6 +117,7 @@ class SessionController extends ChangeNotifier {
     }
   }
 
+  // Méthode _startSession : traite cette action ou construit l'interface.
   Future<void> _startSession(AuthResponse auth) async {
     _signedOutByChoice = false;
     await _tokens.save(auth.token);

@@ -1,5 +1,6 @@
 package com.brightideas.entity;
 
+/* Bright Ideas — Entité / Énumération MongoDB (Message) modélisant les données persistées. */
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.CompoundIndex;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -8,6 +9,7 @@ import java.time.temporal.ChronoUnit;
 
 @Document("messages")
 @CompoundIndex(name = "conversation_time", def = "{ 'conversationId': 1, 'createdAt': -1 }")
+/** Définition de class Message. */
 public class Message {
     @Id
     private String messageId;

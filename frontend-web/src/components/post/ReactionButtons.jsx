@@ -1,9 +1,11 @@
+// Bright Ideas — Composant React (ReactionButtons) du domaine post.
 import { Flame } from 'lucide-react';
 import { useState } from 'react';
 import { useReactions } from '../../hooks/usePost';
 import EngagementModal from '../credits/EngagementModal';
 import AnimatedCount from '../common/AnimatedCount';
 import { useTranslation } from 'react-i18next';
+import { playReactionSound } from '../../utils/sound';
 
 // Icons follow the design reference. Change them here only.
 const REACTIONS = [
@@ -11,6 +13,7 @@ const REACTIONS = [
   { id: 'ICE', style: 'ice', label: 'Ice', icon: '🧊' },
 ];
 
+// Fonction / Composant ReactionButtons.
 export default function ReactionButtons({ post }) {
   const { t } = useTranslation();
   const { activeReaction, counts, isDisabled, toggleReaction } = useReactions(post);
@@ -24,7 +27,10 @@ export default function ReactionButtons({ post }) {
           type="button"
           className={`reaction reaction--${style} ${activeReaction === id ? 'is-active' : ''}`}
           aria-pressed={activeReaction === id}
-          onClick={() => toggleReaction(id)}
+          onClick={() => {
+            playReactionSound(id, activeReaction !== id);
+            toggleReaction(id);
+          }}
           disabled={isDisabled}
           title={isDisabled ? t('Reactions are turned off for this idea') : undefined}
         >

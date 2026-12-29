@@ -1,5 +1,6 @@
 package com.brightideas;
 
+/* Bright Ideas — Tests unitaires/intégration JUnit (MessagingFlowTest). */
 import com.brightideas.repository.ConversationRepository;
 import com.brightideas.repository.MessageRepository;
 import com.brightideas.repository.UserRepository;

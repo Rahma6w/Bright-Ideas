@@ -1,5 +1,6 @@
 package com.brightideas.credits;
 
+/* Bright Ideas — Module Crédits Sparks & Cadeaux (CreditsService) (transactions et catalogue). */
 import com.brightideas.credits.CreditsDtos.*;
 import com.brightideas.entity.*;
 import com.brightideas.repository.UserRepository;
@@ -24,6 +25,7 @@ import java.util.*;
  *  - Paid gifts can be sent as often as you can afford them.
  */
 @Service
+/** Définition de class CreditsService. */
 public class CreditsService {
     public static final int FREE_GIFTS_PER_DAY = 5;
 
@@ -41,12 +43,14 @@ public class CreditsService {
         this.transactions = transactions; this.ledger = ledger; this.badgeService = badgeService;
     }
 
+    /** Méthode catalog : exécute cette opération métier. */
     public CatalogResponse catalog() {
         return new CatalogResponse(
             SparkPack.ALL.stream().map(p -> new PackInfo(p.id(), p.sparks(), p.priceMillimes(), p.tagline())).toList(),
             Arrays.stream(GiftType.values()).map(g -> new GiftInfo(g.name(), g.label(), g.price(), g.boostPoints())).toList());
     }
 
+    /** Méthode summary : exécute cette opération métier. */
     public SummaryResponse summary(String userId) {
         userService.getActiveUser(userId);
         return new SummaryResponse(ledger.balance(userId), freeGiftsLeftToday(userId), history(userId));
@@ -61,6 +65,7 @@ public class CreditsService {
         return summary(userId);
     }
 
+    /** Méthode sendGift : exécute cette opération métier. */
     public GiftResponse sendGift(String senderId, GiftRequest request) {
         User sender = userService.getActiveUser(senderId);
         boolean toPost = request.postId() != null && !request.postId().isBlank();
@@ -128,6 +133,7 @@ public class CreditsService {
 
     // ----- helpers -----
 
+    /** Définition de record PostTotals. */
     private record PostTotals(Map<String, Integer> counts, long boost) { }
 
     /** All the gifts one idea received: how many of each kind, and their boost points together. */
@@ -141,6 +147,7 @@ public class CreditsService {
         return new PostTotals(counts, boost);
     }
 
+    /** Méthode checkFreeGift : exécute cette opération métier. */
     private void checkFreeGift(String userId, String freeGiftId) {
         if (transactions.existsById(freeGiftId)) throw new ResponseStatusException(HttpStatus.CONFLICT, "You already sent the free gift here.");
         if (freeGiftsLeftToday(userId) <= 0)
@@ -153,6 +160,7 @@ public class CreditsService {
         return (int) Math.max(0, FREE_GIFTS_PER_DAY - used);
     }
 
+    /** Méthode history : exécute cette opération métier. */
     private List<TransactionResponse> history(String userId) {
         List<CreditTransaction> rows = transactions.findTop50ByUserIdOrRecipientIdOrderByCreatedAtDesc(userId, userId);
         Set<String> otherIds = new HashSet<>();
@@ -182,6 +190,7 @@ public class CreditsService {
 
     private String nameOf(User user) { return user.getName(); }
 
+    /** Méthode shortTitle : exécute cette opération métier. */
     private static String shortTitle(String title) {
         if (title == null) return "an idea";
         return title.length() <= 40 ? title : title.substring(0, 39).trim() + "…";

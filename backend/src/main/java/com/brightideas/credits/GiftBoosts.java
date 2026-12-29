@@ -1,5 +1,6 @@
 package com.brightideas.credits;
 
+/* Bright Ideas — Module Crédits Sparks & Cadeaux (GiftBoosts) (transactions et catalogue). */
 import org.springframework.stereotype.Component;
 import java.util.Collection;
 import java.util.HashMap;
@@ -8,6 +9,7 @@ import java.util.Map;
 
 /** What gifts each idea received: used by the feed ranking (boost) and shown on the idea (counts). */
 @Component
+/** Définition de class GiftBoosts. */
 public class GiftBoosts {
     private final CreditTransactionRepository transactions;
     public GiftBoosts(CreditTransactionRepository transactions) { this.transactions = transactions; }

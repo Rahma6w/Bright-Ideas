@@ -1,5 +1,6 @@
 package com.brightideas.credits;
 
+/* Bright Ideas — Tests unitaires/intégration JUnit (CreditsServiceTest). */
 import com.brightideas.credits.CreditsDtos.*;
 import com.brightideas.entity.*;
 import com.brightideas.repository.UserRepository;

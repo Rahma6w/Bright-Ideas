@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (AddProjectModal) du domaine profile.
 import { useState } from 'react';
 import { api } from '../../api';
 import { useSubmit } from '../../hooks/useSubmit';

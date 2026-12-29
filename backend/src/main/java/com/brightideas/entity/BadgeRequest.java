@@ -1,5 +1,6 @@
 package com.brightideas.entity;
 
+/* Bright Ideas — Entité / Énumération MongoDB (BadgeRequest) modélisant les données persistées. */
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -7,6 +8,7 @@ import java.time.LocalDateTime;
 
 /** A member asks for (or is nominated for) a community badge. Staff approve or reject it on the dashboard. */
 @Document("badge_requests")
+/** Définition de class BadgeRequest. */
 public class BadgeRequest {
     @Id
     private String requestId;
@@ -23,6 +25,7 @@ public class BadgeRequest {
     public BadgeRequest(String userId, String badge, String evidence, LocalDateTime submittedAt) {
         this.userId = userId; this.badge = badge; this.evidence = evidence; this.submittedAt = submittedAt;
     }
+    /** Méthode decide : exécute cette opération métier. */
     public void decide(BadgeRequestStatus status, String reviewerId) {
         this.status = status; this.reviewerId = reviewerId; this.reviewedAt = LocalDateTime.now();
     }

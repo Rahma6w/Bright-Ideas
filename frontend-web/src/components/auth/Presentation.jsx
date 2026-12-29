@@ -1,4 +1,6 @@
+// Bright Ideas — Composant React (Presentation) du domaine auth.
 import { useTranslation } from 'react-i18next';
+// Fonction / Composant Presentation.
 export default function Presentation() {
   const { t } = useTranslation();
   return (

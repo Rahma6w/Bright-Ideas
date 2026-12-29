@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (BadgeQueue) du domaine staff.
 import { Search } from 'lucide-react';
 import { useState } from 'react';
 import { formatRelativeTime } from '../../utils/format';
@@ -15,6 +16,7 @@ const EMPTY_TEXT = {
   REJECTED: 'No rejected requests.',
 };
 
+// Fonction / Composant BadgeQueue.
 export default function BadgeQueue({ items, busyId, onDecide }) {
   const [tab, setTab] = useState('PENDING');
   const [search, setSearch] = useState('');

@@ -1,3 +1,4 @@
+// Bright Ideas — Écran Flutter (inbox_screen) de l'application mobile Android.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -24,6 +25,7 @@ class InboxScreen extends StatefulWidget {
   State<InboxScreen> createState() => _InboxScreenState();
 }
 
+// Classe _InboxScreenState : gère l'affichage ou la logique associée.
 class _InboxScreenState extends State<InboxScreen> {
   List<Map<String, dynamic>>? _conversations;
   String? _error;
@@ -32,6 +34,7 @@ class _InboxScreenState extends State<InboxScreen> {
   String? _loadedFor;
 
   @override
+  // Méthode initState : traite cette action ou construit l'interface.
   void initState() {
     super.initState();
     _live = context.read<MessageStream>().messages.listen((_) => _load());
@@ -39,12 +42,14 @@ class _InboxScreenState extends State<InboxScreen> {
   }
 
   @override
+  // Méthode dispose : traite cette action ou construit l'interface.
   void dispose() {
     _live?.cancel();
     _safetyNet?.cancel();
     super.dispose();
   }
 
+  // Méthode _load : traite cette action ou construit l'interface.
   Future<void> _load() async {
     final userId = context.read<SessionController>().user?.userId;
     if (userId == null || !mounted) return;
@@ -60,6 +65,7 @@ class _InboxScreenState extends State<InboxScreen> {
   }
 
   @override
+  // Méthode build : traite cette action ou construit l'interface.
   Widget build(BuildContext context) {
     final session = context.watch<SessionController>();
     final user = session.user;
@@ -117,6 +123,7 @@ class _InboxScreenState extends State<InboxScreen> {
     );
   }
 
+  // Méthode _tile : traite cette action ou construit l'interface.
   Widget _tile(Map<String, dynamic> conversation) {
     final isGroup = conversation['group'] == true;
     final other = (conversation['other'] as Map<String, dynamic>?) ?? const <String, dynamic>{};
@@ -138,6 +145,7 @@ class _InboxScreenState extends State<InboxScreen> {
     );
   }
 
+  // Méthode _compose : traite cette action ou construit l'interface.
   Future<void> _compose({required bool group}) async {
     final opened = await Navigator.of(context).push<Map<String, dynamic>>(MaterialPageRoute<Map<String, dynamic>>(builder: (_) => NewChatScreen(group: group)));
     if (opened == null || !mounted) return;

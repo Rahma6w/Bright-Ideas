@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (GiftPicker) du domaine credits.
 import { useCallback, useState } from 'react';
 import { api } from '../../api';
 import { useApp } from '../../context/AppContext';
@@ -27,6 +28,7 @@ export default function GiftPicker({ post, onClose }) {
 
   const freeBlocked = state && (state.freeGiftUsed || state.freeGiftsLeftToday <= 0);
   const isDisabled = (item) => item.price === 0 && freeBlocked;
+  // Gestionnaire hint.
   const hint = (item) => {
     if (item.price !== 0 || !state) return '';
     if (state.freeGiftUsed) return 'Already sent';

@@ -1,3 +1,4 @@
+// Bright Ideas — Composant React (PostCard) du domaine feed.
 import { memo } from 'react';
 import { categoryLabel } from '../../config/categories';
 import { TrendingBadge } from '../credits/PostGifts';
@@ -7,6 +8,7 @@ import PostMenu from '../post/PostMenu';
 import PostContent from '../post/PostContent';
 import PostMedia from '../post/PostMedia';
 
+// Fonction / Composant PostCard.
 function PostCard({ post }) {
   const titleId = `post-${post.postId}-title`;
 

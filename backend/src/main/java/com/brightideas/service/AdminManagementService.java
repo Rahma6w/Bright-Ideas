@@ -1,5 +1,6 @@
 package com.brightideas.service;
 
+/* Bright Ideas — Service métier (AdminManagementService) implémentant les règles applicatives et validations. */
 import com.brightideas.dto.AdminPage;
 import com.brightideas.dto.AdminPostRow;
 import com.brightideas.dto.AdminUserRow;
@@ -23,6 +24,7 @@ import java.util.regex.Pattern;
  * search ideas, hide or restore them. The caller is checked in the controller with AdminService.requireAdmin.
  */
 @Service
+/** Définition de class AdminManagementService. */
 public class AdminManagementService {
     static final int MAX_PAGE_SIZE = 50;
     private final UserRepository users; private final PostRepository posts; private final MongoTemplate mongo; private final AdminActionLog history;
@@ -34,6 +36,7 @@ public class AdminManagementService {
 
     // ---- members ----
 
+    /** Méthode searchUsers : exécute cette opération métier. */
     public AdminPage<AdminUserRow> searchUsers(String text, AccountStatus status, Role role, int page, int size) {
         int safePage = Math.max(page, 0), safeSize = Math.min(Math.max(size, 1), MAX_PAGE_SIZE);
         List<Criteria> all = new ArrayList<>();
@@ -51,6 +54,7 @@ public class AdminManagementService {
         return new AdminPage<>(items, safePage, safeSize, total, (int) Math.ceil((double) total / safeSize));
     }
 
+    /** Méthode suspend : exécute cette opération métier. */
     public AdminUserRow suspend(String adminId, String targetId) {
         User user = user(targetId);
         if (targetId.equals(adminId)) throw new ResponseStatusException(HttpStatus.CONFLICT, "You can't suspend your own account.");
@@ -63,6 +67,7 @@ public class AdminManagementService {
         return AdminUserRow.from(user);
     }
 
+    /** Méthode reactivate : exécute cette opération métier. */
     public AdminUserRow reactivate(String adminId, String targetId) {
         User user = user(targetId);
         if (user.getStatus() == AccountStatus.DELETED) throw new ResponseStatusException(HttpStatus.CONFLICT, "This account was deleted.");
@@ -101,6 +106,7 @@ public class AdminManagementService {
 
     public AdminPostRow restore(String adminId, String postId) { return setPostStatus(adminId, postId, PostStatus.HIDDEN, PostStatus.ACTIVE, AdminAction.Type.RESTORE_IDEA, "Restored idea: ", "Only a hidden idea can be restored."); }
 
+    /** Méthode setPostStatus : exécute cette opération métier. */
     private AdminPostRow setPostStatus(String adminId, String postId, PostStatus from, PostStatus to, AdminAction.Type type, String verb, String wrongState) {
         Post post = posts.findById(postId).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Idea not found."));
         if (post.getStatus() == to) return row(post);
@@ -112,6 +118,7 @@ public class AdminManagementService {
         return row(posts.findById(postId).orElse(post));
     }
 
+    /** Méthode row : exécute cette opération métier. */
     private AdminPostRow row(Post post) {
         return AdminPostRow.from(post, users.findById(post.getUserId()).map(User::getName).orElse("Unknown author"));
     }

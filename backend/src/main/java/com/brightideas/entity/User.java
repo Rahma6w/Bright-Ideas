@@ -1,5 +1,6 @@
 package com.brightideas.entity;
 
+/* Bright Ideas — Entité / Énumération MongoDB (User) modélisant les données persistées. */
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -8,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Document("users")
+/** Définition de class User. */
 public class User {
     @Id
     private String userId;
@@ -36,12 +38,15 @@ public class User {
         this.name = name; this.username = username; this.email = email; this.passwordHash = passwordHash; this.role = role;
         this.createdAt = LocalDateTime.now(); this.updatedAt = this.createdAt;
     }
+    /** Méthode updateProfile : exécute cette opération métier. */
     public void updateProfile(String name, String bio, String location, String avatarUrl) {
         this.name = name; this.bio = bio; this.location = location; this.avatarUrl = avatarUrl; this.updatedAt = LocalDateTime.now();
     }
+    /** Méthode changePassword : exécute cette opération métier. */
     public void changePassword(String newPasswordHash) {
         this.passwordHash = newPasswordHash; this.credentialsVersion++; this.updatedAt = LocalDateTime.now();
     }
+    /** Méthode grantDemoStanding : exécute cette opération métier. */
     public void grantDemoStanding(List<String> badges, int credits, int reputation, LocalDateTime joinedAt) {
         this.badges = new ArrayList<>(badges); this.credits = credits; this.reputation = reputation; this.createdAt = joinedAt;
     }
@@ -51,11 +56,13 @@ public class User {
         if (!this.badges.contains(badge)) this.badges.add(badge);
         this.updatedAt = LocalDateTime.now();
     }
+    /** Méthode removeBadge : exécute cette opération métier. */
     public void removeBadge(String badge) {
         this.badges = new ArrayList<>(this.badges);
         this.badges.remove(badge);
         this.updatedAt = LocalDateTime.now();
     }
+    /** Méthode chooseDisplayedBadges : exécute cette opération métier. */
     public void chooseDisplayedBadges(List<String> names) {
         this.displayedBadges = new ArrayList<>(names);
         this.updatedAt = LocalDateTime.now();

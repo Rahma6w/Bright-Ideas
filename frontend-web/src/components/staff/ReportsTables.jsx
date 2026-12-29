@@ -21,6 +21,7 @@ const REASONS = {
   OTHER: 'Something else',
 };
 
+// Fonction / Composant ReportTable.
 function ReportTable({ title, itemHeading, searchLabel, reports, describe, renderAction, busyId, onStatus }) {
   const { t } = useTranslation();
   const [search, setSearch] = useState('');
@@ -109,6 +110,10 @@ function ReportTable({ title, itemHeading, searchLabel, reports, describe, rende
 }
 
 /** Idea reports and member reports. Taking an action also marks that report as resolved. */
+/**
+ * Sprint 2 - Liste des signalements (Idées et Membres) dans le panneau Staff.
+ * Permet de filtrer, rechercher, masquer/restaurer une idée ou suspendre/réactiver un compte en 1 clic.
+ */
 export default function ReportsTables({ onError }) {
   const { t } = useTranslation();
   const [data, setData] = useState(null);
@@ -138,6 +143,7 @@ export default function ReportsTables({ onError }) {
 
   useEffect(() => { load(); }, [load]);
 
+  // Gestionnaire act.
   const act = async (report, step) => {
     setBusyId(report.reportId);
     onError('');
@@ -162,6 +168,7 @@ export default function ReportsTables({ onError }) {
     return <p className="staff-empty">{t(failed ? 'Reports could not be loaded.' : 'Loading…')}</p>;
   }
 
+  // Gestionnaire ideaAction.
   const ideaAction = (report) => {
     const post = report.targetType === 'POST' && data.posts.get(report.targetId);
     if (!post) return null; // replies and removed ideas can't be hidden here
@@ -181,6 +188,7 @@ export default function ReportsTables({ onError }) {
     );
   };
 
+  // Gestionnaire memberAction.
   const memberAction = (report) => {
     const user = data.users.get(report.targetId);
     if (!user || user.role === 'ADMIN') return null;

@@ -1,5 +1,6 @@
 package com.brightideas.entity;
 
+/* Bright Ideas — Entité / Énumération MongoDB (Notification) modélisant les données persistées. */
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -8,6 +9,7 @@ import java.util.UUID;
 
 /** One line of a member's notification list: someone liked, replied, sent a gift, invited them to a team... */
 @Document("notifications")
+/** Définition de class Notification. */
 public class Notification {
     @Id private String notificationId = UUID.randomUUID().toString();
     @Indexed private String userId;       // who gets it

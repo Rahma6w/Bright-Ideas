@@ -1,3 +1,4 @@
+# Bright Ideas — Dépendances, polices (InstrumentSans) et ressources de l'application Flutter.
 name: bright_ideas_mobile
 description: Bright Ideas mobile app (Flutter). It talks to the Spring Boot API in ../backend.
 publish_to: "none"
